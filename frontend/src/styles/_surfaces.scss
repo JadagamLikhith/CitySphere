@@ -1,0 +1,35 @@
+.cs-container {
+  margin-inline: auto;
+  max-width: calc(var(--cs-container-max) + (var(--cs-gutter) * 2));
+  padding-inline: var(--cs-gutter);
+  width: 100%;
+}
+
+.cs-card {
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-lg);
+  box-shadow: var(--cs-shadow-sm);
+}
+
+.cs-pill {
+  background-color: var(--cs-pale);
+  border-radius: var(--cs-radius-pill);
+  color: var(--cs-blue);
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--cs-space-1) var(--cs-space-3);
+}
+
+.cs-sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
