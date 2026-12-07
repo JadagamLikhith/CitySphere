@@ -1,0 +1,12 @@
+<div class="public-layout">
+  <a class="cs-skip-link" href="#main-content">Skip to main content</a>
+  <app-navbar />
+
+  <main id="main-content" class="public-layout__main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  @if (showFooter()) {
+    <app-footer />
+  }
+</div>

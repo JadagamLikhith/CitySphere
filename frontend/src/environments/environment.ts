@@ -1,8 +1,4 @@
-export interface AppEnvironment {
-  readonly production: boolean;
-  readonly apiBaseUrl: string;
-  readonly useMockData: boolean;
-}
+import type { AppEnvironment } from './environment.model';
 
 export const environment: AppEnvironment = {
   production: true,

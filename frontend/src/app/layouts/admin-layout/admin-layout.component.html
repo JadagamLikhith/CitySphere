@@ -1,0 +1,76 @@
+<div class="admin-shell">
+  <a class="cs-skip-link" href="#main-content">Skip to main content</a>
+  <app-navbar />
+
+  <div class="admin-shell__mobile-bar">
+    <button
+      #sidebarToggleBtn
+      type="button"
+      class="admin-shell__menu-btn"
+      [attr.aria-expanded]="sidebarOpen()"
+      aria-controls="admin-dashboard-sidebar"
+      (click)="toggleSidebar()"
+    >
+      Admin menu
+    </button>
+    <span class="admin-shell__mobile-env">Demo environment</span>
+  </div>
+
+  <div class="admin-shell__body">
+    @if (sidebarOpen()) {
+      <div class="admin-shell__backdrop" aria-hidden="true" (click)="closeSidebar()"></div>
+    }
+
+    <aside
+      id="admin-dashboard-sidebar"
+      class="admin-shell__sidebar"
+      [class.admin-shell__sidebar--open]="sidebarOpen()"
+      aria-label="Admin workspace navigation"
+    >
+      <div class="admin-shell__header">
+        <p class="admin-shell__eyebrow">ADMIN WORKSPACE</p>
+        <p class="admin-shell__region">{{ session.user()?.preferredState ?? 'Andhra Pradesh' }}</p>
+        <p class="admin-shell__env">Demo environment</p>
+      </div>
+
+      <nav class="admin-shell__nav">
+        @for (item of navItems; track item.path) {
+          <a
+            class="admin-shell__link"
+            [routerLink]="item.path"
+            routerLinkActive="admin-shell__link--active"
+            ariaCurrentWhenActive="page"
+            (click)="closeSidebar()"
+          >
+            <span class="admin-shell__code">{{ item.code }}</span>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+
+      <div class="admin-shell__queue-card">
+        <p class="admin-shell__queue-count">Verification queue</p>
+        <p class="admin-shell__queue-text">
+          Pending review counts load once connected to the backend API.
+        </p>
+      </div>
+
+      <button type="button" class="admin-shell__logout" (click)="logout()">Logout</button>
+
+      <div class="admin-shell__meta">
+        <p class="admin-shell__admin-name">
+          {{ session.user()?.fullName ?? 'Demo Administrator' }}
+        </p>
+        <p>Demo administrator</p>
+        <p>{{ session.user()?.email ?? 'No live account' }}</p>
+        <p class="admin-shell__prototype">Desktop-first layout · UI prototype · No live data</p>
+      </div>
+    </aside>
+
+    <main id="main-content" class="admin-shell__main" tabindex="-1">
+      <div class="admin-shell__content">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

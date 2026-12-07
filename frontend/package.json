@@ -9,7 +9,8 @@
     "test": "ng test",
     "test:ci": "ng test --watch=false",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
-    "format:check": "prettier --check \"src/styles/**/*.scss\" \"src/environments/**/*.ts\" \"src/server.ts\" \"src/app/features/**/*.{ts,html,scss}\" \"src/app/app.ts\" \"src/app/app.html\" \"src/app/app.scss\" \"src/app/app.spec.ts\" \"src/app/app.config.ts\" \"src/app/app.routes.ts\" \"src/app/app.routes.server.ts\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "serve:ssr:frontend": "node dist/frontend/server/server.mjs"
   },
   "engines": {

@@ -1,0 +1,81 @@
+<div class="dashboard-shell">
+  <a class="cs-skip-link" href="#main-content">Skip to main content</a>
+  <app-navbar />
+
+  <div class="dashboard-shell__mobile-bar">
+    <button
+      #sidebarToggleBtn
+      type="button"
+      class="dashboard-shell__menu-btn"
+      [attr.aria-expanded]="sidebarOpen()"
+      aria-controls="user-dashboard-sidebar"
+      (click)="toggleSidebar()"
+    >
+      My CitySphere menu
+    </button>
+    <span class="dashboard-shell__mobile-city">
+      {{ session.user()?.preferredCityName ?? 'CitySphere' }}
+    </span>
+  </div>
+
+  <div class="dashboard-shell__body">
+    @if (sidebarOpen()) {
+      <div class="dashboard-shell__backdrop" aria-hidden="true" (click)="closeSidebar()"></div>
+    }
+
+    <aside
+      id="user-dashboard-sidebar"
+      class="dashboard-shell__sidebar"
+      [class.dashboard-shell__sidebar--open]="sidebarOpen()"
+      aria-label="User account navigation"
+    >
+      <div class="dashboard-shell__top">
+        <p class="dashboard-shell__eyebrow">MY CITYSPHERE</p>
+
+        <nav class="dashboard-shell__nav">
+          @for (item of navItems; track item.path) {
+            <a
+              class="dashboard-shell__link"
+              [routerLink]="item.path"
+              routerLinkActive="dashboard-shell__link--active"
+              ariaCurrentWhenActive="page"
+              (click)="closeSidebar()"
+            >
+              {{ item.label }}
+            </a>
+          }
+        </nav>
+
+        <div class="dashboard-shell__city-card">
+          <p class="dashboard-shell__city-label">YOUR PREFERRED CITY</p>
+          <p class="dashboard-shell__city-name">
+            {{ session.user()?.preferredCityName ?? 'Not selected' }}
+          </p>
+          <p class="dashboard-shell__city-state">
+            {{ session.user()?.preferredState ?? 'Demo workspace' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="dashboard-shell__footer">
+        <div class="dashboard-shell__identity">
+          <div class="dashboard-shell__avatar" aria-hidden="true">{{ initials() }}</div>
+          <div>
+            <p class="dashboard-shell__name">{{ session.user()?.fullName ?? 'Demo User' }}</p>
+            <p class="dashboard-shell__role">Demo account</p>
+          </div>
+        </div>
+        <button type="button" class="dashboard-shell__logout" (click)="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="dashboard-shell__main" tabindex="-1">
+      <div class="dashboard-shell__content">
+        <router-outlet />
+      </div>
+      <footer class="dashboard-shell__bottom-note">
+        <span>CitySphere User Workspace · UI prototype</span>
+      </footer>
+    </main>
+  </div>
+</div>

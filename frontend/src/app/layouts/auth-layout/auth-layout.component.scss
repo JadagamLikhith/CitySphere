@@ -1,0 +1,106 @@
+@use 'breakpoints' as bp;
+
+.auth-layout {
+  background-color: var(--cs-white);
+  display: grid;
+  grid-template-columns: minmax(380px, 640px) 1fr;
+  min-height: 100dvh;
+
+  @include bp.down(md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auth-layout__showcase {
+  padding: var(--cs-space-6);
+
+  @include bp.down(md) {
+    display: none;
+  }
+}
+
+.auth-layout__visual {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(36, 93, 234, 0.35), transparent 55%),
+    linear-gradient(160deg, #1a3a66 0%, var(--cs-navy) 65%, #091629 100%);
+  border-radius: var(--cs-radius-xl);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: flex-end;
+  min-height: 640px;
+  padding: var(--cs-space-8);
+}
+
+.auth-layout__story {
+  background-color: var(--cs-navy);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--cs-radius-lg);
+  display: grid;
+  gap: var(--cs-space-4);
+  padding: 28px;
+}
+
+.auth-layout__story-eyebrow {
+  color: #afc8ff;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.auth-layout__story-title {
+  color: var(--cs-white);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.auth-layout__story-body {
+  color: #c3cfe0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.auth-layout__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--cs-space-12) 72px;
+
+  @include bp.down(lg) {
+    padding: var(--cs-space-8) var(--cs-space-6);
+  }
+}
+
+.auth-layout__brand {
+  color: var(--cs-navy);
+  font-size: 1.5625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.auth-layout__brand-accent {
+  color: var(--cs-blue);
+}
+
+.auth-layout__main {
+  display: grid;
+  padding-block: var(--cs-space-8);
+  place-items: center;
+}
+
+.auth-layout__form-wrap {
+  max-width: 448px;
+  width: 100%;
+}
+
+.auth-layout__footer {
+  color: var(--cs-muted);
+  display: grid;
+  font-size: 0.6875rem;
+  gap: var(--cs-space-2);
+}
+
+.auth-layout__prototype-note {
+  font-size: 0.625rem;
+}

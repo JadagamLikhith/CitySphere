@@ -1,0 +1,39 @@
+<div class="auth-layout">
+  <a class="cs-skip-link" href="#main-content">Skip to main content</a>
+
+  <aside class="auth-layout__showcase" aria-label="CitySphere highlight">
+    <div class="auth-layout__visual">
+      <div class="auth-layout__story">
+        <p class="auth-layout__story-eyebrow">VIJAYAWADA / ANDHRA PRADESH</p>
+        <h2 class="auth-layout__story-title">
+          Your city.<br />
+          Your next chapter.
+        </h2>
+        <p class="auth-layout__story-body">
+          Find everyday essentials, save places you love and feel at home in a new city.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <section class="auth-layout__panel">
+    <header class="auth-layout__header">
+      <a class="auth-layout__brand" routerLink="/">
+        <span class="auth-layout__brand-accent">City</span><span>Sphere</span>
+      </a>
+    </header>
+
+    <main id="main-content" class="auth-layout__main" tabindex="-1">
+      <div class="auth-layout__form-wrap">
+        <router-outlet />
+      </div>
+    </main>
+
+    <footer class="auth-layout__footer">
+      <p>© 2026 CitySphere · Privacy policy · Terms of use</p>
+      <p class="auth-layout__prototype-note">
+        UI prototype only. No authentication or email delivery.
+      </p>
+    </footer>
+  </section>
+</div>

@@ -1,0 +1,94 @@
+<header class="navbar">
+  <div class="cs-container navbar__inner">
+    <a class="navbar__brand" routerLink="/" (click)="closeMobileMenu()">
+      <span class="navbar__brand-accent">City</span><span>Sphere</span>
+    </a>
+
+    <nav class="navbar__links" aria-label="Primary navigation">
+      @for (link of primaryLinks; track link.path) {
+        <a
+          class="navbar__link"
+          [routerLink]="link.path"
+          routerLinkActive="navbar__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      @if (session.isAuthenticated()) {
+        <a
+          class="navbar__login"
+          [routerLink]="session.isAdmin() ? '/admin' : '/dashboard'"
+          routerLinkActive="navbar__link--active"
+          ariaCurrentWhenActive="page"
+        >
+          {{ session.isAdmin() ? 'Admin workspace' : 'My dashboard' }}
+        </a>
+        <button type="button" class="navbar__cta navbar__cta--outline" (click)="logout()">
+          Logout
+        </button>
+      } @else {
+        <a class="navbar__login" routerLink="/auth/login">Log in</a>
+        <a class="navbar__cta" routerLink="/auth/register">Get started</a>
+      }
+    </div>
+
+    <button
+      #menuButton
+      type="button"
+      class="navbar__menu-btn"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-controls="mobile-primary-nav"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMobileMenu()"
+    >
+      <span class="navbar__menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  @if (mobileMenuOpen()) {
+    <div id="mobile-primary-nav" class="navbar__drawer">
+      <nav class="cs-container navbar__drawer-links" aria-label="Mobile navigation">
+        @for (link of primaryLinks; track link.path) {
+          <a
+            class="navbar__drawer-link"
+            [routerLink]="link.path"
+            routerLinkActive="navbar__drawer-link--active"
+            ariaCurrentWhenActive="page"
+            (click)="closeMobileMenu()"
+          >
+            {{ link.label }}
+          </a>
+        }
+        <div class="navbar__drawer-actions">
+          @if (session.isAuthenticated()) {
+            <a
+              class="navbar__drawer-link"
+              [routerLink]="session.isAdmin() ? '/admin' : '/dashboard'"
+              routerLinkActive="navbar__drawer-link--active"
+              ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu()"
+            >
+              {{ session.isAdmin() ? 'Admin workspace' : 'My dashboard' }}
+            </a>
+            <button type="button" class="navbar__cta navbar__cta--outline" (click)="logout()">
+              Logout
+            </button>
+          } @else {
+            <a class="navbar__login" routerLink="/auth/login" (click)="closeMobileMenu()">Log in</a>
+            <a class="navbar__cta" routerLink="/auth/register" (click)="closeMobileMenu()">
+              Get started
+            </a>
+          }
+        </div>
+      </nav>
+    </div>
+  }
+</header>

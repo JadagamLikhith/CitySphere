@@ -57,3 +57,13 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Production SSR & Deployment Requirements
+
+- **Required `NG_ALLOWED_HOSTS`:** When running `dist/frontend/server/server.mjs` with `NODE_ENV=production`, set `NG_ALLOWED_HOSTS` to a comma-separated list of permitted hostnames (for example, `NG_ALLOWED_HOSTS=citysphere.example,www.citysphere.example`). Wildcard `*` is rejected, and omitting `NG_ALLOWED_HOSTS` fails startup fast.
+- **Optional Runtime Origins:** Set `API_ORIGIN` / `IMAGE_ORIGIN` if the future backend or asset CDN is served from a separate origin, and `TRUST_PROXY=true` when deployed behind a reverse proxy.
+- **Compression (Deployment Layer):** Response compression (Brotli/gzip) is intentionally handled by the reverse proxy or CDN rather than custom Node.js middleware. Verify after deployment with:
+  ```bash
+  curl -I -H "Accept-Encoding: br, gzip" https://<your-host>/
+  ```
+  Confirm `Content-Encoding: br` (or `gzip`) and `Vary: Accept-Encoding` in the response headers.

@@ -1,0 +1,11 @@
+.public-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.public-layout__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
