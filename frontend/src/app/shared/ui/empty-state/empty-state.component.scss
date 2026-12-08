@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.cs-empty {
+  background-color: var(--cs-white);
+  border: 1px dashed var(--cs-line);
+  border-radius: var(--cs-radius-lg);
+  display: grid;
+  gap: var(--cs-space-3);
+  justify-items: center;
+  padding: var(--cs-space-10) var(--cs-space-6);
+  text-align: center;
+}
+
+.cs-empty__icon {
+  align-items: center;
+  background-color: var(--cs-pale);
+  border-radius: 50%;
+  color: var(--cs-blue);
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.cs-empty__title {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-lg);
+  font-weight: 600;
+}
+
+.cs-empty__desc {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-md);
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+.cs-empty__action {
+  margin-top: var(--cs-space-2);
+}
+
+.cs-empty__link {
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-border-control);
+  border-radius: var(--cs-radius-btn);
+  color: var(--cs-ink);
+  display: inline-flex;
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  padding: 10px 18px;
+
+  &:hover {
+    background-color: var(--cs-soft);
+  }
+}

@@ -1,0 +1,64 @@
+<div class="cs-field">
+  @if (label(); as fieldLabel) {
+    <label class="cs-field__label" [attr.for]="resolvedId()">
+      {{ fieldLabel }}
+      @if (required()) {
+        <span class="cs-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="cs-field__surface cs-select__surface"
+    [class.cs-field__surface--error]="!!error()"
+    [class.cs-field__surface--disabled]="isDisabled()"
+  >
+    <select
+      [id]="resolvedId()"
+      class="cs-field__control cs-select__control"
+      [value]="value()"
+      [required]="required()"
+      [disabled]="isDisabled()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (change)="handleChange($event)"
+      (blur)="handleBlur()"
+    >
+      @if (placeholder(); as placeholderText) {
+        <option value="" disabled [selected]="!value()">{{ placeholderText }}</option>
+      }
+      @for (option of options(); track option.value) {
+        <option
+          [value]="option.value"
+          [disabled]="!!option.disabled"
+          [selected]="value() === option.value"
+        >
+          {{ option.label }}
+        </option>
+      }
+    </select>
+
+    <svg
+      class="cs-select__chevron"
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  @if (error(); as errorMsg) {
+    <p [id]="resolvedId() + '-error'" class="cs-field__error" role="alert">{{ errorMsg }}</p>
+  } @else if (hint(); as hintMsg) {
+    <p [id]="resolvedId() + '-hint'" class="cs-field__hint">{{ hintMsg }}</p>
+  }
+</div>

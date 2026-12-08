@@ -1,0 +1,73 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.cs-error {
+  align-items: center;
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-danger-border-soft);
+  border-radius: var(--cs-radius-card);
+  display: flex;
+  gap: var(--cs-space-4);
+  justify-content: space-between;
+  padding: var(--cs-space-5);
+
+  @include bp.down(sm) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.cs-error__icon {
+  align-items: center;
+  background-color: var(--cs-danger-soft);
+  border-radius: 50%;
+  color: var(--cs-danger-text);
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: var(--cs-font-md);
+  font-weight: 700;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.cs-error__body {
+  display: grid;
+  flex: 1;
+  gap: var(--cs-space-1);
+}
+
+.cs-error__header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}
+
+.cs-error__title {
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.cs-error__code {
+  background-color: var(--cs-danger-soft);
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-danger-text);
+  font-size: var(--cs-font-2xs);
+  font-weight: 600;
+  padding: var(--cs-space-0_5) var(--cs-space-1_5);
+}
+
+.cs-error__message {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-md);
+  line-height: 1.45;
+}
+
+.cs-error__action {
+  flex-shrink: 0;
+}

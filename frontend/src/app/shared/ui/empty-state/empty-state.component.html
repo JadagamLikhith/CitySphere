@@ -1,0 +1,36 @@
+<div class="cs-empty">
+  <div class="cs-empty__icon" aria-hidden="true">
+    <ng-content select="[emptyIcon]">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" />
+        <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </ng-content>
+  </div>
+
+  @switch (headingLevel()) {
+    @case ('h1') {
+      <h1 class="cs-empty__title">{{ title() }}</h1>
+    }
+    @case ('h2') {
+      <h2 class="cs-empty__title">{{ title() }}</h2>
+    }
+    @default {
+      <h3 class="cs-empty__title">{{ title() }}</h3>
+    }
+  }
+
+  @if (description(); as desc) {
+    <p class="cs-empty__desc">{{ desc }}</p>
+  }
+
+  @if (actionLabel(); as label) {
+    <div class="cs-empty__action">
+      @if (actionLink(); as link) {
+        <a class="cs-empty__link" [routerLink]="link">{{ label }}</a>
+      } @else {
+        <app-button variant="secondary" (click)="actionClick.emit()">{{ label }}</app-button>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+
+.cs-textarea__surface {
+  align-items: stretch;
+  min-height: auto;
+}
+
+.cs-textarea__control {
+  min-height: 96px;
+  resize: vertical;
+}

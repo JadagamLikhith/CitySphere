@@ -1,0 +1,37 @@
+<div [class]="'cs-avatar cs-avatar--' + size()">
+  @if (showImage()) {
+    <img
+      class="cs-avatar__img"
+      [src]="src()"
+      [alt]="alt() ?? name()"
+      (error)="handleImageError()"
+    />
+  } @else {
+    <span class="cs-avatar__initials" role="img" [attr.aria-label]="alt() ?? name()">
+      {{ initials() }}
+    </span>
+  }
+
+  @if (status(); as currentStatus) {
+    <span [class]="'cs-avatar__status cs-avatar__status--' + currentStatus" aria-hidden="true">
+      @switch (currentStatus) {
+        @case ('online') {
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+            <circle cx="4" cy="4" r="2.2" fill="currentColor" />
+          </svg>
+        }
+        @case ('busy') {
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+            <path d="M2 4h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        }
+        @case ('offline') {
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+            <circle cx="4" cy="4" r="2.3" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        }
+      }
+    </span>
+    <span class="cs-avatar__sr-only">Status: {{ currentStatus }}</span>
+  }
+</div>

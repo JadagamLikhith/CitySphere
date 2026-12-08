@@ -1,0 +1,29 @@
+<div class="cs-error">
+  <div class="cs-error__icon" aria-hidden="true">!</div>
+
+  <div class="cs-error__body" role="alert">
+    <div class="cs-error__header">
+      @switch (headingLevel()) {
+        @case ('h1') {
+          <h1 class="cs-error__title">{{ title() }}</h1>
+        }
+        @case ('h2') {
+          <h2 class="cs-error__title">{{ title() }}</h2>
+        }
+        @default {
+          <h3 class="cs-error__title">{{ title() }}</h3>
+        }
+      }
+      @if (code(); as errCode) {
+        <span class="cs-error__code">{{ errCode }}</span>
+      }
+    </div>
+    <p class="cs-error__message">{{ message() }}</p>
+  </div>
+
+  @if (retryLabel(); as label) {
+    <div class="cs-error__action">
+      <app-button variant="secondary" size="sm" (click)="retry.emit()">{{ label }}</app-button>
+    </div>
+  }
+</div>

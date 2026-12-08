@@ -1,0 +1,46 @@
+:host {
+  display: inline-flex;
+}
+
+.cs-spinner {
+  animation: cs-spin 0.75s linear infinite;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  border-top-color: transparent;
+  display: inline-block;
+
+  &--sm {
+    height: 16px;
+    width: 16px;
+  }
+
+  &--md {
+    border-width: 2.5px;
+    height: 24px;
+    width: 24px;
+  }
+
+  &--lg {
+    border-width: 3px;
+    height: 36px;
+    width: 36px;
+  }
+
+  &--blue {
+    color: var(--cs-blue);
+  }
+
+  &--white {
+    color: var(--cs-white);
+  }
+
+  &--muted {
+    color: var(--cs-muted);
+  }
+}
+
+@keyframes cs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

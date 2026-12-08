@@ -12,11 +12,36 @@
 
   // Semantic Tokens
   --cs-success: #16a34a;
+  --cs-success-text: #15803d;
   --cs-success-soft: #dcfce7;
   --cs-warning: #d97706;
+  --cs-warning-text: #92400e;
   --cs-warning-soft: #fef3c7;
   --cs-danger: #dc2626;
+  --cs-danger-hover: #b91c1c;
+  --cs-danger-text: #b42318; // Figma form error border & text (node 17:805)
   --cs-danger-soft: #fee2e2;
+  --cs-danger-border-soft: rgba(180, 35, 24, 0.28);
+
+  // Component & Surface Semantics
+  --cs-surface: var(--cs-white);
+  --cs-surface-soft: var(--cs-soft);
+  --cs-surface-pale: var(--cs-pale);
+  --cs-pale-border: rgba(36, 93, 234, 0.16);
+  --cs-border-control: #7c8ba1; // WCAG 1.4.11 >= 3:1 against #ffffff (3.46:1) and #f5f7fb (3.23:1)
+  --cs-border-hover: #cbd5e1;
+  --cs-skeleton-bg: #e9eef6;
+  --cs-outline-focus: var(--cs-navy);
+  --cs-control-height: 48px;
+  --cs-touch-target: 44px;
+  --cs-space-0_5: 0.125rem;
+  --cs-space-1_5: 0.375rem;
+  --cs-radius-xs: 6px;
+  --cs-font-2xs: 0.6875rem;
+  --cs-font-xs: 0.75rem;
+  --cs-font-sm: 0.8125rem;
+  --cs-font-md: 0.875rem;
+  --cs-font-lg: 1.0625rem;
 
   // Typography
   --cs-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -33,10 +58,12 @@
   --cs-space-12: 3rem; // 48px
   --cs-space-16: 4rem; // 64px
 
-  // Radii (9px button, 12–20px cards/surfaces)
+  // Radii (9px button/inputs, 4px checkbox, 12–20px cards/surfaces)
+  --cs-radius-check: 4px;
   --cs-radius-btn: 9px;
   --cs-radius-sm: 8px;
   --cs-radius-md: 12px;
+  --cs-radius-card: 14px;
   --cs-radius-lg: 16px;
   --cs-radius-xl: 20px;
   --cs-radius-pill: 9999px;
@@ -45,6 +72,7 @@
   --cs-shadow-sm: 0 1px 2px rgba(16, 37, 65, 0.05);
   --cs-shadow-md: 0 6px 20px rgba(16, 37, 65, 0.08);
   --cs-focus-ring: 0 0 0 3px rgba(36, 93, 234, 0.22);
+  --cs-focus-danger-ring: 0 0 0 3px rgba(180, 35, 24, 0.16);
 
   // Layout Dimensions (nodes 3:79, 3:1381, 21:815, 25:992)
   --cs-container-max: 1200px;

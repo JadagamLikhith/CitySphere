@@ -1,0 +1,51 @@
+<div class="cs-field">
+  @if (label(); as fieldLabel) {
+    <label class="cs-field__label" [attr.for]="resolvedId()">
+      {{ fieldLabel }}
+      @if (required()) {
+        <span class="cs-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="cs-field__surface"
+    [class.cs-field__surface--error]="!!error()"
+    [class.cs-field__surface--disabled]="isDisabled()"
+  >
+    <input
+      [id]="resolvedId()"
+      class="cs-field__control"
+      [type]="resolvedType()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [required]="required()"
+      [readOnly]="readonly()"
+      [disabled]="isDisabled()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
+
+    @if (type() === 'password' && showPasswordToggle()) {
+      <button
+        type="button"
+        class="cs-input__toggle"
+        [attr.aria-pressed]="passwordVisible()"
+        [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+        [disabled]="isDisabled()"
+        (click)="togglePasswordVisibility()"
+      >
+        {{ passwordVisible() ? 'Hide' : 'Show' }}
+      </button>
+    }
+  </div>
+
+  @if (error(); as errorMsg) {
+    <p [id]="resolvedId() + '-error'" class="cs-field__error" role="alert">{{ errorMsg }}</p>
+  } @else if (hint(); as hintMsg) {
+    <p [id]="resolvedId() + '-hint'" class="cs-field__hint">{{ hintMsg }}</p>
+  }
+</div>

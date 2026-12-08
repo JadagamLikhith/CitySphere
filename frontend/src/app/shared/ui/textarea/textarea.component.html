@@ -1,0 +1,38 @@
+<div class="cs-field">
+  @if (label(); as fieldLabel) {
+    <label class="cs-field__label" [attr.for]="resolvedId()">
+      {{ fieldLabel }}
+      @if (required()) {
+        <span class="cs-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div
+    class="cs-field__surface cs-textarea__surface"
+    [class.cs-field__surface--error]="!!error()"
+    [class.cs-field__surface--disabled]="isDisabled()"
+  >
+    <textarea
+      [id]="resolvedId()"
+      class="cs-field__control cs-textarea__control"
+      [rows]="rows()"
+      [value]="value()"
+      [placeholder]="placeholder()"
+      [required]="required()"
+      [readOnly]="readonly()"
+      [disabled]="isDisabled()"
+      [attr.maxlength]="maxLength()"
+      [attr.aria-invalid]="error() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    ></textarea>
+  </div>
+
+  @if (error(); as errorMsg) {
+    <p [id]="resolvedId() + '-error'" class="cs-field__error" role="alert">{{ errorMsg }}</p>
+  } @else if (hint(); as hintMsg) {
+    <p [id]="resolvedId() + '-hint'" class="cs-field__hint">{{ hintMsg }}</p>
+  }
+</div>

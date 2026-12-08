@@ -1,0 +1,11 @@
+<div
+  [class]="
+    'cs-ui-card cs-ui-card--' +
+    tone() +
+    ' cs-ui-card--pad-' +
+    padding() +
+    (interactive() ? ' cs-ui-card--interactive' : '')
+  "
+>
+  <ng-content />
+</div>

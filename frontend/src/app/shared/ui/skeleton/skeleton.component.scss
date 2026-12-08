@@ -1,0 +1,36 @@
+:host {
+  display: block;
+}
+
+.cs-skeleton-group {
+  display: grid;
+  gap: var(--cs-space-2);
+}
+
+.cs-skeleton {
+  animation: cs-pulse 1.4s ease-in-out infinite;
+  background-color: var(--cs-skeleton-bg);
+  display: block;
+
+  &--text {
+    border-radius: var(--cs-radius-xs);
+  }
+
+  &--rect {
+    border-radius: var(--cs-radius-md);
+  }
+
+  &--circle {
+    border-radius: 50%;
+  }
+}
+
+@keyframes cs-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

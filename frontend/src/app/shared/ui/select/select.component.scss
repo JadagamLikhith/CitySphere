@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.cs-select__surface {
+  padding-inline-end: var(--cs-space-3);
+  position: relative;
+}
+
+.cs-select__control {
+  appearance: none;
+  cursor: pointer;
+  padding-inline-end: var(--cs-space-6);
+}
+
+.cs-select__chevron {
+  color: var(--cs-muted);
+  pointer-events: none;
+  position: absolute;
+  right: var(--cs-space-3);
+}

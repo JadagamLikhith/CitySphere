@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.cs-input__toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--cs-radius-sm);
+  color: var(--cs-blue);
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+  min-height: var(--cs-touch-target);
+  padding-inline: var(--cs-space-2);
+
+  &:focus-visible {
+    box-shadow: var(--cs-focus-ring);
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: var(--cs-pale);
+  }
+
+  &:disabled {
+    color: var(--cs-muted);
+    cursor: not-allowed;
+  }
+}

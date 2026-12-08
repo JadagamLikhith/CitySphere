@@ -1,0 +1,63 @@
+:host {
+  display: inline-flex;
+}
+
+.cs-badge {
+  align-items: center;
+  border-radius: var(--cs-radius-pill);
+  display: inline-flex;
+  font-weight: 600;
+  gap: var(--cs-space-1_5);
+  line-height: 1.25;
+  white-space: nowrap;
+
+  &--sm {
+    font-size: var(--cs-font-2xs);
+    padding: var(--cs-space-0_5) var(--cs-space-2);
+  }
+
+  &--md {
+    font-size: var(--cs-font-xs);
+    padding: var(--cs-space-1) var(--cs-space-3);
+  }
+
+  &--brand {
+    background-color: var(--cs-pale);
+    border: 1px solid var(--cs-pale-border);
+    color: var(--cs-blue);
+  }
+
+  &--neutral {
+    background-color: var(--cs-soft);
+    border: 1px solid var(--cs-line);
+    color: var(--cs-muted);
+  }
+
+  &--navy {
+    background-color: var(--cs-navy);
+    color: var(--cs-white);
+  }
+
+  &--success {
+    background-color: var(--cs-success-soft);
+    color: var(--cs-success-text);
+  }
+
+  &--warning {
+    background-color: var(--cs-warning-soft);
+    color: var(--cs-warning-text);
+  }
+
+  &--danger {
+    background-color: var(--cs-danger-soft);
+    color: var(--cs-danger-text);
+  }
+}
+
+.cs-badge__dot {
+  background-color: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+}

@@ -1,0 +1,21 @@
+<button
+  [type]="type()"
+  [class]="
+    'cs-btn cs-btn--' +
+    variant() +
+    ' cs-btn--' +
+    size() +
+    (fullWidth() ? ' cs-btn--full' : '') +
+    (loading() ? ' cs-btn--loading' : '')
+  "
+  [disabled]="disabled() || loading()"
+  [attr.aria-busy]="loading() ? 'true' : null"
+  [attr.aria-label]="ariaLabel()"
+>
+  @if (loading()) {
+    <span class="cs-btn__spinner" aria-hidden="true"></span>
+  }
+  <span class="cs-btn__content">
+    <ng-content />
+  </span>
+</button>

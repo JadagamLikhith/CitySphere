@@ -1,0 +1,57 @@
+:host {
+  display: block;
+}
+
+.cs-ui-card {
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card);
+  box-shadow: var(--cs-shadow-sm);
+  transition:
+    box-shadow var(--cs-transition-fast),
+    border-color var(--cs-transition-fast),
+    transform var(--cs-transition-fast);
+
+  &--default {
+    background-color: var(--cs-white);
+    color: var(--cs-ink);
+  }
+
+  &--soft {
+    background-color: var(--cs-soft);
+    color: var(--cs-ink);
+  }
+
+  &--pale {
+    background-color: var(--cs-pale);
+    border-color: var(--cs-pale-border);
+    color: var(--cs-ink);
+  }
+
+  &--navy {
+    background-color: var(--cs-navy);
+    border-color: var(--cs-navy);
+    color: var(--cs-white);
+  }
+
+  &--pad-none {
+    padding: 0;
+  }
+
+  &--pad-sm {
+    padding: var(--cs-space-4);
+  }
+
+  &--pad-md {
+    padding: var(--cs-space-6);
+  }
+
+  &--pad-lg {
+    padding: var(--cs-space-8);
+  }
+
+  &--interactive:hover {
+    border-color: var(--cs-border-hover);
+    box-shadow: var(--cs-shadow-md);
+    transform: translateY(-1px);
+  }
+}

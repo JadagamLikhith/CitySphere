@@ -1,0 +1,65 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.cs-heading {
+  align-items: flex-end;
+  display: flex;
+  gap: var(--cs-space-4);
+  justify-content: space-between;
+
+  @include bp.down(sm) {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.cs-heading__copy {
+  display: grid;
+  gap: var(--cs-space-1_5);
+}
+
+.cs-heading__title {
+  color: var(--cs-ink);
+  font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+
+  &--lg {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  &--sm {
+    font-size: 1.25rem;
+  }
+}
+
+.cs-heading__subtitle {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-md);
+  line-height: 1.5;
+}
+
+.cs-heading__actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--cs-space-3);
+}
+
+.cs-heading__link {
+  color: var(--cs-blue);
+  font-size: var(--cs-font-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--cs-blue-hover);
+    text-decoration: underline;
+  }
+}

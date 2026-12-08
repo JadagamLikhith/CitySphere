@@ -1,0 +1,88 @@
+:host {
+  display: inline-flex;
+}
+
+.cs-avatar {
+  align-items: center;
+  background-color: var(--cs-pale);
+  border: 1px solid var(--cs-line);
+  border-radius: 50%;
+  color: var(--cs-blue);
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+
+  &--sm {
+    font-size: var(--cs-font-2xs);
+    height: 32px;
+    width: 32px;
+  }
+
+  &--md {
+    font-size: var(--cs-font-xs);
+    height: 40px;
+    width: 40px;
+  }
+
+  &--lg {
+    font-size: 1rem;
+    height: 56px;
+    width: 56px;
+  }
+}
+
+.cs-avatar__img {
+  border-radius: 50%;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.cs-avatar__initials {
+  align-items: center;
+  display: inline-flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.cs-avatar__status {
+  align-items: center;
+  border: 2px solid var(--cs-white);
+  border-radius: 50%;
+  bottom: -1px;
+  display: inline-flex;
+  height: 12px;
+  justify-content: center;
+  position: absolute;
+  right: -1px;
+  width: 12px;
+
+  &--online {
+    background-color: var(--cs-success);
+    color: var(--cs-white);
+  }
+
+  &--offline {
+    background-color: var(--cs-white);
+    color: var(--cs-muted);
+  }
+
+  &--busy {
+    background-color: var(--cs-warning);
+    color: var(--cs-white);
+  }
+}
+
+.cs-avatar__sr-only {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

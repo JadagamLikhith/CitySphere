@@ -1,0 +1,39 @@
+<div class="cs-radio-wrap">
+  <label class="cs-radio" [class.cs-radio--disabled]="isDisabled()" [attr.for]="resolvedId()">
+    <span class="cs-radio__hit">
+      <input
+        [id]="resolvedId()"
+        type="radio"
+        class="cs-radio__native"
+        [name]="name()"
+        [value]="value()"
+        [checked]="isChecked()"
+        [disabled]="isDisabled()"
+        [attr.aria-invalid]="error() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (change)="handleChange()"
+        (blur)="handleBlur()"
+      />
+      <span
+        class="cs-radio__circle"
+        [class.cs-radio__circle--checked]="isChecked()"
+        [class.cs-radio__circle--error]="!!error()"
+        aria-hidden="true"
+      >
+        @if (isChecked()) {
+          <span class="cs-radio__dot"></span>
+        }
+      </span>
+    </span>
+
+    <span class="cs-radio__label">{{ label() }}</span>
+  </label>
+
+  @if (hint(); as hintMsg) {
+    <p [id]="resolvedId() + '-hint'" class="cs-radio__hint">{{ hintMsg }}</p>
+  }
+
+  @if (error(); as errorMsg) {
+    <p [id]="resolvedId() + '-error'" class="cs-field__error" role="alert">{{ errorMsg }}</p>
+  }
+</div>

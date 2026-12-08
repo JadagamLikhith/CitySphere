@@ -8,17 +8,21 @@
 .cs-card {
   background-color: var(--cs-white);
   border: 1px solid var(--cs-line);
-  border-radius: var(--cs-radius-lg);
+  border-radius: var(--cs-radius-card);
   box-shadow: var(--cs-shadow-sm);
 }
 
 .cs-pill {
+  align-items: center;
   background-color: var(--cs-pale);
+  border: 1px solid var(--cs-pale-border);
   border-radius: var(--cs-radius-pill);
   color: var(--cs-blue);
   display: inline-flex;
-  font-size: 0.75rem;
+  font-size: var(--cs-font-xs);
   font-weight: 600;
+  gap: var(--cs-space-1_5);
+  line-height: 1.25;
   padding: var(--cs-space-1) var(--cs-space-3);
 }
 

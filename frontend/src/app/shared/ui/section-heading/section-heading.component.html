@@ -1,0 +1,32 @@
+<div class="cs-heading">
+  <div class="cs-heading__copy">
+    @if (eyebrow(); as tag) {
+      <p class="cs-eyebrow">{{ tag }}</p>
+    }
+
+    @switch (headingLevel()) {
+      @case ('h1') {
+        <h1 class="cs-heading__title cs-heading__title--lg">{{ title() }}</h1>
+      }
+      @case ('h3') {
+        <h3 class="cs-heading__title cs-heading__title--sm">{{ title() }}</h3>
+      }
+      @default {
+        <h2 class="cs-heading__title">{{ title() }}</h2>
+      }
+    }
+
+    @if (subtitle(); as sub) {
+      <p class="cs-heading__subtitle">{{ sub }}</p>
+    }
+  </div>
+
+  <div class="cs-heading__actions">
+    @if (actionLabel() && actionLink()) {
+      <a class="cs-heading__link" [routerLink]="actionLink()">
+        {{ actionLabel() }}
+      </a>
+    }
+    <ng-content select="[sectionActions]" />
+  </div>
+</div>
