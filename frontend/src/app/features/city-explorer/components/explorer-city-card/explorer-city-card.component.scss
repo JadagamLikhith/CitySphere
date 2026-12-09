@@ -1,0 +1,93 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.explorer-city-card {
+  border-radius: var(--cs-radius-card);
+  color: inherit;
+  display: block;
+  height: 100%;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.explorer-city-card__media {
+  background-color: var(--cs-soft);
+  border-radius: var(--cs-radius-card) var(--cs-radius-card) 0 0;
+  height: 238px;
+  overflow: hidden;
+  width: 100%;
+
+  @include bp.down(sm) {
+    height: 196px;
+  }
+}
+
+.explorer-city-card__img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--cs-transition-fast);
+  width: 100%;
+}
+
+.explorer-city-card:hover .explorer-city-card__img {
+  transform: scale(1.03);
+}
+
+.explorer-city-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-5);
+}
+
+.explorer-city-card__title-row {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--cs-space-2);
+  justify-content: space-between;
+}
+
+.explorer-city-card__title {
+  color: var(--cs-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.explorer-city-card__arrow {
+  color: var(--cs-blue);
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.explorer-city-card__district {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-xs);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.explorer-city-card__desc {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+.explorer-city-card__tags {
+  color: var(--cs-blue);
+  font-size: var(--cs-font-2xs);
+  font-weight: 500;
+  line-height: 1.45;
+}

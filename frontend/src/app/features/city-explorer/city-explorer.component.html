@@ -1,0 +1,108 @@
+<section class="explorer-intro" aria-labelledby="explorer-heading">
+  <div class="cs-container explorer-intro__inner">
+    <p class="cs-eyebrow">DISCOVER / ANDHRA PRADESH</p>
+    <h1 id="explorer-heading" class="explorer-intro__title">Find a city that feels like you.</h1>
+    <p class="explorer-intro__subtitle">
+      A fresh start, a short escape or a place to call home. Explore your possibilities.
+    </p>
+  </div>
+</section>
+
+<app-explorer-controls
+  [searchQuery]="searchQuery()"
+  [selectedDistrict]="selectedDistrict()"
+  [selectedInterest]="selectedInterest()"
+  [hasActiveFilters]="hasActiveFilters()"
+  (searchChange)="onSearchChange($event)"
+  (searchSubmit)="onSearchSubmit()"
+  (districtChange)="onDistrictChange($event)"
+  (interestChange)="onInterestChange($event)"
+  (resetRequested)="resetFilters()"
+/>
+
+<section class="explorer-results" aria-labelledby="explorer-results-heading">
+  <div class="cs-container explorer-results__stack">
+    <div class="explorer-results__header">
+      <div class="explorer-results__heading">
+        <h2
+          #resultsHeading
+          id="explorer-results-heading"
+          class="explorer-results__title"
+          tabindex="-1"
+        >
+          Explore Andhra Pradesh
+        </h2>
+        <p class="explorer-results__subtitle" aria-live="polite">{{ resultsSubtitle() }}</p>
+      </div>
+
+      <label class="explorer-sort" for="explorer-sort-select">
+        <span class="explorer-sort__label" aria-hidden="true">Sort:</span>
+        <select
+          id="explorer-sort-select"
+          class="explorer-sort__select"
+          aria-label="Sort cities by"
+          [value]="selectedSort()"
+          (change)="onSortChange($event)"
+        >
+          @for (sortOpt of sortOptions; track sortOpt.value) {
+            <option
+              [value]="sortOpt.value"
+              [selected]="selectedSort() === sortOpt.value"
+              [attr.selected]="selectedSort() === sortOpt.value ? '' : null"
+            >
+              {{ sortOpt.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="explorer-sort__chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </label>
+    </div>
+
+    @if (filteredCities().length > 0) {
+      <div class="explorer-city-grid">
+        @for (city of filteredCities(); track city.slug; let first = $first) {
+          <app-explorer-city-card [city]="city" [priority]="first" />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        headingLevel="h3"
+        title="No matching cities found"
+        description="Try clearing your search query or switching back to All cities to browse all pilot city guides."
+        actionLabel="Reset filters"
+        (actionClick)="resetFilters()"
+      />
+    }
+  </div>
+</section>
+
+<section class="explorer-destinations" aria-labelledby="explorer-destinations-heading">
+  <div class="cs-container explorer-destinations__stack">
+    <app-section-heading
+      headingId="explorer-destinations-heading"
+      title="Start with somewhere unforgettable"
+      subtitle="Popular destinations across our cities."
+    />
+
+    <div class="explorer-dest-grid">
+      @for (dest of destinations; track dest.slug) {
+        <app-explorer-destination-card [destination]="dest" />
+      }
+    </div>
+  </div>
+</section>

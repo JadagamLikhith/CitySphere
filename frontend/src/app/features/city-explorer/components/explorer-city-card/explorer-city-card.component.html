@@ -1,0 +1,27 @@
+<a class="explorer-city-card" [routerLink]="['/cities', city().slug]">
+  <app-card tone="default" padding="none" [interactive]="true">
+    <div class="explorer-city-card__media">
+      <img
+        class="explorer-city-card__img"
+        [src]="city().imagePath"
+        [attr.srcset]="city().imageSrcset"
+        [attr.sizes]="city().imageSizes"
+        [alt]="city().imageAlt"
+        width="600"
+        height="400"
+        [attr.loading]="priority() ? null : 'lazy'"
+      />
+    </div>
+
+    <div class="explorer-city-card__body">
+      <div class="explorer-city-card__title-row">
+        <h3 class="explorer-city-card__title">{{ city().name }}</h3>
+        <span class="explorer-city-card__arrow" aria-hidden="true">↗</span>
+      </div>
+
+      <p class="explorer-city-card__district">{{ city().district }}</p>
+      <p class="explorer-city-card__desc">{{ city().description }}</p>
+      <p class="explorer-city-card__tags">{{ city().tagsLabel }}</p>
+    </div>
+  </app-card>
+</a>

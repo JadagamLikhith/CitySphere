@@ -1,0 +1,183 @@
+import { CityInterestTag } from '../../core/api/models/city.models';
+
+export type PilotDistrictKey = 'ntr' | 'visakhapatnam' | 'guntur' | 'tirupati';
+export type DestinationVisualKind = 'landmark' | 'beach' | 'heritage' | 'spiritual';
+
+export interface CanonicalCityRecord {
+  readonly slug: string;
+  readonly name: string;
+  readonly district: string;
+  readonly districtKey: PilotDistrictKey;
+  readonly description: string;
+  readonly tagsLabel: string;
+  readonly interests: readonly CityInterestTag[];
+  readonly searchAliases: readonly string[];
+  readonly imageAlt: string;
+  readonly order: number;
+}
+
+export interface CanonicalPlaceRecord {
+  readonly slug: string;
+  readonly title: string;
+  readonly subtitle: string;
+  readonly description: string;
+  readonly tags: string;
+  readonly fallbackKind: DestinationVisualKind;
+  readonly fallbackKicker: string;
+  readonly route: readonly string[];
+  readonly searchAliases: readonly string[];
+}
+
+export const CITY_INTEREST_LABELS: Readonly<Record<CityInterestTag, string>> = {
+  'coastal-escapes': 'Coastal escapes',
+  'education-hubs': 'Education hubs',
+  'heritage-culture': 'Heritage & culture',
+  'spiritual-journeys': 'Spiritual journeys',
+};
+
+export const PILOT_CITIES: readonly CanonicalCityRecord[] = [
+  {
+    slug: 'vijayawada',
+    name: 'Vijayawada',
+    district: 'NTR district · Andhra Pradesh',
+    districtKey: 'ntr',
+    description: 'Riverside energy. Everyday opportunity.',
+    tagsLabel: 'Riverfront · Culture',
+    interests: ['education-hubs', 'heritage-culture'],
+    searchAliases: ['vijayawada', 'bezawada'],
+    imageAlt: 'Prakasam Barrage across the Krishna River and Indrakeeladri hill in Vijayawada',
+    order: 0,
+  },
+  {
+    slug: 'visakhapatnam',
+    name: 'Visakhapatnam',
+    district: 'Visakhapatnam district · Andhra Pradesh',
+    districtKey: 'visakhapatnam',
+    description: 'Coastal living, with a world of possibility.',
+    tagsLabel: 'Beaches · Nature',
+    interests: ['coastal-escapes', 'education-hubs'],
+    searchAliases: ['visakhapatnam', 'vizag', 'waltair'],
+    imageAlt: 'Visakhapatnam coastline along RK Beach framed by green hills',
+    order: 1,
+  },
+  {
+    slug: 'guntur',
+    name: 'Guntur',
+    district: 'Guntur district · Andhra Pradesh',
+    districtKey: 'guntur',
+    description: 'A spirited city, rooted in rich heritage.',
+    tagsLabel: 'Education · Heritage',
+    interests: ['education-hubs', 'heritage-culture'],
+    searchAliases: ['guntur'],
+    imageAlt: 'Historic Amaravati Maha Stupa near Guntur surrounded by lawns',
+    order: 2,
+  },
+  {
+    slug: 'tirupati',
+    name: 'Tirupati',
+    district: 'Tirupati district · Andhra Pradesh',
+    districtKey: 'tirupati',
+    description: 'Sacred hills. Inspiring new beginnings.',
+    tagsLabel: 'Spirituality · Hills',
+    interests: ['spiritual-journeys', 'heritage-culture'],
+    searchAliases: ['tirupati', 'tirumala temple town'],
+    imageAlt: 'Temple architecture and lush green hills in Tirupati',
+    order: 3,
+  },
+];
+
+export const PILOT_PLACES: readonly CanonicalPlaceRecord[] = [
+  {
+    slug: 'prakasam-barrage',
+    title: 'Prakasam Barrage',
+    subtitle: 'Vijayawada · Andhra Pradesh',
+    description: 'A golden-hour walk along the Krishna.',
+    tags: 'LANDMARK',
+    fallbackKind: 'landmark',
+    fallbackKicker: 'RIVERFRONT LANDMARK',
+    route: ['/places', 'prakasam-barrage'],
+    searchAliases: ['prakasam', 'barrage', 'krishna'],
+  },
+  {
+    slug: 'rk-beach',
+    title: 'RK Beach',
+    subtitle: 'Visakhapatnam · Andhra Pradesh',
+    description: 'Sea breeze, slow walks and coastal views.',
+    tags: 'BEACH',
+    fallbackKind: 'beach',
+    fallbackKicker: 'COASTAL PROMENADE',
+    route: ['/places', 'rk-beach'],
+    searchAliases: ['rk beach', 'ramakrishna beach', 'beach'],
+  },
+  {
+    slug: 'amaravati-stupa',
+    title: 'Amaravati Stupa',
+    subtitle: 'Near Guntur · Andhra Pradesh',
+    description: 'Discover Andhra’s Buddhist heritage.',
+    tags: 'HERITAGE',
+    fallbackKind: 'heritage',
+    fallbackKicker: 'ANCIENT HERITAGE',
+    route: ['/places', 'amaravati-stupa'],
+    searchAliases: ['amaravati', 'stupa'],
+  },
+  {
+    slug: 'tirumala-hills',
+    title: 'Tirumala Hills',
+    subtitle: 'Tirupati · Andhra Pradesh',
+    description: 'A peaceful escape above the city.',
+    tags: 'SPIRITUAL',
+    fallbackKind: 'spiritual',
+    fallbackKicker: 'SACRED HILLS',
+    route: ['/places', 'tirumala-hills'],
+    searchAliases: ['tirumala', 'hills'],
+  },
+];
+
+export interface CityImagePaths {
+  readonly thumb600: string;
+  readonly full1080: string;
+  readonly srcset: string;
+}
+
+export function getCityImagePaths(slug: string): CityImagePaths {
+  const thumb600 = `/assets/images/city-${slug}-600w.webp`;
+  const full1080 = `/assets/images/city-${slug}-1080w.webp`;
+  return {
+    thumb600,
+    full1080,
+    srcset: `${thumb600} 600w, ${full1080} 1080w`,
+  };
+}
+
+export function matchesWholeSearchTerm(normalizedQuery: string, term: string): boolean {
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|\\b)${escaped}(?:\\b|$)`, 'i').test(normalizedQuery);
+}
+
+export function resolveCanonicalCitySlug(rawQuery: string): string | null {
+  const normalized = rawQuery.trim().toLowerCase();
+  if (!normalized) {
+    return null;
+  }
+
+  for (const city of PILOT_CITIES) {
+    if (city.searchAliases.some((alias) => matchesWholeSearchTerm(normalized, alias))) {
+      return city.slug;
+    }
+  }
+  return null;
+}
+
+export function resolveCanonicalPlaceSlug(rawQuery: string): string | null {
+  const normalized = rawQuery.trim().toLowerCase();
+  if (!normalized) {
+    return null;
+  }
+
+  for (const place of PILOT_PLACES) {
+    if (place.searchAliases.some((alias) => matchesWholeSearchTerm(normalized, alias))) {
+      return place.slug;
+    }
+  }
+  return null;
+}

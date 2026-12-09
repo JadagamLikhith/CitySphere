@@ -12,6 +12,7 @@ export type HeadingLevel = 'h1' | 'h2' | 'h3';
 })
 export class SectionHeadingComponent {
   readonly title = input.required<string>();
+  readonly headingId = input<string | null>(null);
   readonly subtitle = input<string | null>(null);
   readonly eyebrow = input<string | null>(null);
   readonly headingLevel = input<HeadingLevel>('h2');

@@ -6,13 +6,17 @@
 
     @switch (headingLevel()) {
       @case ('h1') {
-        <h1 class="cs-heading__title cs-heading__title--lg">{{ title() }}</h1>
+        <h1 [attr.id]="headingId()" class="cs-heading__title cs-heading__title--lg">
+          {{ title() }}
+        </h1>
       }
       @case ('h3') {
-        <h3 class="cs-heading__title cs-heading__title--sm">{{ title() }}</h3>
+        <h3 [attr.id]="headingId()" class="cs-heading__title cs-heading__title--sm">
+          {{ title() }}
+        </h3>
       }
       @default {
-        <h2 class="cs-heading__title">{{ title() }}</h2>
+        <h2 [attr.id]="headingId()" class="cs-heading__title">{{ title() }}</h2>
       }
     }
 

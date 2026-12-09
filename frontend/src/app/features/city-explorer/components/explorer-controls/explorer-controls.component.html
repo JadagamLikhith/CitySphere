@@ -1,0 +1,121 @@
+<section class="explorer-controls" aria-label="Search and filters">
+  <div class="cs-container explorer-controls__stack">
+    <form
+      class="explorer-search-bar"
+      role="search"
+      aria-label="Search pilot cities and districts"
+      (submit)="onSearchSubmit($event)"
+    >
+      <div class="explorer-search-input-wrap">
+        <label class="cs-sr-only" for="explorer-search-input">Search cities or districts</label>
+        <img src="/assets/icons/search.svg" alt="" width="20" height="20" aria-hidden="true" />
+        <input
+          id="explorer-search-input"
+          class="explorer-search-input"
+          type="search"
+          name="q"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          placeholder="Search cities or districts"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="explorer-select-wrap">
+        <label class="cs-sr-only" for="explorer-district-select">Filter by district</label>
+        <select
+          id="explorer-district-select"
+          class="explorer-select"
+          [value]="selectedDistrict()"
+          (change)="onDistrictChange($event)"
+        >
+          @for (district of districtOptions; track district.value) {
+            <option
+              [value]="district.value"
+              [selected]="selectedDistrict() === district.value"
+              [attr.selected]="selectedDistrict() === district.value ? '' : null"
+            >
+              {{ district.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="explorer-select__chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <div class="explorer-select-wrap">
+        <label class="cs-sr-only" for="explorer-interest-select">Filter by interest</label>
+        <select
+          id="explorer-interest-select"
+          class="explorer-select"
+          [value]="selectedInterest()"
+          (change)="onInterestSelectChange($event)"
+        >
+          @for (interest of interestOptions; track interest.value) {
+            <option
+              [value]="interest.value"
+              [selected]="selectedInterest() === interest.value"
+              [attr.selected]="selectedInterest() === interest.value ? '' : null"
+            >
+              {{ interest.value === 'all' ? 'All interests' : interest.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="explorer-select__chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <app-button type="submit" variant="primary" size="md">Search cities</app-button>
+    </form>
+
+    <div class="explorer-pills-row">
+      <div class="explorer-pills" role="group" aria-label="Interest filters">
+        @for (pill of interestOptions; track pill.value) {
+          <button
+            type="button"
+            class="explorer-pill"
+            [class.explorer-pill--active]="selectedInterest() === pill.value"
+            [attr.aria-pressed]="selectedInterest() === pill.value"
+            (click)="interestChange.emit(pill.value)"
+          >
+            {{ pill.label }}
+          </button>
+        }
+      </div>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="explorer-reset-link" (click)="resetRequested.emit()">
+          Reset filters
+        </button>
+      }
+    </div>
+  </div>
+</section>

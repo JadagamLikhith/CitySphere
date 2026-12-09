@@ -104,6 +104,12 @@ describe('HomeComponent (Landing Page)', () => {
     expect(resolveLandingSearchRoute('vizag')).toEqual({
       commands: ['/cities', 'visakhapatnam'],
     });
+    expect(resolveLandingSearchRoute('waltair')).toEqual({
+      commands: ['/cities', 'visakhapatnam'],
+    });
+    expect(resolveLandingSearchRoute('bezawada')).toEqual({
+      commands: ['/cities', 'vijayawada'],
+    });
     expect(resolveLandingSearchRoute('RK Beach')).toEqual({
       commands: ['/places', 'rk-beach'],
     });
