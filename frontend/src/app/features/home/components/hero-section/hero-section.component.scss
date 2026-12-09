@@ -1,0 +1,223 @@
+@use 'breakpoints' as bp;
+
+:host {
+  --cs-on-navy-caption: #ccd8eb;
+  display: block;
+}
+
+.hero {
+  background-color: var(--cs-soft);
+  padding-block: var(--cs-space-16);
+
+  @include bp.down(md) {
+    padding-block: var(--cs-space-10);
+  }
+}
+
+.hero__inner {
+  align-items: center;
+  display: grid;
+  gap: 3.5rem;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+
+  @include bp.down(md) {
+    gap: var(--cs-space-8);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.hero__message {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-5);
+}
+
+.hero__badge {
+  align-items: center;
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-pill);
+  color: var(--cs-blue);
+  display: inline-flex;
+  font-size: var(--cs-font-2xs);
+  font-weight: 600;
+  gap: var(--cs-space-2);
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  padding: 7px var(--cs-space-3);
+}
+
+.hero__title {
+  color: var(--cs-navy);
+  font-size: clamp(2.125rem, 4.2vw, 3.375rem);
+  font-weight: 700;
+  letter-spacing: -0.033em;
+  line-height: 1.12;
+}
+
+.hero__lead {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-lg);
+  line-height: 1.45;
+
+  @include bp.down(sm) {
+    br {
+      display: none;
+    }
+  }
+}
+
+.hero__search {
+  align-items: center;
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-border-control);
+  border-radius: var(--cs-radius-md);
+  display: flex;
+  gap: 0.875rem;
+  padding: var(--cs-space-2) var(--cs-space-2) var(--cs-space-2) 0.875rem;
+  transition:
+    border-color var(--cs-transition-fast),
+    box-shadow var(--cs-transition-fast);
+  width: 100%;
+
+  &:focus-within {
+    border-color: var(--cs-blue);
+    box-shadow:
+      0 0 0 1px var(--cs-blue),
+      var(--cs-focus-ring);
+  }
+}
+
+.hero__search-icon {
+  flex-shrink: 0;
+}
+
+.hero__search-input {
+  background: transparent;
+  border: 0;
+  color: var(--cs-ink);
+  flex: 1;
+  font-size: var(--cs-font-md);
+  line-height: 1.45;
+  min-width: 0;
+
+  &::placeholder {
+    color: var(--cs-muted);
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.hero__popular,
+.hero__popular-links,
+.hero__trust {
+  align-items: center;
+  color: var(--cs-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--cs-font-xs);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.hero__popular {
+  gap: var(--cs-space-1_5);
+}
+
+.hero__popular-links {
+  gap: var(--cs-space-2);
+}
+
+.hero__popular-link {
+  align-items: center;
+  border-radius: var(--cs-radius-xs);
+  color: var(--cs-muted);
+  display: inline-flex;
+  min-height: 40px;
+  min-width: 44px;
+  padding-inline: var(--cs-space-1_5);
+  text-decoration: none;
+  transition: color var(--cs-transition-fast);
+
+  @include bp.down(md) {
+    min-height: var(--cs-touch-target);
+    padding-inline: var(--cs-space-2);
+  }
+
+  &:hover {
+    color: var(--cs-blue);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.hero__trust {
+  gap: var(--cs-space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero__trust-item {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--cs-space-2);
+}
+
+.hero__preview {
+  border-radius: var(--cs-radius-xl);
+  display: block;
+  height: 374px;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 3px;
+  }
+
+  @include bp.down(sm) {
+    height: 300px;
+  }
+}
+
+.hero__preview-img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.hero__preview-caption {
+  background-color: var(--cs-navy);
+  border-radius: var(--cs-radius-md);
+  bottom: var(--cs-space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-1);
+  left: var(--cs-space-5);
+  padding: var(--cs-space-4) var(--cs-space-5);
+  position: absolute;
+  right: var(--cs-space-5);
+}
+
+.hero__preview-name {
+  color: var(--cs-white);
+  font-size: 1.4375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero__preview-sub {
+  color: var(--cs-on-navy-caption);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}

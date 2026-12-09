@@ -1,0 +1,23 @@
+<section class="categories-section" aria-label="Service categories">
+  <div class="cs-container categories-section__stack">
+    <app-section-heading
+      title="Your city, at your fingertips"
+      subtitle="Everything you need, all in one place."
+      actionLabel="View all services →"
+      actionLink="/services"
+    />
+
+    <div class="categories-grid">
+      @for (category of categories(); track category.slug) {
+        <a
+          class="category-tile"
+          [routerLink]="['/services']"
+          [queryParams]="{ category: category.slug }"
+        >
+          <img [src]="category.iconPath" alt="" width="24" height="24" aria-hidden="true" />
+          <span class="category-tile__label">{{ category.label }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>

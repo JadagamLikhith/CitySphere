@@ -1,0 +1,42 @@
+<app-hero-section />
+
+<section class="home-section home-section--white" aria-label="Popular cities">
+  <div class="cs-container home-section__stack">
+    <app-section-heading
+      title="Find your next city"
+      subtitle="Four cities. Endless ways to belong."
+      actionLabel="Explore all cities →"
+      actionLink="/explore"
+    />
+
+    <div class="showcase-grid">
+      @for (city of featuredCities; track city.slug; let first = $first) {
+        <app-city-highlight-card [item]="city" [priority]="first" />
+      }
+    </div>
+  </div>
+</section>
+
+<app-service-categories [categories]="serviceCategories" />
+
+<section
+  class="home-section home-section--soft home-section--tight"
+  aria-label="Featured destinations"
+>
+  <div class="cs-container home-section__stack">
+    <app-section-heading
+      title="A little discovery goes a long way"
+      subtitle="Iconic places, local stories and your next favourite spot."
+      actionLabel="Explore on city map →"
+      actionLink="/map"
+    />
+
+    <div class="showcase-grid">
+      @for (destination of featuredDestinations; track destination.slug) {
+        <app-city-highlight-card [item]="destination" />
+      }
+    </div>
+  </div>
+</section>
+
+<app-promo-banners />

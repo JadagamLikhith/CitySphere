@@ -1,30 +1,26 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SectionHeadingComponent } from '../../shared/ui';
+import { CityHighlightCardComponent } from './components/city-highlight-card/city-highlight-card.component';
+import { HeroSectionComponent } from './components/hero-section/hero-section.component';
+import { PromoBannersComponent } from './components/promo-banners/promo-banners.component';
+import { ServiceCategoriesComponent } from './components/service-categories/service-categories.component';
+import { FEATURED_CITIES, FEATURED_DESTINATIONS, SERVICE_CATEGORIES } from './home.data';
 
 @Component({
   selector: 'app-home',
-  template: `
-    <section class="cs-container home-stub">
-      <div class="cs-card home-stub__card">
-        <span class="cs-pill">CitySphere · Landing Page</span>
-        <h1>Discover Your City. Simplify Your Life.</h1>
-        <p class="cs-lead">
-          Angular 22 SSR shell, design tokens, and routing foundation initialized.
-        </p>
-      </div>
-    </section>
-  `,
-  styles: `
-    .home-stub {
-      padding-block: var(--cs-space-16);
-    }
-
-    .home-stub__card {
-      display: grid;
-      gap: var(--cs-space-4);
-      justify-items: start;
-      padding: var(--cs-space-8);
-    }
-  `,
+  imports: [
+    SectionHeadingComponent,
+    HeroSectionComponent,
+    CityHighlightCardComponent,
+    ServiceCategoriesComponent,
+    PromoBannersComponent,
+  ],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomeComponent {}
+export class HomeComponent {
+  protected readonly featuredCities = FEATURED_CITIES;
+  protected readonly serviceCategories = SERVICE_CATEGORIES;
+  protected readonly featuredDestinations = FEATURED_DESTINATIONS;
+}

@@ -1,0 +1,103 @@
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="cs-container hero__inner">
+    <div class="hero__message">
+      <div class="hero__badge">
+        <img
+          src="/assets/icons/location-pin.svg"
+          alt=""
+          width="16"
+          height="16"
+          aria-hidden="true"
+        />
+        <span>EXPLORE ANDHRA PRADESH</span>
+      </div>
+
+      <h1 id="hero-heading" class="hero__title">
+        Discover Your City.<br />
+        Simplify Your Life.
+      </h1>
+
+      <p class="hero__lead">
+        From everyday essentials to extraordinary experiences.<br />
+        Find your place, plan your budget, and feel at home.
+      </p>
+
+      <form
+        class="hero__search"
+        role="search"
+        aria-label="Search cities, places, or services"
+        (submit)="onSearchSubmit($event)"
+      >
+        <label class="cs-sr-only" for="hero-search-input"> Search a city, place or service </label>
+        <img
+          class="hero__search-icon"
+          src="/assets/icons/search.svg"
+          alt=""
+          width="20"
+          height="20"
+          aria-hidden="true"
+        />
+        <input
+          id="hero-search-input"
+          class="hero__search-input"
+          type="search"
+          name="q"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          placeholder="Search a city, place or service"
+          autocomplete="off"
+        />
+        <app-button type="submit" variant="primary" size="md">Search</app-button>
+      </form>
+
+      <div class="hero__popular">
+        <span class="hero__popular-label">Popular:</span>
+        <nav class="hero__popular-links" aria-label="Popular cities">
+          @for (city of popularCities; track city.slug) {
+            <a class="hero__popular-link" [routerLink]="['/cities', city.slug]">{{ city.label }}</a>
+          }
+        </nav>
+      </div>
+
+      <ul class="hero__trust">
+        @for (signalText of trustSignals; track signalText) {
+          <li class="hero__trust-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 7.3L5.4 10.2L11.5 4.1"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>{{ signalText }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <a
+      class="hero__preview"
+      [routerLink]="['/cities', heroPreviewCity.slug]"
+      aria-label="Explore Vijayawada city guide"
+    >
+      <img
+        class="hero__preview-img"
+        [src]="heroPreviewCity.imagePath"
+        [attr.srcset]="heroPreviewCity.imageSrcset"
+        [attr.sizes]="heroPreviewCity.imageSizes"
+        [alt]="heroPreviewCity.imageAlt"
+        width="1080"
+        height="720"
+        fetchpriority="high"
+      />
+      <div class="hero__preview-caption">
+        <span class="hero__preview-name">Vijayawada</span>
+        <span class="hero__preview-sub">
+          The city where your next chapter begins <span aria-hidden="true">↗</span>
+        </span>
+      </div>
+    </a>
+  </div>
+</section>
