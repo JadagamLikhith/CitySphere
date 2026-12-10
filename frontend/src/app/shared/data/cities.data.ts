@@ -216,3 +216,153 @@ export function getPilotCityBySlug(
 export function isKnownPilotCitySlug(slug: string | null | undefined): boolean {
   return getPilotCityBySlug(slug) !== undefined;
 }
+
+export interface CanonicalLocalityRecord {
+  readonly slug: string;
+  readonly citySlug: string;
+  readonly name: string;
+  readonly eyebrow: string;
+  readonly summary: string;
+  readonly featuredInCityDetails: boolean;
+}
+
+export const PILOT_CITY_LOCALITIES: readonly CanonicalLocalityRecord[] = [
+  {
+    slug: 'benz-circle',
+    citySlug: 'vijayawada',
+    name: 'Benz Circle',
+    eyebrow: 'WELL CONNECTED',
+    summary: 'Shopping, dining and easy city access.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'patamata',
+    citySlug: 'vijayawada',
+    name: 'Patamata',
+    eyebrow: 'EVERYDAY CONVENIENCE',
+    summary: 'Residential streets, schools and essentials.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'governorpet',
+    citySlug: 'vijayawada',
+    name: 'Governorpet',
+    eyebrow: 'CITY CENTRE',
+    summary: 'Markets, transport and established commerce.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'labbipet',
+    citySlug: 'vijayawada',
+    name: 'Labbipet',
+    eyebrow: 'RETAIL & OFFICES',
+    summary: 'Commercial lanes, coaching centres and daily errands.',
+    featuredInCityDetails: false,
+  },
+  {
+    slug: 'tadepalli',
+    citySlug: 'vijayawada',
+    name: 'Tadepalli',
+    eyebrow: 'RIVER CORRIDOR',
+    summary: 'Growing residential corridor linking Vijayawada and Amaravati.',
+    featuredInCityDetails: false,
+  },
+  {
+    slug: 'mvp-colony',
+    citySlug: 'visakhapatnam',
+    name: 'MVP Colony',
+    eyebrow: 'COASTAL RESIDENTIAL',
+    summary: 'Walkable blocks near Beach Road, parks and daily stores.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'madhurawada',
+    citySlug: 'visakhapatnam',
+    name: 'Madhurawada',
+    eyebrow: 'CAMPUS CORRIDOR',
+    summary: 'Growing residential pockets near tech hubs and colleges.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'dwaraka-nagar',
+    citySlug: 'visakhapatnam',
+    name: 'Dwaraka Nagar',
+    eyebrow: 'TRANSIT HUB',
+    summary: 'Central access to main bus corridors, clinics and markets.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'brodipet',
+    citySlug: 'guntur',
+    name: 'Brodipet',
+    eyebrow: 'STUDENT & RETAIL',
+    summary: 'Bookshops, coaching centres, cafés and bus connectivity.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'lakshmipuram',
+    citySlug: 'guntur',
+    name: 'Lakshmipuram',
+    eyebrow: 'RESIDENTIAL HUB',
+    summary: 'Quiet avenues, clinics, grocery stores and dining spots.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'arundelpet',
+    citySlug: 'guntur',
+    name: 'Arundelpet',
+    eyebrow: 'CENTRAL ACCESS',
+    summary: 'Established commercial lanes close to station roads.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'tiruchanur-road',
+    citySlug: 'tirupati',
+    name: 'Tiruchanur Road',
+    eyebrow: 'TRANSIT CORRIDOR',
+    summary: 'Direct access to pilgrim stays, transit links and dining.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'alipiri',
+    citySlug: 'tirupati',
+    name: 'Alipiri',
+    eyebrow: 'FOOTHILL ACCESS',
+    summary: 'Gateway to Tirumala steps, serene lanes and nearby colleges.',
+    featuredInCityDetails: true,
+  },
+  {
+    slug: 'balaji-colony',
+    citySlug: 'tirupati',
+    name: 'Balaji Colony',
+    eyebrow: 'STUDENT & FAMILY',
+    summary: 'Established residential blocks with markets and clinics.',
+    featuredInCityDetails: true,
+  },
+];
+
+export function getCityLocalities(
+  citySlug: string | null | undefined,
+): readonly CanonicalLocalityRecord[] {
+  if (!citySlug || citySlug === 'all') {
+    return PILOT_CITY_LOCALITIES;
+  }
+  return PILOT_CITY_LOCALITIES.filter((loc) => loc.citySlug === citySlug);
+}
+
+export function getFeaturedCityLocalities(citySlug: string): readonly CanonicalLocalityRecord[] {
+  return getCityLocalities(citySlug).filter((loc) => loc.featuredInCityDetails);
+}
+
+export function getLocalityBySlug(
+  localitySlug: string | null | undefined,
+  citySlug?: string | null,
+): CanonicalLocalityRecord | undefined {
+  if (!localitySlug) {
+    return undefined;
+  }
+  return PILOT_CITY_LOCALITIES.find(
+    (loc) =>
+      loc.slug === localitySlug && (!citySlug || citySlug === 'all' || loc.citySlug === citySlug),
+  );
+}

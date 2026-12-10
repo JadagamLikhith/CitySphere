@@ -5,6 +5,7 @@ import {
   PILOT_PLACES,
   SERVICE_CATEGORY_TILES,
   getCityImagePaths,
+  getFeaturedCityLocalities,
   getPilotCityBySlug,
 } from '../../shared/data/cities.data';
 
@@ -112,7 +113,6 @@ interface CitySupplementaryCopy {
   readonly aboutParagraphs: readonly string[];
   readonly goodToKnow: readonly CityFactRow[];
   readonly popularPlaces: readonly CityPopularPlaceItem[];
-  readonly localities: readonly CityLocalityItem[];
   readonly insights: readonly CityInsightItem[];
 }
 
@@ -202,26 +202,6 @@ const CITY_SUPPLEMENTARY_COPY: Readonly<Record<string, CitySupplementaryCopy>> =
         };
       })(),
     ],
-    localities: [
-      {
-        slug: 'benz-circle',
-        eyebrow: 'WELL CONNECTED',
-        name: 'Benz Circle',
-        summary: 'Shopping, dining and easy city access.',
-      },
-      {
-        slug: 'patamata',
-        eyebrow: 'EVERYDAY CONVENIENCE',
-        name: 'Patamata',
-        summary: 'Residential streets, schools and essentials.',
-      },
-      {
-        slug: 'governorpet',
-        eyebrow: 'CITY CENTRE',
-        name: 'Governorpet',
-        summary: 'Markets, transport and established commerce.',
-      },
-    ],
     insights: [
       { label: 'Connected by', value: 'Rail, road & air' },
       { label: 'City character', value: 'Riverside & urban' },
@@ -291,26 +271,6 @@ const CITY_SUPPLEMENTARY_COPY: Readonly<Record<string, CitySupplementaryCopy>> =
         route: ['/places', 'simhachalam-temple'],
         fallbackKind: 'spiritual',
         fallbackKicker: 'HILL SHRINE',
-      },
-    ],
-    localities: [
-      {
-        slug: 'mvp-colony',
-        eyebrow: 'COASTAL RESIDENTIAL',
-        name: 'MVP Colony',
-        summary: 'Walkable blocks near Beach Road, parks and daily stores.',
-      },
-      {
-        slug: 'madhurawada',
-        eyebrow: 'CAMPUS CORRIDOR',
-        name: 'Madhurawada',
-        summary: 'Growing residential pockets near tech hubs and colleges.',
-      },
-      {
-        slug: 'dwaraka-nagar',
-        eyebrow: 'TRANSIT HUB',
-        name: 'Dwaraka Nagar',
-        summary: 'Central access to main bus corridors, clinics and markets.',
       },
     ],
     insights: [
@@ -384,26 +344,6 @@ const CITY_SUPPLEMENTARY_COPY: Readonly<Record<string, CitySupplementaryCopy>> =
         fallbackKicker: 'CITY GARDEN',
       },
     ],
-    localities: [
-      {
-        slug: 'brodipet',
-        eyebrow: 'STUDENT & RETAIL',
-        name: 'Brodipet',
-        summary: 'Bookshops, coaching centres, cafés and bus connectivity.',
-      },
-      {
-        slug: 'lakshmipuram',
-        eyebrow: 'RESIDENTIAL HUB',
-        name: 'Lakshmipuram',
-        summary: 'Quiet avenues, clinics, grocery stores and dining spots.',
-      },
-      {
-        slug: 'arundelpet',
-        eyebrow: 'CENTRAL ACCESS',
-        name: 'Arundelpet',
-        summary: 'Established commercial lanes close to station roads.',
-      },
-    ],
     insights: [
       { label: 'Connected by', value: 'Rail & national highways' },
       { label: 'City character', value: 'Academic & heritage' },
@@ -475,26 +415,6 @@ const CITY_SUPPLEMENTARY_COPY: Readonly<Record<string, CitySupplementaryCopy>> =
         fallbackKicker: 'NATURE PARK',
       },
     ],
-    localities: [
-      {
-        slug: 'tiruchanur-road',
-        eyebrow: 'TRANSIT CORRIDOR',
-        name: 'Tiruchanur Road',
-        summary: 'Direct access to pilgrim stays, transit links and dining.',
-      },
-      {
-        slug: 'alipiri',
-        eyebrow: 'FOOTHILL ACCESS',
-        name: 'Alipiri',
-        summary: 'Gateway to Tirumala steps, serene lanes and nearby colleges.',
-      },
-      {
-        slug: 'balaji-colony',
-        eyebrow: 'STUDENT & FAMILY',
-        name: 'Balaji Colony',
-        summary: 'Established residential blocks with markets and clinics.',
-      },
-    ],
     insights: [
       { label: 'Connected by', value: 'Rail, road & regional air' },
       { label: 'City character', value: 'Foothill & devotional' },
@@ -532,7 +452,12 @@ export function getCityDetailsGuide(slug: string | null | undefined): CityDetail
     goodToKnow: copy.goodToKnow,
     popularPlacesSubtitle: `A few places to begin your ${canonical.name} story.`,
     popularPlaces: copy.popularPlaces,
-    localities: copy.localities,
+    localities: getFeaturedCityLocalities(canonical.slug).map((loc) => ({
+      slug: loc.slug,
+      eyebrow: loc.eyebrow,
+      name: loc.name,
+      summary: loc.summary,
+    })),
     insights: copy.insights,
     insightsDisclaimer: INSIGHTS_DISCLAIMER,
   };

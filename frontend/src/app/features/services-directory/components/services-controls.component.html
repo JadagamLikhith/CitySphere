@@ -1,0 +1,93 @@
+<section class="services-controls" aria-label="Search and category filters">
+  <div class="cs-container services-controls__stack">
+    <form
+      class="services-search-bar"
+      role="search"
+      aria-label="Search services and cities"
+      (submit)="onSearchSubmit($event)"
+    >
+      <div class="services-search-input-wrap">
+        <label class="cs-sr-only" for="services-search-input">
+          Search hospitals, colleges, restaurants, and services
+        </label>
+        <img src="/assets/icons/search.svg" alt="" width="20" height="20" aria-hidden="true" />
+        <input
+          id="services-search-input"
+          class="services-search-input"
+          type="search"
+          name="q"
+          [value]="searchQuery()"
+          (input)="onSearchInput($event)"
+          placeholder="Search hospitals, colleges, restaurants…"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="services-select-wrap">
+        <label class="cs-sr-only" for="services-city-select">Filter by city</label>
+        <select
+          id="services-city-select"
+          class="services-select"
+          [value]="selectedCity()"
+          (change)="onCitySelectChange($event)"
+        >
+          @for (cityOpt of cityOptions; track cityOpt.value) {
+            <option
+              [value]="cityOpt.value"
+              [selected]="selectedCity() === cityOpt.value"
+              [attr.selected]="selectedCity() === cityOpt.value ? '' : null"
+            >
+              {{ cityOpt.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="services-select__chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <app-button type="submit" variant="primary" size="md">Search services</app-button>
+    </form>
+
+    <div class="services-pills-row">
+      <div
+        id="services-category-pills"
+        class="services-pills"
+        role="group"
+        aria-label="Service categories"
+        tabindex="-1"
+      >
+        @for (cat of categoryOptions; track cat.slug) {
+          <button
+            type="button"
+            class="services-pill"
+            [class.services-pill--active]="selectedCategory() === cat.slug"
+            [attr.aria-pressed]="selectedCategory() === cat.slug"
+            (click)="categoryChange.emit(cat.slug)"
+          >
+            {{ cat.label }}
+          </button>
+        }
+      </div>
+
+      @if (hasActiveFilters()) {
+        <button type="button" class="services-reset-link" (click)="resetRequested.emit()">
+          Reset filters
+        </button>
+      }
+    </div>
+  </div>
+</section>

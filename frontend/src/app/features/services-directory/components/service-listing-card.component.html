@@ -1,0 +1,31 @@
+<app-card tone="default" padding="lg" [interactive]="true">
+  <article class="listing-card">
+    <div class="listing-card__icon-tile" aria-hidden="true">
+      <img [src]="service().iconPath" alt="" width="24" height="24" />
+    </div>
+
+    <div class="listing-card__body">
+      <div class="listing-card__meta-row">
+        <p class="listing-card__eyebrow">{{ service().categoryEyebrow }}</p>
+        <app-badge variant="neutral" size="sm">Sample listing</app-badge>
+      </div>
+
+      <h3 class="listing-card__title">{{ service().name }}</h3>
+      <p class="listing-card__location">{{ service().localityName }}, {{ service().cityName }}</p>
+      <p class="listing-card__summary">{{ service().summary }}</p>
+
+      <div class="listing-card__actions">
+        <a class="listing-card__primary-link" [routerLink]="['/places', service().slug]">
+          View details →
+        </a>
+        <a
+          class="listing-card__map-link"
+          [routerLink]="['/map']"
+          [queryParams]="{ city: service().citySlug, service: service().slug }"
+        >
+          View on map ↗
+        </a>
+      </div>
+    </div>
+  </article>
+</app-card>

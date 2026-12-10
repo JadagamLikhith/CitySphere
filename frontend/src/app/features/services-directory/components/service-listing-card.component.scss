@@ -1,0 +1,115 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.listing-card {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--cs-space-5);
+
+  @include bp.down(sm) {
+    flex-direction: column;
+    gap: var(--cs-space-4);
+  }
+}
+
+.listing-card__icon-tile {
+  align-items: center;
+  background-color: var(--cs-pale);
+  border-radius: var(--cs-radius-md);
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 72px;
+  justify-content: center;
+  width: 72px;
+}
+
+.listing-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  min-width: 0;
+  width: 100%;
+}
+
+.listing-card__meta-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+  justify-content: space-between;
+}
+
+.listing-card__eyebrow {
+  color: var(--cs-blue);
+  font-size: var(--cs-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.listing-card__title {
+  color: var(--cs-ink);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.listing-card__location,
+.listing-card__summary {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+.listing-card__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-3);
+  justify-content: space-between;
+  margin-top: var(--cs-space-1);
+}
+
+.listing-card__primary-link,
+.listing-card__map-link {
+  align-items: center;
+  border-radius: var(--cs-radius-xs);
+  display: inline-flex;
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+  min-height: 32px;
+  text-decoration: none;
+
+  @include bp.down(md) {
+    min-height: var(--cs-touch-target);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.listing-card__primary-link {
+  color: var(--cs-blue);
+  font-weight: 600;
+}
+
+.listing-card__map-link {
+  color: var(--cs-muted);
+  font-weight: 500;
+
+  &:hover {
+    color: var(--cs-ink);
+  }
+}

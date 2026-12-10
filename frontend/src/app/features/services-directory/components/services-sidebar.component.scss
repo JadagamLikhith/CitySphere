@@ -1,0 +1,130 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.services-sidebar__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-6);
+}
+
+.services-sidebar__header {
+  align-items: center;
+  display: flex;
+  gap: var(--cs-space-4);
+  justify-content: space-between;
+}
+
+.services-sidebar__title {
+  color: var(--cs-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.services-sidebar__reset {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--cs-radius-xs);
+  color: var(--cs-blue);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--cs-font-xs);
+  font-weight: 500;
+  min-height: 32px;
+  padding-inline: var(--cs-space-1);
+
+  @include bp.down(md) {
+    min-height: var(--cs-touch-target);
+    padding-inline: var(--cs-space-2);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.services-filter-group {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.services-filter-group__legend {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: var(--cs-space-1);
+}
+
+.services-filter-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.services-filter-group__hint {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  line-height: 1.4;
+}
+
+.services-assistant-box {
+  background-color: var(--cs-soft);
+  border-radius: var(--cs-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-4);
+}
+
+.services-assistant-box__title {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-sm);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.services-assistant-box__desc {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}
+
+.services-assistant-box__link {
+  align-items: center;
+  align-self: flex-start;
+  border-radius: var(--cs-radius-xs);
+  color: var(--cs-blue);
+  display: inline-flex;
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+  line-height: 1.45;
+  min-height: 32px;
+  text-decoration: none;
+
+  @include bp.down(md) {
+    min-height: var(--cs-touch-target);
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}

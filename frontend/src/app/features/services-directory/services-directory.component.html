@@ -1,0 +1,139 @@
+<section class="services-intro" aria-labelledby="services-heading">
+  <div class="cs-container services-intro__inner">
+    <p class="cs-eyebrow">DISCOVER / SERVICES</p>
+    <h1 id="services-heading" class="services-intro__title">The right services. Right here.</h1>
+    <p class="services-intro__subtitle">
+      Find trusted places for the things that matter, from everyday care to your next chapter.
+    </p>
+  </div>
+</section>
+
+<app-services-controls
+  [searchQuery]="searchQuery()"
+  [selectedCity]="selectedCity()"
+  [selectedCategory]="selectedCategory()"
+  [hasActiveFilters]="hasActiveFilters()"
+  (searchChange)="onSearchChange($event)"
+  (searchSubmit)="onSearchSubmit()"
+  (cityChange)="onCityChange($event)"
+  (categoryChange)="onCategoryChange($event)"
+  (resetRequested)="resetFilters()"
+/>
+
+<section class="services-results" aria-labelledby="services-results-heading">
+  <div class="cs-container services-results__stack">
+    <div class="services-transparency-note" role="note">
+      <svg
+        class="services-transparency-note__icon"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+        <path
+          d="M12 10.5v5.5m0-8.5h.01"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <p class="services-transparency-note__text">{{ transparencyNote }}</p>
+    </div>
+
+    <div class="services-workspace">
+      <app-services-sidebar
+        [selectedCity]="selectedCity()"
+        [selectedLocality]="selectedLocality()"
+        [selectedFeatures]="selectedFeatures()"
+        [selectedDistance]="selectedDistance()"
+        (localityChange)="onLocalityChange($event)"
+        (featureToggled)="onFeatureToggle($event)"
+        (distanceChange)="onDistanceChange($event)"
+        (resetRequested)="resetFilters()"
+      />
+
+      <div class="services-listings-col">
+        <div class="services-toolbar">
+          <div class="services-toolbar__copy">
+            <h2
+              #resultsHeading
+              id="services-results-heading"
+              class="services-toolbar__title"
+              tabindex="-1"
+            >
+              {{ resultsTitle() }}
+            </h2>
+            <p class="services-toolbar__subtitle" aria-live="polite">{{ resultsSubtitle() }}</p>
+          </div>
+
+          <label class="services-sort" for="services-sort-select">
+            <span class="cs-sr-only">Sort services by</span>
+            <select
+              id="services-sort-select"
+              class="services-sort__select"
+              aria-label="Sort services by"
+              [value]="selectedSort()"
+              (change)="onSortChange($event)"
+            >
+              @for (sortOpt of sortOptions; track sortOpt.value) {
+                <option
+                  [value]="sortOpt.value"
+                  [selected]="selectedSort() === sortOpt.value"
+                  [attr.selected]="selectedSort() === sortOpt.value ? '' : null"
+                >
+                  {{ sortOpt.label }}
+                </option>
+              }
+            </select>
+            <svg
+              class="services-sort__chevron"
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </label>
+        </div>
+
+        @if (filteredServices().length > 0) {
+          <div class="services-list">
+            @for (service of filteredServices(); track service.id) {
+              <app-service-listing-card [service]="service" />
+            }
+          </div>
+        } @else {
+          <app-empty-state
+            headingLevel="h3"
+            title="No matching services found"
+            description="Try clearing your search query, switching cities, or resetting sidebar filters to browse all sample service categories."
+            actionLabel="Reset filters"
+            (actionClick)="resetFilters()"
+          />
+        }
+
+        <div class="services-more-prompt">
+          <div class="services-more-prompt__copy">
+            <p class="services-more-prompt__title">Looking for schools, stays or transport?</p>
+            <p class="services-more-prompt__desc">Choose a category above to narrow your search.</p>
+          </div>
+          <app-button variant="secondary" size="md" (click)="scrollToCategoryFilters()">
+            Explore categories
+          </app-button>
+        </div>
+
+        <p class="services-disclaimer">{{ listingsDisclaimer }}</p>
+      </div>
+    </div>
+  </div>
+</section>

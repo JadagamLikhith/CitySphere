@@ -1,0 +1,75 @@
+<aside class="services-sidebar" aria-label="Filter service listings">
+  <app-card tone="default" padding="lg">
+    <div class="services-sidebar__stack">
+      <div class="services-sidebar__header">
+        <h3 class="services-sidebar__title">Filters</h3>
+        <button type="button" class="services-sidebar__reset" (click)="resetRequested.emit()">
+          Reset
+        </button>
+      </div>
+
+      <fieldset class="services-filter-group">
+        <legend class="services-filter-group__legend">Locality</legend>
+        <div class="services-filter-group__options">
+          <app-radio
+            label="All localities"
+            name="services-locality"
+            value="all"
+            [selectedValue]="selectedLocality()"
+            (selectedValueChange)="onLocalityValueChange($event)"
+          />
+          @for (loc of localityOptions(); track loc.slug) {
+            <app-radio
+              [label]="loc.name"
+              name="services-locality"
+              [value]="loc.slug"
+              [selectedValue]="selectedLocality()"
+              (selectedValueChange)="onLocalityValueChange($event)"
+            />
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="services-filter-group">
+        <legend class="services-filter-group__legend">Listing features</legend>
+        <div class="services-filter-group__options">
+          @for (feat of featureOptions; track feat.key) {
+            <app-checkbox
+              [label]="feat.label"
+              [checked]="selectedFeatures().includes(feat.key)"
+              (checkedChange)="featureToggled.emit({ key: feat.key, checked: $event })"
+            />
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="services-filter-group">
+        <legend class="services-filter-group__legend">Distance</legend>
+        <div class="services-filter-group__options">
+          @for (dist of distanceOptions; track dist.value) {
+            <app-radio
+              [label]="dist.label"
+              name="services-distance"
+              [value]="dist.value"
+              [selectedValue]="selectedDistance()"
+              (selectedValueChange)="onDistanceValueChange($event)"
+            />
+          }
+        </div>
+        <p class="services-filter-group__hint">Indicative city-centre band (sample data).</p>
+      </fieldset>
+
+      <div class="services-assistant-box">
+        <p class="services-assistant-box__title">Not sure where to start?</p>
+        <p class="services-assistant-box__desc">Tell the City Assistant what you need.</p>
+        <a
+          class="services-assistant-box__link"
+          [routerLink]="['/assistant']"
+          [queryParams]="selectedCity() !== 'all' ? { city: selectedCity() } : null"
+        >
+          Ask the assistant →
+        </a>
+      </div>
+    </div>
+  </app-card>
+</aside>
