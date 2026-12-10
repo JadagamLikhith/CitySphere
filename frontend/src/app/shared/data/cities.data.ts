@@ -1,7 +1,29 @@
 import { CityInterestTag } from '../../core/api/models/city.models';
+import { ServiceCategorySlug } from '../../core/api/models/service.models';
 
 export type PilotDistrictKey = 'ntr' | 'visakhapatnam' | 'guntur' | 'tirupati';
 export type DestinationVisualKind = 'landmark' | 'beach' | 'heritage' | 'spiritual';
+
+export interface CanonicalServiceCategory {
+  readonly slug: ServiceCategorySlug;
+  readonly label: string;
+  readonly iconPath: string;
+}
+
+export const SERVICE_CATEGORY_TILES: readonly CanonicalServiceCategory[] = [
+  { slug: 'hospitals', label: 'Hospitals', iconPath: '/assets/icons/category-hospitals.svg' },
+  { slug: 'colleges', label: 'Colleges', iconPath: '/assets/icons/category-colleges.svg' },
+  { slug: 'schools', label: 'Schools', iconPath: '/assets/icons/category-schools.svg' },
+  {
+    slug: 'pgs-hostels',
+    label: 'PGs & hostels',
+    iconPath: '/assets/icons/category-pgs-hostels.svg',
+  },
+  { slug: 'restaurants', label: 'Restaurants', iconPath: '/assets/icons/category-restaurants.svg' },
+  { slug: 'shopping', label: 'Shopping', iconPath: '/assets/icons/category-shopping.svg' },
+  { slug: 'transport', label: 'Transport', iconPath: '/assets/icons/category-transport.svg' },
+  { slug: 'government', label: 'Government', iconPath: '/assets/icons/category-government.svg' },
+];
 
 export interface CanonicalCityRecord {
   readonly slug: string;
@@ -180,4 +202,17 @@ export function resolveCanonicalPlaceSlug(rawQuery: string): string | null {
     }
   }
   return null;
+}
+
+export function getPilotCityBySlug(
+  slug: string | null | undefined,
+): CanonicalCityRecord | undefined {
+  if (!slug) {
+    return undefined;
+  }
+  return PILOT_CITIES.find((city) => city.slug === slug);
+}
+
+export function isKnownPilotCitySlug(slug: string | null | undefined): boolean {
+  return getPilotCityBySlug(slug) !== undefined;
 }

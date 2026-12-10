@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.place-card {
+  border-radius: var(--cs-radius-card);
+  color: inherit;
+  display: block;
+  height: 100%;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.place-card__media {
+  background-color: var(--cs-soft);
+  border-radius: var(--cs-radius-card) var(--cs-radius-card) 0 0;
+  height: 164px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.place-card__img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--cs-transition-fast);
+  width: 100%;
+}
+
+.place-card:hover .place-card__img {
+  transform: scale(1.03);
+}
+
+.place-card__fallback {
+  align-items: center;
+  background: linear-gradient(180deg, var(--cs-pale) 0%, var(--cs-soft) 100%);
+  border-bottom: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-card) var(--cs-radius-card) 0 0;
+  color: var(--cs-blue);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  height: 164px;
+  justify-content: center;
+  padding: var(--cs-space-4);
+  width: 100%;
+}
+
+.place-card__fallback-badge {
+  align-items: center;
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-pale-border);
+  border-radius: var(--cs-radius-pill);
+  box-shadow: var(--cs-shadow-sm);
+  color: var(--cs-blue);
+  display: inline-flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.place-card__fallback-kicker {
+  color: var(--cs-navy);
+  font-size: var(--cs-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.place-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  min-height: 164px;
+  padding: var(--cs-space-5);
+}
+
+.place-card__title-row {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--cs-space-2);
+  justify-content: space-between;
+}
+
+.place-card__title {
+  color: var(--cs-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.place-card__arrow {
+  color: var(--cs-blue);
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.place-card__location {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.place-card__desc {
+  color: var(--cs-muted);
+  flex: 1;
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+.place-card__note {
+  color: var(--cs-blue);
+  font-size: var(--cs-font-2xs);
+  font-weight: 500;
+  line-height: 1.45;
+}

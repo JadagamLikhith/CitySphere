@@ -27,7 +27,7 @@
 
   <div class="cs-heading__actions">
     @if (actionLabel() && actionLink()) {
-      <a class="cs-heading__link" [routerLink]="actionLink()">
+      <a class="cs-heading__link" [routerLink]="actionLink()" [queryParams]="actionQueryParams()">
         {{ actionLabel() }}
       </a>
     }

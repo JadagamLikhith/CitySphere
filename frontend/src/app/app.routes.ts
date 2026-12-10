@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+import { CanMatchFn, ResolveFn, Routes } from '@angular/router';
 import {
   adminPlaceholderMatchGuard,
   authPlaceholderMatchGuard,
@@ -8,6 +8,15 @@ import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.compon
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 import { UserDashboardLayoutComponent } from './layouts/user-dashboard-layout/user-dashboard-layout.component';
+import { getPilotCityBySlug, isKnownPilotCitySlug } from './shared/data/cities.data';
+
+const validCitySlugMatchGuard: CanMatchFn = (_route, segments) =>
+  isKnownPilotCitySlug(segments[1]?.path);
+
+const cityDetailsTitleResolver: ResolveFn<string> = (route) => {
+  const city = getPilotCityBySlug(route.paramMap.get('slug'));
+  return city ? `${city.name} — CitySphere` : 'City Details — CitySphere';
+};
 
 export const routes: Routes = [
   {
@@ -56,7 +65,8 @@ export const routes: Routes = [
       },
       {
         path: 'cities/:slug',
-        title: 'City Details — CitySphere',
+        title: cityDetailsTitleResolver,
+        canMatch: [validCitySlugMatchGuard],
         data: { showFooter: true },
         loadChildren: () =>
           import('./features/city-details/city-details.routes').then((m) => m.CITY_DETAILS_ROUTES),

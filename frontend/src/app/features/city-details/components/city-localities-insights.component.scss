@@ -1,0 +1,130 @@
+@use 'breakpoints' as bp;
+
+:host {
+  display: block;
+}
+
+.city-localities {
+  background-color: var(--cs-soft);
+  padding-top: var(--cs-space-10);
+  padding-bottom: 3.5rem;
+}
+
+.city-localities__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.city-localities__grid {
+  display: grid;
+  gap: var(--cs-space-6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @include bp.down(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.city-locality-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  height: 100%;
+}
+
+.city-locality-card__eyebrow {
+  color: var(--cs-blue);
+  font-size: var(--cs-font-2xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.city-locality-card__title {
+  color: var(--cs-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.city-locality-card__summary {
+  color: var(--cs-muted);
+  flex: 1;
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+.city-locality-card__link {
+  align-items: center;
+  align-self: flex-start;
+  border-radius: var(--cs-radius-xs);
+  color: var(--cs-blue);
+  display: inline-flex;
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+  line-height: 1.45;
+  min-height: 32px;
+  text-decoration: none;
+
+  @include bp.down(sm) {
+    min-height: var(--cs-touch-target);
+  }
+
+  &:hover {
+    color: var(--cs-blue-hover);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.city-insights-grid {
+  display: grid;
+  gap: var(--cs-space-8);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+
+  @include bp.down(md) {
+    gap: var(--cs-space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include bp.down(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.city-insight-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-1_5);
+}
+
+.city-insight-item__label {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  line-height: 1.45;
+}
+
+.city-insight-item__value {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-lg);
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.city-insights-disclaimer {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}

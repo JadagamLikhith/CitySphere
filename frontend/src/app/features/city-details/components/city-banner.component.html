@@ -1,0 +1,97 @@
+<section class="city-banner" aria-labelledby="city-details-title">
+  <div class="cs-container city-banner__stack">
+    <nav class="city-breadcrumb" aria-label="Breadcrumb">
+      <ol class="city-breadcrumb__list">
+        <li>
+          <a class="city-breadcrumb__link" routerLink="/explore">Explore cities</a>
+        </li>
+        <li class="city-breadcrumb__sep" aria-hidden="true">/</li>
+        <li>{{ guide().breadcrumbDistrict }}</li>
+        <li class="city-breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="city-breadcrumb__current" aria-current="page">{{ guide().canonical.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="city-hero">
+      <img
+        class="city-hero__img"
+        [src]="guide().heroImagePath"
+        [attr.srcset]="guide().heroImageSrcset"
+        [attr.sizes]="guide().heroImageSizes"
+        [alt]="guide().heroImageAlt"
+        width="1080"
+        height="720"
+        fetchpriority="high"
+      />
+      <div class="city-hero__scrim" aria-hidden="true"></div>
+      <div class="city-hero__overlay">
+        <p class="city-hero__eyebrow">{{ guide().heroEyebrow }}</p>
+        <p class="city-hero__headline">{{ guide().heroHeadline }}</p>
+      </div>
+    </div>
+
+    <div class="city-identity-row">
+      <div class="city-identity__copy">
+        <h1 id="city-details-title" class="city-identity__title">{{ guide().canonical.name }}</h1>
+        <p class="city-identity__meta">{{ guide().identitySubtitle }}</p>
+      </div>
+
+      <div class="city-identity__actions">
+        <app-button
+          variant="secondary"
+          size="md"
+          [ariaLabel]="
+            isSaved()
+              ? 'Remove ' + guide().canonical.name + ' from saved cities'
+              : 'Save ' + guide().canonical.name + ' for this session'
+          "
+          (click)="saveToggled.emit()"
+        >
+          <span class="city-save-btn__inner">
+            <svg
+              class="city-save-btn__icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              [attr.fill]="isSaved() ? 'currentColor' : 'none'"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 20.25s-7.5-4.53-7.5-10.125A4.125 4.125 0 018.625 6c1.545 0 2.905.85 3.375 2.09A3.562 3.562 0 0115.375 6 4.125 4.125 0 0119.5 10.125C19.5 15.72 12 20.25 12 20.25z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>{{ isSaved() ? 'Saved' : 'Save city' }}</span>
+          </span>
+        </app-button>
+
+        <a
+          class="city-primary-cta"
+          [routerLink]="['/services']"
+          [queryParams]="{ city: guide().canonical.slug }"
+        >
+          Explore services
+        </a>
+      </div>
+    </div>
+
+    <p class="cs-sr-only" aria-live="polite">{{ saveStatusMessage() }}</p>
+
+    <nav class="city-tabs" [attr.aria-label]="guide().canonical.name + ' sections'">
+      @for (tab of tabs(); track tab.id) {
+        <a
+          class="city-tab"
+          [class.city-tab--active]="activeSection() === tab.id"
+          [attr.aria-current]="activeSection() === tab.id ? 'location' : null"
+          [attr.href]="'#city-' + tab.id"
+          (click)="sectionSelected.emit({ event: $event, sectionId: tab.id })"
+        >
+          {{ tab.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, RESPONSE_INIT, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -8,4 +8,12 @@ import { RouterLink } from '@angular/router';
   styleUrl: './not-found.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFoundComponent {}
+export class NotFoundComponent {
+  private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
+
+  constructor() {
+    if (this.responseInit) {
+      this.responseInit.status = 404;
+    }
+  }
+}

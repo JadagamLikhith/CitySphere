@@ -1,0 +1,81 @@
+<a class="place-card" [routerLink]="place().route">
+  <app-card tone="default" padding="none" [interactive]="true">
+    @if (place().imagePath; as imgSrc) {
+      <div class="place-card__media">
+        <img
+          class="place-card__img"
+          [src]="imgSrc"
+          [attr.srcset]="place().imageSrcset ?? null"
+          [attr.sizes]="place().imageSizes ?? null"
+          [alt]="place().imageAlt ?? place().title"
+          width="600"
+          height="400"
+          [attr.loading]="priority() ? null : 'lazy'"
+        />
+      </div>
+    } @else {
+      <div class="place-card__fallback" aria-hidden="true">
+        <span class="place-card__fallback-badge">
+          @switch (place().fallbackKind) {
+            @case ('landmark') {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 17h18M4 17V9m16 8V9M8 17v-5m4 5v-5m4 5v-5M3 9c3.5-2.5 14.5-2.5 18 0"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @case ('beach') {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 15c2.2 0 2.8-1.5 4.5-1.5S9.8 15 12 15s2.8-1.5 4.5-1.5S18.8 15 21 15M3 19c2.2 0 2.8-1.5 4.5-1.5S9.8 19 12 19s2.8-1.5 4.5-1.5S18.8 19 21 19M12 6a3 3 0 100 6 3 3 0 000-6z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @case ('heritage') {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 19h16M6 19v-3a6 6 0 0112 0v3M12 10V6m-2 0h4"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+            @default {
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 19l6-9 4 5 3-4 5 8H3z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
+          }
+        </span>
+        <span class="place-card__fallback-kicker">{{ place().fallbackKicker }}</span>
+      </div>
+    }
+
+    <div class="place-card__body">
+      <div class="place-card__title-row">
+        <h3 class="place-card__title">{{ place().title }}</h3>
+        <span class="place-card__arrow" aria-hidden="true">↗</span>
+      </div>
+
+      <p class="place-card__location">{{ place().location }}</p>
+      <p class="place-card__desc">{{ place().description }}</p>
+      <p class="place-card__note">{{ place().note }}</p>
+    </div>
+  </app-card>
+</a>

@@ -1,0 +1,83 @@
+@if (cityGuide(); as guide) {
+  <app-city-banner
+    [guide]="guide"
+    [tabs]="tabs"
+    [activeSection]="activeSection()"
+    [isSaved]="isSaved()"
+    [saveStatusMessage]="saveStatusMessage()"
+    (saveToggled)="toggleSavedCity(guide.canonical.slug, guide.canonical.name)"
+    (sectionSelected)="selectSection($event.event, $event.sectionId)"
+  />
+
+  <section id="city-overview" class="city-overview" aria-labelledby="city-overview-heading">
+    <div class="cs-container city-overview__grid">
+      <div class="city-overview__editorial">
+        <h2 id="city-overview-heading" class="city-overview__title">{{ guide.aboutHeading }}</h2>
+        @for (paragraph of guide.aboutParagraphs; track $index) {
+          <p class="city-overview__body">{{ paragraph }}</p>
+        }
+      </div>
+
+      <aside class="city-glance-card" aria-labelledby="city-glance-heading">
+        <h3 id="city-glance-heading" class="city-glance-card__title">Good to know</h3>
+        <dl class="city-glance-card__list">
+          @for (fact of guide.goodToKnow; track fact.label) {
+            <div class="city-glance-card__row">
+              <dt class="city-glance-card__label">{{ fact.label }}</dt>
+              <dd class="city-glance-card__value">{{ fact.value }}</dd>
+            </div>
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="city-services" class="city-services" aria-labelledby="city-services-heading">
+    <div class="cs-container city-services__stack">
+      <app-section-heading
+        headingId="city-services-heading"
+        title="Everyday essentials, sorted."
+        subtitle="Find the services that help you feel at home."
+        actionLabel="View directory →"
+        actionLink="/services"
+        [actionQueryParams]="{ city: guide.canonical.slug }"
+      />
+
+      <div class="city-services__grid">
+        @for (category of categories; track category.slug) {
+          <a
+            class="city-service-tile"
+            [routerLink]="['/services']"
+            [queryParams]="{ city: guide.canonical.slug, category: category.slug }"
+          >
+            <img [src]="category.iconPath" alt="" width="24" height="24" aria-hidden="true" />
+            <span class="city-service-tile__label">{{ category.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="city-popular-places" class="city-places" aria-labelledby="city-places-heading">
+    <div class="cs-container city-places__stack">
+      <app-section-heading
+        headingId="city-places-heading"
+        title="Make time for the memorable"
+        [subtitle]="guide.popularPlacesSubtitle"
+        actionLabel="View on map →"
+        actionLink="/map"
+        [actionQueryParams]="{ city: guide.canonical.slug }"
+      />
+
+      <div class="city-places__grid">
+        @for (place of guide.popularPlaces; track place.slug; let first = $first) {
+          <app-city-place-card [place]="place" [priority]="first" />
+        }
+      </div>
+    </div>
+  </section>
+
+  <app-city-localities-insights [guide]="guide" />
+} @else {
+  <app-not-found />
+}

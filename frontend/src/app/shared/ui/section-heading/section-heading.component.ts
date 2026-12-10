@@ -18,4 +18,5 @@ export class SectionHeadingComponent {
   readonly headingLevel = input<HeadingLevel>('h2');
   readonly actionLabel = input<string | null>(null);
   readonly actionLink = input<string | readonly unknown[] | null>(null);
+  readonly actionQueryParams = input<Readonly<Record<string, string>> | null>(null);
 }

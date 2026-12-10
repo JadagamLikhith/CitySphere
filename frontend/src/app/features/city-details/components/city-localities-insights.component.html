@@ -1,0 +1,50 @@
+<section
+  id="city-neighbourhoods"
+  class="city-localities"
+  aria-labelledby="city-neighbourhoods-heading"
+>
+  <div class="cs-container city-localities__stack">
+    <app-section-heading
+      headingId="city-neighbourhoods-heading"
+      title="Find your corner of the city"
+      subtitle="Explore neighbourhoods around the way you live."
+    />
+
+    <div class="city-localities__grid">
+      @for (locality of guide().localities; track locality.slug) {
+        <app-card tone="default" padding="lg">
+          <article class="city-locality-card">
+            <p class="city-locality-card__eyebrow">{{ locality.eyebrow }}</p>
+            <h3 class="city-locality-card__title">{{ locality.name }}</h3>
+            <p class="city-locality-card__summary">{{ locality.summary }}</p>
+            <a
+              class="city-locality-card__link"
+              [routerLink]="['/services']"
+              [queryParams]="{ city: guide().canonical.slug, locality: locality.slug }"
+            >
+              Explore locality →
+            </a>
+          </article>
+        </app-card>
+      }
+    </div>
+
+    <section id="city-insights" class="city-insights-wrap" aria-labelledby="city-insights-heading">
+      <h3 id="city-insights-heading" class="cs-sr-only">
+        {{ guide().canonical.name }} city insights
+      </h3>
+      <app-card tone="default" padding="lg">
+        <dl class="city-insights-grid">
+          @for (insight of guide().insights; track insight.label) {
+            <div class="city-insight-item">
+              <dt class="city-insight-item__label">{{ insight.label }}</dt>
+              <dd class="city-insight-item__value">{{ insight.value }}</dd>
+            </div>
+          }
+        </dl>
+      </app-card>
+    </section>
+
+    <p class="city-insights-disclaimer">{{ guide().insightsDisclaimer }}</p>
+  </div>
+</section>
