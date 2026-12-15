@@ -1,0 +1,80 @@
+<aside class="place-sidebar" aria-label="Key details and planning schedule">
+  <app-card tone="default" padding="lg">
+    <div class="place-sidebar__stack">
+      <h2 class="place-sidebar__title">At a glance</h2>
+
+      <dl class="place-glance-list">
+        @for (row of place().atAGlanceRows; track row.label) {
+          <div class="place-glance-list__row">
+            <dt class="place-glance-list__label">{{ row.label }}</dt>
+            <dd class="place-glance-list__value">{{ row.value }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="place-sidebar__actions">
+        <a
+          class="place-sidebar__cta place-sidebar__cta--primary"
+          [routerLink]="['/map']"
+          [queryParams]="place().mapRouteQueryParams"
+        >
+          View on city map
+        </a>
+        <a
+          class="place-sidebar__cta place-sidebar__cta--secondary"
+          [routerLink]="place().primaryServicesRoute"
+          [queryParams]="place().primaryServicesQueryParams"
+        >
+          Browse city services
+        </a>
+        <a
+          class="place-sidebar__cta place-sidebar__cta--secondary"
+          [routerLink]="['/compare']"
+          [queryParams]="place().compareQueryParams"
+        >
+          Compare {{ place().cityName }} ↗
+        </a>
+      </div>
+
+      <p class="place-sidebar__note">{{ place().sidebarDetailsFootnote }}</p>
+    </div>
+  </app-card>
+
+  <app-card tone="default" padding="lg">
+    <div class="place-sidebar__stack">
+      <h2 class="place-sidebar__title">Schedule guidance</h2>
+      <dl class="place-schedule-list">
+        @for (item of place().scheduleRows; track item.label) {
+          <div class="place-schedule-list__row">
+            <dt class="place-schedule-list__label">{{ item.label }}</dt>
+            <dd class="place-schedule-list__value">{{ item.value }}</dd>
+          </div>
+        }
+      </dl>
+      <p class="place-sidebar__note">{{ place().scheduleFootnote }}</p>
+    </div>
+  </app-card>
+
+  <app-card tone="soft" padding="lg">
+    <div class="place-sidebar__stack place-sidebar__stack--tight">
+      <h2 class="place-sidebar__title place-sidebar__title--sm">Help keep CitySphere accurate</h2>
+      <p class="place-sidebar__copy">
+        Spotted an outdated detail or placeholder issue? Record a preview feedback flag below.
+      </p>
+      <app-button variant="secondary" size="md" [fullWidth]="true" (click)="toggleReportNotice()">
+        {{ reportSubmitted() ? 'Feedback noted for preview' : 'Report incorrect information' }}
+      </app-button>
+      @if (reportSubmitted()) {
+        <p class="place-sidebar__feedback" role="status" aria-live="polite">
+          Correction flags require backend submission in upcoming releases. Thanks for reviewing!
+        </p>
+      }
+    </div>
+  </app-card>
+
+  <div class="place-source-block">
+    <p class="place-source-block__eyebrow">INFORMATION SOURCE</p>
+    <p class="place-source-block__name">{{ place().sourceName }}</p>
+    <p class="place-source-block__note">{{ place().sourceNote }}</p>
+  </div>
+</aside>

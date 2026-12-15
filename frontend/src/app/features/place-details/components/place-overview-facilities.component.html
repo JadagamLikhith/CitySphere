@@ -1,0 +1,35 @@
+<div class="place-sections-stack">
+  <section id="place-overview" aria-labelledby="place-overview-heading">
+    <app-card tone="default" padding="lg">
+      <div class="place-card-stack">
+        <h2 id="place-overview-heading" class="place-section-title">Overview</h2>
+        @for (paragraph of place().overviewParagraphs; track $index) {
+          <p class="place-section-body">{{ paragraph }}</p>
+        }
+
+        <div class="place-guidance-box">
+          <p class="place-guidance-box__title">{{ place().guidanceTitle }}</p>
+          <p class="place-guidance-box__body">{{ place().guidanceBody }}</p>
+        </div>
+      </div>
+    </app-card>
+  </section>
+
+  <section id="place-facilities" aria-labelledby="place-facilities-heading">
+    <app-card tone="default" padding="lg">
+      <div class="place-card-stack">
+        <h2 id="place-facilities-heading" class="place-section-title">Facilities and services</h2>
+        <p class="place-section-sub">{{ place().facilitiesSubtitle }}</p>
+
+        <div class="place-facilities-grid">
+          @for (tile of place().facilities; track tile.title) {
+            <div class="place-facility-tile">
+              <h3 class="place-facility-tile__title">{{ tile.title }}</h3>
+              <p class="place-facility-tile__desc">{{ tile.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </app-card>
+  </section>
+</div>

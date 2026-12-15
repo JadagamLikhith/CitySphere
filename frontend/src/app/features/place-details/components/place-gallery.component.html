@@ -1,0 +1,136 @@
+<section class="place-gallery" aria-label="Place visual gallery">
+  <div class="cs-container place-gallery__stack">
+    <div class="place-gallery__grid">
+      <div class="place-gallery__primary">
+        @if (place().heroSlide.imagePath; as heroImg) {
+          <img
+            class="place-gallery__img"
+            [src]="heroImg"
+            [attr.srcset]="place().heroSlide.imageSrcset ?? null"
+            sizes="(max-width: 899px) calc(100vw - 48px), 784px"
+            [alt]="place().heroSlide.imageAlt ?? place().name"
+            width="1080"
+            height="720"
+            fetchpriority="high"
+          />
+        } @else {
+          <div class="place-gallery__placeholder place-gallery__placeholder--hero">
+            <span class="place-gallery__placeholder-kicker">{{
+              place().recordKind === 'sample-service-preview'
+                ? 'SAMPLE SERVICE PLACEHOLDER'
+                : 'CITYSPHERE PLACE GUIDE'
+            }}</span>
+            <p class="place-gallery__placeholder-title">{{ place().name }}</p>
+            <p class="place-gallery__placeholder-caption">{{ place().heroSlide.caption }}</p>
+          </div>
+        }
+      </div>
+
+      <div class="place-gallery__secondary">
+        <div class="place-gallery__tile">
+          @if (place().secondarySlides[0].imagePath; as contextImg) {
+            <img
+              class="place-gallery__img"
+              [src]="contextImg"
+              [attr.srcset]="place().secondarySlides[0].imageSrcset ?? null"
+              sizes="(max-width: 899px) calc(50vw - 32px), 400px"
+              [alt]="place().secondarySlides[0].imageAlt ?? place().cityName"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+          } @else {
+            <div class="place-gallery__placeholder">
+              <span class="place-gallery__placeholder-title">{{
+                place().secondarySlides[0].title
+              }}</span>
+            </div>
+          }
+          <span class="place-gallery__tile-pill">{{ place().secondarySlides[0].title }}</span>
+        </div>
+
+        <div class="place-gallery__tile place-gallery__tile--actions">
+          <div class="place-gallery__placeholder place-gallery__placeholder--context">
+            <span class="place-gallery__placeholder-kicker">{{ place().cityName }}</span>
+            <p class="place-gallery__placeholder-title">{{ place().secondarySlides[1].title }}</p>
+            <p class="place-gallery__placeholder-caption">
+              {{ place().secondarySlides[1].caption }}
+            </p>
+          </div>
+          <div #viewGalleryWrap class="place-gallery__cta-wrap">
+            <app-button variant="secondary" size="md" (click)="openGallery(0)">
+              View gallery
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="place-gallery__caption">{{ place().galleryCaption }}</p>
+  </div>
+
+  @if (galleryOpen()) {
+    <div
+      #dialogContainer
+      class="place-gallery-dialog-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gallery-dialog-title"
+      tabindex="-1"
+      (click)="closeGallery()"
+    >
+      <div class="place-gallery-dialog" (click)="$event.stopPropagation()">
+        <div class="place-gallery-dialog__header">
+          <h2 id="gallery-dialog-title" class="place-gallery-dialog__title">
+            {{ place().name }} · {{ activeSlide().title }}
+          </h2>
+          <button
+            #closeBtn
+            type="button"
+            class="place-gallery-dialog__close"
+            (click)="closeGallery()"
+          >
+            Close gallery
+          </button>
+        </div>
+
+        <div class="place-gallery-dialog__stage">
+          @if (activeSlide().imagePath; as slideImg) {
+            <img
+              class="place-gallery-dialog__img"
+              [src]="slideImg"
+              [alt]="activeSlide().imageAlt ?? activeSlide().title"
+              width="1080"
+              height="720"
+            />
+          } @else {
+            <div class="place-gallery-dialog__placeholder">
+              <p class="place-gallery__placeholder-title">{{ activeSlide().title }}</p>
+              <p class="place-gallery__placeholder-caption">{{ activeSlide().caption }}</p>
+            </div>
+          }
+        </div>
+
+        <p class="place-gallery-dialog__caption">{{ activeSlide().caption }}</p>
+
+        <div class="place-gallery-dialog__controls">
+          <app-button variant="secondary" size="sm" (click)="stepSlide(-1)">Previous</app-button>
+          <div class="place-gallery-dialog__dots" role="tablist" aria-label="Gallery slides">
+            @for (slide of slides(); track slide.id; let idx = $index) {
+              <button
+                type="button"
+                class="place-gallery-dialog__dot"
+                [class.place-gallery-dialog__dot--active]="activeSlideIndex() === idx"
+                [attr.aria-selected]="activeSlideIndex() === idx"
+                (click)="selectSlide(idx)"
+              >
+                Slide {{ idx + 1 }}
+              </button>
+            }
+          </div>
+          <app-button variant="secondary" size="sm" (click)="stepSlide(1)">Next</app-button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

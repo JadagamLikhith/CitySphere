@@ -366,3 +366,215 @@ export function getLocalityBySlug(
       loc.slug === localitySlug && (!citySlug || citySlug === 'all' || loc.citySlug === citySlug),
   );
 }
+
+export interface CanonicalPlaceSummary {
+  readonly slug: string;
+  readonly citySlug: Exclude<PilotDistrictKey, 'ntr'> | 'vijayawada';
+  readonly title: string;
+  readonly areaLabel: string;
+  readonly categoryLabel: string;
+  readonly summary: string;
+  readonly note: string;
+  readonly fallbackKind: DestinationVisualKind;
+  readonly imageBaseName?: string;
+  readonly imageAlt?: string;
+}
+
+export const PILOT_PLACE_SUMMARIES: readonly CanonicalPlaceSummary[] = [
+  {
+    slug: 'prakasam-barrage',
+    citySlug: 'vijayawada',
+    title: 'Prakasam Barrage',
+    areaLabel: 'Krishna riverfront',
+    categoryLabel: 'Riverfront Landmark',
+    summary: 'Iconic barrage structure connecting Vijayawada across the Krishna River.',
+    note: 'Open public walkway · Confirm access around peak traffic hours',
+    fallbackKind: 'landmark',
+    imageBaseName: 'city-vijayawada',
+    imageAlt: 'Prakasam Barrage spanning the Krishna River at golden hour in Vijayawada',
+  },
+  {
+    slug: 'kanaka-durga-temple',
+    citySlug: 'vijayawada',
+    title: 'Kanaka Durga Temple',
+    areaLabel: 'Indrakeeladri Hill',
+    categoryLabel: 'Spiritual & Heritage',
+    summary: 'Hilltop temple complex overlooking the Krishna River and central Vijayawada.',
+    note: 'Confirm darshan and hill-road timings directly',
+    fallbackKind: 'spiritual',
+    imageBaseName: 'place-kanaka-durga-temple',
+    imageAlt: 'Sri Kanaka Durga Temple perched on Indrakeeladri Hill overlooking Vijayawada',
+  },
+  {
+    slug: 'bhavani-island',
+    citySlug: 'vijayawada',
+    title: 'Bhavani Island',
+    areaLabel: 'Krishna River',
+    categoryLabel: 'River Island & Nature',
+    summary: 'Green river island upstream of Prakasam Barrage known for calm outdoor spaces.',
+    note: 'Check boat / ferry availability before planning',
+    fallbackKind: 'beach',
+    imageBaseName: 'place-bhavani-island',
+    imageAlt: 'Green shoreline and boat approach toward Bhavani Island on the Krishna River',
+  },
+  {
+    slug: 'undavalli-caves',
+    citySlug: 'vijayawada',
+    title: 'Undavalli Caves',
+    areaLabel: 'Near Vijayawada',
+    categoryLabel: 'Rock-Cut Heritage',
+    summary: 'Multi-storey rock-cut sandstone cave monument overlooking surrounding greenery.',
+    note: 'Check official visiting hours before travelling',
+    fallbackKind: 'heritage',
+    imageBaseName: 'place-undavalli-caves',
+    imageAlt: 'Multi-storey rock-cut Undavalli Caves facade surrounded by lawns',
+  },
+  {
+    slug: 'rk-beach',
+    citySlug: 'visakhapatnam',
+    title: 'RK Beach',
+    areaLabel: 'Beach Road',
+    categoryLabel: 'Coastal Promenade',
+    summary: 'Central coastal promenade along the Bay of Bengal for morning walks and sea breeze.',
+    note: 'Open public beachfront · Follow local coastal safety advisories',
+    fallbackKind: 'beach',
+    imageBaseName: 'city-visakhapatnam',
+    imageAlt: 'Visakhapatnam coastline along RK Beach overlooking the Bay of Bengal',
+  },
+  {
+    slug: 'kailasagiri',
+    citySlug: 'visakhapatnam',
+    title: 'Kailasagiri Hilltop',
+    areaLabel: 'Eastern Ghats',
+    categoryLabel: 'Hilltop Viewpoint',
+    summary: 'Hilltop park offering broad views of Visakhapatnam and the Bay of Bengal shoreline.',
+    note: 'Confirm park & ropeway schedule before visiting',
+    fallbackKind: 'landmark',
+  },
+  {
+    slug: 'rushikonda-beach',
+    citySlug: 'visakhapatnam',
+    title: 'Rushikonda Beach',
+    areaLabel: 'Northern coast',
+    categoryLabel: 'Bay Shoreline',
+    summary: 'Scenic bay shoreline along the northern coastal corridor near Madhurawada.',
+    note: 'Public coastline · Check local swimming & water advisories',
+    fallbackKind: 'beach',
+  },
+  {
+    slug: 'simhachalam-temple',
+    citySlug: 'visakhapatnam',
+    title: 'Simhachalam Temple',
+    areaLabel: 'Simhachalam Hills',
+    categoryLabel: 'Hill Shrine',
+    summary: 'Historic hilltop stone temple complex nestled in forested hills of Visakhapatnam.',
+    note: 'Confirm darshan queue and hill transport schedules',
+    fallbackKind: 'spiritual',
+  },
+  {
+    slug: 'amaravati-stupa',
+    citySlug: 'guntur',
+    title: 'Amaravati Stupa',
+    areaLabel: 'Amaravati',
+    categoryLabel: 'Ancient Heritage',
+    summary: 'Historic Buddhist stupa site and archaeological grounds near Guntur.',
+    note: 'Check official site and museum hours before travelling',
+    fallbackKind: 'heritage',
+    imageBaseName: 'city-guntur',
+    imageAlt: 'Historic Amaravati Maha Stupa surrounded by open green lawns near Guntur',
+  },
+  {
+    slug: 'uppalapadu-sanctuary',
+    citySlug: 'guntur',
+    title: 'Uppalapadu Bird Sanctuary',
+    areaLabel: 'Near Guntur',
+    categoryLabel: 'Wetland Habitat',
+    summary: 'Seasonal wetland sanctuary known for migratory and resident waterbirds.',
+    note: 'Best planned during morning seasonal visiting months',
+    fallbackKind: 'beach',
+  },
+  {
+    slug: 'kondaveedu-fort',
+    citySlug: 'guntur',
+    title: 'Kondaveedu Fort',
+    areaLabel: 'Kondaveedu Hills',
+    categoryLabel: 'Hilltop Fort',
+    summary: 'Historic hill fort ruins and ridge trails overlooking the Guntur plains.',
+    note: 'Plan daylight visits and carry water for hill trails',
+    fallbackKind: 'landmark',
+  },
+  {
+    slug: 'gandhi-park-guntur',
+    citySlug: 'guntur',
+    title: 'Gandhi Park',
+    areaLabel: 'Central Guntur',
+    categoryLabel: 'City Garden',
+    summary: 'Central urban green space for evening walks and community recreation in Guntur.',
+    note: 'Check local municipal park timings',
+    fallbackKind: 'landmark',
+  },
+  {
+    slug: 'tirumala-hills',
+    citySlug: 'tirupati',
+    title: 'Tirumala Hills',
+    areaLabel: 'Seshachalam Range',
+    categoryLabel: 'Sacred Hills',
+    summary: 'Forested hill range hosting major pilgrimage corridors above Tirupati.',
+    note: 'Plan official travel passes and queue schedules in advance',
+    fallbackKind: 'spiritual',
+    imageBaseName: 'city-tirupati',
+    imageAlt: 'Tirupati temple gateway framed by green Tirumala hills',
+  },
+  {
+    slug: 'kapila-theertham',
+    citySlug: 'tirupati',
+    title: 'Kapila Theertham',
+    areaLabel: 'Tirupati foothills',
+    categoryLabel: 'Foothill Shrine',
+    summary: 'Historic Shiva temple located beside seasonal waterfalls at the Tirumala foothills.',
+    note: 'Check temple visiting timings and seasonal water flow',
+    fallbackKind: 'spiritual',
+  },
+  {
+    slug: 'chandragiri-fort',
+    citySlug: 'tirupati',
+    title: 'Chandragiri Fort',
+    areaLabel: 'Near Tirupati',
+    categoryLabel: 'Historic Fort',
+    summary: 'Vijayanagara-era fort and palace complex located southwest of central Tirupati.',
+    note: 'Verify museum & monument opening days before travelling',
+    fallbackKind: 'heritage',
+  },
+  {
+    slug: 'sv-zoological-park',
+    citySlug: 'tirupati',
+    title: 'SV Zoological Park',
+    areaLabel: 'Foothill corridor',
+    categoryLabel: 'Nature Park',
+    summary: 'Expansive foothill zoological and forested parkland serving Tirupati.',
+    note: 'Confirm park opening days and entry schedule directly',
+    fallbackKind: 'landmark',
+  },
+];
+
+export function getCanonicalPlaceSummary(
+  slug: string | null | undefined,
+): CanonicalPlaceSummary | undefined {
+  if (!slug) {
+    return undefined;
+  }
+  return PILOT_PLACE_SUMMARIES.find((item) => item.slug === slug);
+}
+
+export function isKnownServiceSampleSlug(slug: string | null | undefined): boolean {
+  if (!slug || !slug.endsWith('-sample')) {
+    return false;
+  }
+  return PILOT_CITIES.some((city) =>
+    SERVICE_CATEGORY_TILES.some((cat) => `${city.slug}-${cat.slug}-sample` === slug),
+  );
+}
+
+export function isKnownPlaceRouteSlug(slug: string | null | undefined): boolean {
+  return getCanonicalPlaceSummary(slug) !== undefined || isKnownServiceSampleSlug(slug);
+}

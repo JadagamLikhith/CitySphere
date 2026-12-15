@@ -8,14 +8,30 @@ import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.compon
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 import { UserDashboardLayoutComponent } from './layouts/user-dashboard-layout/user-dashboard-layout.component';
-import { getPilotCityBySlug, isKnownPilotCitySlug } from './shared/data/cities.data';
+import {
+  getCanonicalPlaceSummary,
+  getPilotCityBySlug,
+  isKnownPilotCitySlug,
+  isKnownPlaceRouteSlug,
+} from './shared/data/cities.data';
 
 const validCitySlugMatchGuard: CanMatchFn = (_route, segments) =>
   isKnownPilotCitySlug(segments[1]?.path);
 
+const validPlaceSlugMatchGuard: CanMatchFn = (_route, segments) =>
+  isKnownPlaceRouteSlug(segments[1]?.path);
+
 const cityDetailsTitleResolver: ResolveFn<string> = (route) => {
   const city = getPilotCityBySlug(route.paramMap.get('slug'));
   return city ? `${city.name} — CitySphere` : 'City Details — CitySphere';
+};
+
+const placeDetailsTitleResolver: ResolveFn<string> = (route) => {
+  const canonical = getCanonicalPlaceSummary(route.paramMap.get('slug'));
+  if (canonical) {
+    return `${canonical.title} — CitySphere`;
+  }
+  return 'Sample Service Preview — CitySphere';
 };
 
 export const routes: Routes = [
@@ -82,7 +98,8 @@ export const routes: Routes = [
       },
       {
         path: 'places/:slug',
-        title: 'Place Details — CitySphere',
+        title: placeDetailsTitleResolver,
+        canMatch: [validPlaceSlugMatchGuard],
         data: { showFooter: true },
         loadChildren: () =>
           import('./features/place-details/place-details.routes').then(

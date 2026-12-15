@@ -1,0 +1,37 @@
+@if (loading()) {
+  <section class="place-loading cs-container" aria-busy="true" aria-label="Loading place details">
+    <app-skeleton height="24px" width="220px" />
+    <app-skeleton height="48px" width="380px" />
+    <app-skeleton height="360px" width="100%" />
+    <div class="place-loading__grid">
+      <app-skeleton height="320px" width="100%" />
+      <app-skeleton height="320px" width="100%" />
+    </div>
+  </section>
+} @else if (placeDetail(); as place) {
+  <app-place-header
+    [place]="place"
+    [tabs]="tabs"
+    [activeSection]="activeSection()"
+    [isSaved]="isSaved()"
+    [saveStatusMessage]="saveStatusMessage()"
+    (saveToggled)="toggleSavedPlace(place.slug, place.name)"
+    (sectionSelected)="selectSection($event.event, $event.sectionId)"
+  />
+
+  <app-place-gallery [place]="place" />
+
+  <div class="place-workspace">
+    <div class="cs-container place-workspace__grid">
+      <div class="place-workspace__main">
+        <app-place-overview-facilities [place]="place" />
+        <app-place-location [place]="place" />
+        <app-place-reviews [place]="place" />
+      </div>
+
+      <app-place-sidebar [place]="place" />
+    </div>
+  </div>
+} @else {
+  <app-not-found />
+}

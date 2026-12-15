@@ -1,0 +1,34 @@
+<section id="place-reviews" aria-labelledby="place-reviews-heading">
+  <app-card tone="default" padding="lg">
+    <div class="place-card-stack">
+      <div class="place-reviews-header">
+        <h2 id="place-reviews-heading" class="place-section-title">Ratings and reviews</h2>
+        <app-button variant="secondary" size="md" (click)="toggleReviewComposer()">
+          {{ reviewComposerOpen() ? 'Close review notice' : 'Write a review' }}
+        </app-button>
+      </div>
+
+      @if (reviewComposerOpen()) {
+        <div class="place-review-notice" role="status" aria-live="polite">
+          <p class="place-review-notice__title">Review submissions open with backend API</p>
+          <p class="place-review-notice__body">
+            Sign-in and community moderation are planned for upcoming releases. Placeholder
+            submissions are disabled in this preview.
+          </p>
+        </div>
+      }
+
+      <div class="place-reviews-disclosure">
+        <p>{{ place().reviewsDisclosure }}</p>
+      </div>
+
+      <app-empty-state
+        headingLevel="h3"
+        title="No verified reviews yet"
+        description="Verified community ratings and feedback will appear here once backend moderation is active."
+      />
+
+      <p class="place-reviews-safety">{{ place().reviewsSafetyNote }}</p>
+    </div>
+  </app-card>
+</section>

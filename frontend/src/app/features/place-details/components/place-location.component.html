@@ -1,0 +1,120 @@
+<section id="place-location" aria-labelledby="place-location-heading">
+  <app-card tone="default" padding="lg">
+    <div class="pl-stack">
+      <h2 id="place-location-heading" class="pl-h">Location and getting here</h2>
+      <p class="pl-sub">{{ place().addressSummary }}</p>
+
+      @if (place().localities.length > 0) {
+        <div class="pl-bar">
+          <div class="pl-selw">
+            <label class="cs-sr-only" for="place-locality-reference">
+              Select reference locality
+            </label>
+            <select
+              id="place-locality-reference"
+              class="pl-sel"
+              [value]="selectedLocality()?.slug ?? ''"
+              (change)="onLocalitySelect($event)"
+            >
+              @for (loc of place().localities; track loc.slug) {
+                <option
+                  [value]="loc.slug"
+                  [selected]="selectedLocality()?.slug === loc.slug"
+                  [attr.selected]="selectedLocality()?.slug === loc.slug ? '' : null"
+                >
+                  From {{ loc.name }}
+                </option>
+              }
+            </select>
+            <svg
+              class="pl-chev"
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <span class="pl-note"> {{ selectedLocality()?.name }} · City corridor preview </span>
+        </div>
+      }
+
+      <div class="pl-map" role="region" aria-label="Illustrative area map preview">
+        <svg
+          class="pl-svg"
+          viewBox="0 0 742 280"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <rect width="742" height="280" fill="#f1f2ee" />
+          <path d="M0 198 Q 160 154, 290 280 L 0 280 Z" fill="#dbeafe" />
+          <rect x="84" y="46" width="120" height="84" rx="10" fill="#e5ede3" />
+          <rect x="332" y="34" width="144" height="92" rx="10" fill="#e5ede3" />
+          <path
+            d="M0 112 L 742 74 M 180 0 L 210 280 M 498 0 L 538 280 M 0 226 L 742 184"
+            stroke="#e2e8f0"
+            stroke-width="8"
+            fill="none"
+          />
+          <path
+            d="M40 162 C 220 144, 430 120, 742 114"
+            stroke="#cbd5e1"
+            stroke-width="5"
+            stroke-dasharray="8 6"
+            fill="none"
+          />
+        </svg>
+
+        <span class="pl-tag">Illustrative map · Not for navigation</span>
+
+        <div class="pl-pins">
+          <span class="pl-pin" aria-hidden="true">
+            <img src="/assets/icons/location-pin.svg" alt="" width="18" height="18" />
+          </span>
+          <span class="pl-pill">{{ place().name }}</span>
+        </div>
+
+        @if (selectedLocality(); as loc) {
+          <div class="pl-ref">
+            <span class="pl-dot" aria-hidden="true"></span>
+            <span class="pl-refl">{{ loc.name }}</span>
+          </div>
+        }
+
+        <a class="pl-cta" [routerLink]="['/map']" [queryParams]="place().mapRouteQueryParams">
+          View larger map
+        </a>
+      </div>
+
+      <p class="pl-foot">{{ place().mapFootnote }}</p>
+
+      <h3 class="pl-nh">Nearby places and transport</h3>
+      <div class="pl-list">
+        @for (item of place().nearbyItems; track item.title) {
+          <a
+            class="place-nearby-row"
+            [routerLink]="item.route"
+            [queryParams]="item.queryParams ?? null"
+          >
+            <span class="pl-ico" aria-hidden="true">
+              <img [src]="item.iconPath" alt="" width="20" height="20" />
+            </span>
+            <span class="pl-copy">
+              <span class="pl-rt">{{ item.title }}</span>
+              <span class="pl-rm">{{ item.meta }}</span>
+            </span>
+            <span class="pl-arr" aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+    </div>
+  </app-card>
+</section>

@@ -1,0 +1,88 @@
+<header class="place-header">
+  <div class="cs-container place-header__stack">
+    <nav class="place-breadcrumb" aria-label="Breadcrumb">
+      <ol class="place-breadcrumb__list">
+        <li>
+          <a class="place-breadcrumb__link" routerLink="/">Home</a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a class="place-breadcrumb__link" [routerLink]="['/cities', place().citySlug]">
+            {{ place().cityName }}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          @if (place().recordKind === 'sample-service-preview') {
+            <a
+              class="place-breadcrumb__link"
+              [routerLink]="['/services']"
+              [queryParams]="{ city: place().citySlug, category: place().categorySlug }"
+            >
+              {{ place().categoryBreadcrumbLabel }}
+            </a>
+          } @else {
+            <a class="place-breadcrumb__link" [routerLink]="['/cities', place().citySlug]">
+              {{ place().categoryBreadcrumbLabel }}
+            </a>
+          }
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="place-breadcrumb__current" aria-current="page">{{ place().name }}</li>
+      </ol>
+    </nav>
+
+    <div class="place-identity-row">
+      <div class="place-identity__copy">
+        <p class="cs-eyebrow">{{ place().eyebrow }}</p>
+        <h1 id="place-details-title" class="place-identity__title">{{ place().name }}</h1>
+        <p class="place-identity__subtitle">{{ place().locationSubtitle }}</p>
+      </div>
+
+      <div class="place-identity__actions">
+        <app-button
+          variant="secondary"
+          size="md"
+          [ariaLabel]="
+            isSaved()
+              ? 'Remove ' + place().name + ' from saved favourites'
+              : 'Save ' + place().name + ' to favourites'
+          "
+          (click)="saveToggled.emit()"
+        >
+          {{ isSaved() ? 'Saved to favorites' : 'Save to favorites' }}
+        </app-button>
+      </div>
+    </div>
+
+    <p class="cs-sr-only" aria-live="polite">{{ saveStatusMessage() }}</p>
+
+    <div class="place-status-row">
+      <app-badge
+        [variant]="place().recordKind === 'sample-service-preview' ? 'neutral' : 'brand'"
+        size="md"
+        [showDot]="true"
+      >
+        {{ place().verificationBadge }}
+      </app-badge>
+      <span class="place-status__meta">{{ place().lastVerifiedLabel }}</span>
+      <span class="place-status__meta place-status__meta--emphasis">{{
+        place().statusContextLabel
+      }}</span>
+    </div>
+
+    <nav class="place-tabs" [attr.aria-label]="place().name + ' sections'">
+      @for (tab of tabs(); track tab.id) {
+        <a
+          class="place-tab"
+          [class.place-tab--active]="activeSection() === tab.id"
+          [attr.aria-current]="activeSection() === tab.id ? 'location' : null"
+          [attr.href]="'#place-' + tab.id"
+          (click)="sectionSelected.emit({ event: $event, sectionId: tab.id })"
+        >
+          {{ tab.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>

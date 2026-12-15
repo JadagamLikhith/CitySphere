@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+.place-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+}
+
+.place-section-title {
+  color: var(--cs-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.place-reviews-header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-4);
+  justify-content: space-between;
+}
+
+.place-review-notice,
+.place-reviews-disclosure {
+  background-color: var(--cs-pale);
+  border: 1px solid var(--cs-pale-border);
+  border-radius: var(--cs-radius-btn);
+  color: var(--cs-ink);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+  padding: var(--cs-space-3) var(--cs-space-4);
+}
+
+.place-review-notice__title {
+  font-weight: 600;
+  margin-bottom: var(--cs-space-1);
+}
+
+.place-review-notice__body {
+  color: var(--cs-muted);
+}
+
+.place-reviews-safety {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  line-height: 1.45;
+}
