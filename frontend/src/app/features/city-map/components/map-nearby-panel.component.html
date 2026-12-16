@@ -1,0 +1,39 @@
+<section class="mn-card" aria-labelledby="map-nearby-heading">
+  <div class="mn-head">
+    <h2 id="map-nearby-heading" class="mn-title">Nearby places</h2>
+    <span class="mn-count">{{ visibleMarkers().length }} featured</span>
+  </div>
+
+  @if (visibleMarkers().length > 0) {
+    <ul class="mn-list" aria-label="Filtered places on map">
+      @for (item of visibleMarkers(); track item.id) {
+        <li>
+          <button
+            type="button"
+            class="mn-row"
+            [class.mn-row--active]="selectedMarkerSlug() === item.slug"
+            [attr.aria-pressed]="selectedMarkerSlug() === item.slug"
+            (click)="selectMarker.emit(item.slug)"
+          >
+            <span class="mn-ico" aria-hidden="true">
+              <img [src]="item.iconPath" alt="" width="22" height="22" />
+            </span>
+            <span class="mn-copy">
+              <span class="mn-row-title">{{ item.title }}</span>
+              <span class="mn-row-sub">{{ getItemMeta(item) }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="mn-empty">
+      No sample markers match the current filters. Reset filters to view all mapped locations.
+    </p>
+  }
+
+  <p class="mn-disclaimer">
+    Positions and distance bands are illustrative estimates from {{ referenceAnchor().name }}.
+    Confirm facilities directly with each provider.
+  </p>
+</section>

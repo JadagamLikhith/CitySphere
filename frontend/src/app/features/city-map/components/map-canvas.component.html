@@ -1,0 +1,175 @@
+<section class="mv-wrap" aria-label="Interactive city map canvas and selected place details">
+  <div
+    class="mv-stage"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp()"
+    (pointercancel)="onPointerUp()"
+    (pointerleave)="onPointerUp()"
+  >
+    <div class="mv-world" [style.transform]="worldTransform()">
+      <svg
+        class="mv-svg"
+        viewBox="0 0 920 1100"
+        preserveAspectRatio="xMidYMid slice"
+        role="img"
+        [attr.aria-label]="topology().cityName + ' illustrative street network map'"
+      >
+        <rect width="920" height="1100" fill="#f0f2ed" />
+        @for (park of topology().parkRects; track $index) {
+          <rect
+            [attr.x]="park.x"
+            [attr.y]="park.y"
+            [attr.width]="park.width"
+            [attr.height]="park.height"
+            rx="16"
+            fill="#e3ebe0"
+          />
+        }
+        @for (wp of topology().waterPaths; track $index) {
+          <path [attr.d]="wp" fill="#d7e8f6" />
+        }
+        @for (road of topology().roads; track $index) {
+          @if (road.kind === 'local') {
+            <path [attr.d]="road.path" stroke="#ffffff" stroke-width="5" fill="none" />
+          }
+        }
+        @if (layers().arterials) {
+          @for (road of topology().roads; track $index) {
+            @if (road.kind === 'arterial') {
+              <path
+                [attr.d]="road.path"
+                stroke="#dcd9c9"
+                stroke-width="11"
+                stroke-linecap="round"
+                fill="none"
+              />
+            }
+          }
+        }
+        @if (radiusCirclePx(); as radiusPx) {
+          <circle
+            [attr.cx]="referenceAnchor().x"
+            [attr.cy]="referenceAnchor().y"
+            [attr.r]="radiusPx"
+            fill="rgba(36, 93, 234, 0.05)"
+            stroke="#245dea"
+            stroke-width="2"
+            stroke-dasharray="8 6"
+          />
+        }
+        @if (layers().labels) {
+          <text
+            [attr.x]="topology().waterLabel.x"
+            [attr.y]="topology().waterLabel.y"
+            fill="#4e7893"
+            font-size="15"
+            font-weight="500"
+          >
+            {{ topology().waterLabel.text }}
+          </text>
+          @for (district of topology().districtLabels; track $index) {
+            <text
+              [attr.x]="district.x"
+              [attr.y]="district.y"
+              fill="#64716c"
+              font-size="12.5"
+              font-weight="600"
+              letter-spacing="1"
+            >
+              {{ district.text }}
+            </text>
+          }
+          @if (layers().arterials) {
+            @for (road of topology().roads; track $index) {
+              @if (road.label && road.labelPos) {
+                <text
+                  [attr.x]="road.labelPos.x"
+                  [attr.y]="road.labelPos.y"
+                  fill="#64716c"
+                  font-size="11"
+                  font-weight="500"
+                >
+                  {{ road.label }}
+                </text>
+              }
+            }
+          }
+        }
+      </svg>
+
+      <div
+        class="mv-ref-anchor"
+        [style.left]="anchorLeftPct()"
+        [style.top]="anchorTopPct()"
+        [style.transform]="markerInverseTransform()"
+        aria-hidden="true"
+      >
+        <span class="mv-ref-pill">{{ referenceAnchor().name.toUpperCase() }}</span>
+        <span class="mv-ref-dot"></span>
+      </div>
+
+      @for (marker of visibleMarkers(); track marker.id) {
+        <button
+          type="button"
+          class="mv-pin"
+          [class.mv-pin--active]="selectedMarker()?.slug === marker.slug"
+          [style.left]="markerLeftPct(marker)"
+          [style.top]="markerTopPct(marker)"
+          [style.transform]="markerInverseTransform()"
+          [attr.aria-pressed]="selectedMarker()?.slug === marker.slug"
+          [attr.aria-label]="
+            marker.title + ' — ' + marker.categoryLabel + ' in ' + marker.localityName
+          "
+          [attr.title]="marker.title"
+          (click)="markerSelect.emit(marker.slug)"
+        >
+          <span
+            class="mv-pin-box"
+            [class.mv-pin-box--active]="selectedMarker()?.slug === marker.slug"
+            [class.mv-pin-box--landmark]="marker.kind === 'canonical-place'"
+          >
+            <img [src]="marker.iconPath" alt="" width="20" height="20" aria-hidden="true" />
+          </span>
+          @if (selectedMarker()?.slug === marker.slug || marker.showDefaultLabel) {
+            <span
+              class="mv-pin-label"
+              [class.mv-pin-label--left]="getPinAlign(marker) === 'left'"
+              [class.mv-pin-label--right]="getPinAlign(marker) === 'right'"
+              [class.mv-pin-label--center]="getPinAlign(marker) === 'center'"
+              [class.mv-pin-label--active]="selectedMarker()?.slug === marker.slug"
+            >
+              {{ marker.title }}
+            </span>
+          }
+        </button>
+      }
+    </div>
+
+    <app-map-overlays
+      [visibleCount]="visibleMarkers().length"
+      [selectedCategories]="selectedCategories()"
+      [citySubtitleLabel]="topology().subtitleLabel"
+      [scaleBarLabel]="scaleBarLabel()"
+      [mapStatusNotice]="mapStatusNotice()"
+      [layers]="layers()"
+      [canZoomIn]="canZoomIn()"
+      [canZoomOut]="canZoomOut()"
+      (centerOnAnchor)="centerOnAnchor()"
+      (resetView)="onResetViewClick()"
+      (zoomIn)="zoomIn()"
+      (zoomOut)="zoomOut()"
+      (resetViewport)="onResetViewClick()"
+      (layerToggle)="layerToggle.emit($event)"
+    />
+  </div>
+
+  @if (selectedMarker(); as active) {
+    <app-map-detail-card
+      class="mv-detail-dock"
+      [marker]="active"
+      [referenceAnchor]="referenceAnchor()"
+      (dismiss)="markerDismiss.emit()"
+    />
+  }
+</section>

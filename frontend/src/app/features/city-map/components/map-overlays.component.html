@@ -1,0 +1,134 @@
+<div class="mo-top-left">
+  <button type="button" class="mo-pill-btn" (click)="centerOnAnchor.emit()">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <circle cx="9" cy="9" r="5" stroke="#245dea" stroke-width="1.6" />
+      <circle cx="9" cy="9" r="1.8" fill="#245dea" />
+      <path d="M9 1v2.5M9 14.5V17M1 9h2.5M14.5 9H17" stroke="#245dea" stroke-width="1.6" />
+    </svg>
+    <span>Use my location</span>
+  </button>
+
+  <div class="mv-summary-pill" role="status" aria-live="polite">
+    <strong class="mo-summary-count">{{ visibleCount() }} featured places</strong>
+    <span class="mo-summary-cat">· {{ resultsSummaryLabel() }}</span>
+  </div>
+
+  @if (mapStatusNotice(); as notice) {
+    <p class="mo-status-banner" role="status" aria-live="polite">{{ notice }}</p>
+  }
+</div>
+
+<div class="mo-top-center">
+  <button
+    type="button"
+    class="mo-area-btn"
+    aria-label="Reset map zoom and position"
+    (click)="resetView.emit()"
+  >
+    Reset view
+  </button>
+</div>
+
+<div class="mo-top-right">
+  <div class="mo-zoom-group" role="group" aria-label="Map zoom controls">
+    <button
+      type="button"
+      class="mo-icon-btn"
+      [disabled]="!canZoomIn()"
+      aria-label="Zoom in map"
+      (click)="zoomIn.emit()"
+    >
+      +
+    </button>
+    <button
+      type="button"
+      class="mo-icon-btn"
+      [disabled]="!canZoomOut()"
+      aria-label="Zoom out map"
+      (click)="zoomOut.emit()"
+    >
+      −
+    </button>
+  </div>
+
+  <button
+    type="button"
+    class="mo-compass-btn"
+    aria-label="Reset map orientation north and default zoom"
+    (click)="resetViewport.emit()"
+  >
+    <span class="mo-compass-n">N</span>
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path
+        d="M9 2L13.5 14.5L9 11.8L4.5 14.5L9 2Z"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+</div>
+
+<div class="mo-bottom-left">
+  <div class="mo-scale-box">
+    <span class="mv-scale-label">{{ scaleBarLabel() }}</span>
+    <span class="mo-scale-bar" aria-hidden="true"></span>
+  </div>
+</div>
+
+<div class="mo-bottom-right">
+  @if (layersMenuOpen()) {
+    <div class="mv-layers-pop" role="group" aria-label="Map layer visibility options">
+      <label class="mo-layer-opt">
+        <input
+          type="checkbox"
+          [checked]="layers().arterials"
+          (change)="layerToggle.emit('arterials')"
+        />
+        <span>Arterial roads</span>
+      </label>
+      <label class="mo-layer-opt">
+        <input type="checkbox" [checked]="layers().labels" (change)="layerToggle.emit('labels')" />
+        <span>Neighbourhood labels</span>
+      </label>
+      <label class="mo-layer-opt">
+        <input
+          type="checkbox"
+          [checked]="layers().landmarks"
+          (change)="layerToggle.emit('landmarks')"
+        />
+        <span>Landmarks</span>
+      </label>
+      <label class="mo-layer-opt">
+        <input
+          type="checkbox"
+          [checked]="layers().samples"
+          (change)="layerToggle.emit('samples')"
+        />
+        <span>Sample services</span>
+      </label>
+    </div>
+  }
+  <button
+    type="button"
+    class="mo-pill-btn"
+    [attr.aria-expanded]="layersMenuOpen()"
+    (click)="toggleLayersMenu()"
+  >
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path
+        d="M10 3L17 7L10 11L3 7L10 3ZM3 11L10 15L17 11"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span>Layers</span>
+  </button>
+</div>
+
+<div class="mo-attr">
+  <span>Illustrative map · Not for navigation</span>
+  <span>CitySphere · {{ citySubtitleLabel() }}</span>
+</div>

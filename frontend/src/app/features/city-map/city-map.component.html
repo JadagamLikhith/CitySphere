@@ -1,0 +1,113 @@
+<div class="cm-page">
+  <header class="cm-header">
+    <div class="cm-header__title-wrap">
+      <h1 class="cm-header__title">Interactive City Map</h1>
+      <p class="cm-header__subtitle">
+        Explore the essentials around you, one neighbourhood at a time.
+      </p>
+    </div>
+
+    <div class="cm-city-picker">
+      <img src="/assets/icons/location-pin.svg" alt="" width="18" height="18" aria-hidden="true" />
+      <label class="cs-sr-only" for="city-map-city-select">Select city</label>
+      <select
+        id="city-map-city-select"
+        class="cm-city-select"
+        [value]="selectedCity()"
+        (change)="onCityChange($event)"
+      >
+        @for (city of cityOptions; track city.slug) {
+          <option
+            [value]="city.slug"
+            [selected]="selectedCity() === city.slug"
+            [attr.selected]="selectedCity() === city.slug ? '' : null"
+          >
+            {{ city.displayLabel }}
+          </option>
+        }
+      </select>
+      <span class="cm-city-chev" aria-hidden="true">⌄</span>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="cm-loading" role="status" aria-label="Loading interactive city map">
+      <div class="cm-loading__grid">
+        <div class="cm-loading__col">
+          <app-skeleton height="240px" radius="14px" />
+          <app-skeleton height="180px" radius="14px" />
+        </div>
+        <app-skeleton height="560px" radius="16px" />
+      </div>
+    </div>
+  } @else if (mapUnavailable()) {
+    <section class="cm-fallback" aria-label="Map service unavailable">
+      <app-error-state
+        headingLevel="h2"
+        title="Interactive map preview is temporarily unavailable"
+        message="Illustrative schematic map layers could not be displayed right now. Reset view or browse city directories instead."
+        retryLabel="Reset map view"
+        (retry)="onResetFilters()"
+      />
+    </section>
+  } @else {
+    <div class="cm-workspace">
+      <aside class="cm-sidebar" aria-label="Map search filters and nearby places">
+        <app-map-controls-panel
+          [searchQuery]="searchQuery()"
+          [selectedCategories]="selectedCategories()"
+          [selectedLocality]="selectedLocality()"
+          [selectedDistance]="selectedDistance()"
+          [localities]="localities()"
+          [referenceAnchor]="referenceAnchor()"
+          [hasActiveFilters]="hasActiveFilters()"
+          (searchChange)="onSearchChange($event)"
+          (categoryToggle)="onCategoryToggle($event)"
+          (localityChange)="onLocalityChange($event)"
+          (distanceChange)="onDistanceChange($event)"
+          (applyFilters)="onApplyFilters()"
+          (resetFilters)="onResetFilters()"
+        />
+
+        <app-map-nearby-panel
+          [referenceAnchor]="referenceAnchor()"
+          [visibleMarkers]="filteredMarkers()"
+          [selectedMarkerSlug]="activeSelectedMarker()?.slug ?? null"
+          (selectMarker)="onSelectMarker($event)"
+        />
+      </aside>
+
+      <div class="cm-main">
+        @if (filteredMarkers().length === 0) {
+          <div class="cm-empty-overlay">
+            <app-empty-state
+              headingLevel="h2"
+              title="No matching locations in this view"
+              description="Try clearing a category filter, expanding the illustrative distance ring, or searching another keyword."
+            >
+              <app-button variant="secondary" size="md" (click)="onResetFilters()">
+                Reset filters
+              </app-button>
+            </app-empty-state>
+          </div>
+        }
+
+        <app-map-canvas
+          [topology]="topology()"
+          [visibleMarkers]="filteredMarkers()"
+          [selectedMarker]="activeSelectedMarker()"
+          [selectedCategories]="selectedCategories()"
+          [selectedDistance]="selectedDistance()"
+          [referenceAnchor]="referenceAnchor()"
+          [layers]="layers()"
+          [mapStatusNotice]="mapStatusNotice()"
+          (markerSelect)="onSelectMarker($event)"
+          (markerDismiss)="onDismissMarker()"
+          (layerToggle)="onToggleLayer($event)"
+          (useMyLocation)="onUseMyLocation()"
+          (resetView)="onResetMapView()"
+        />
+      </div>
+    </div>
+  }
+</div>

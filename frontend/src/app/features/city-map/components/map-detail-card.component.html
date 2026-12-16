@@ -1,0 +1,48 @@
+<article class="mdc-card" aria-label="Selected map place summary">
+  <div class="mdc-head">
+    <span class="mdc-cat">
+      <img [src]="marker().iconPath" alt="" width="20" height="20" aria-hidden="true" />
+      <span>{{ marker().eyebrow }}</span>
+    </span>
+    <button
+      type="button"
+      class="mdc-close"
+      aria-label="Close selected place details"
+      (click)="dismiss.emit()"
+    >
+      ✕
+    </button>
+  </div>
+
+  <h3 class="mdc-title">{{ marker().title }}</h3>
+  <p class="mdc-area">{{ marker().areaSummary }}</p>
+
+  <div class="mdc-meta">
+    <app-badge [variant]="marker().kind === 'canonical-place' ? 'brand' : 'neutral'" size="sm">
+      {{ marker().kind === 'canonical-place' ? 'Pilot place guide' : 'Sample listing' }}
+    </app-badge>
+    <span class="mdc-dist">{{ distanceLabel() }}</span>
+  </div>
+
+  <div class="mdc-tags">
+    @for (tag of marker().tags; track $index) {
+      <span class="mdc-tag">{{ tag }}</span>
+    }
+  </div>
+
+  <div class="mdc-actions">
+    <a class="mdc-btn mdc-btn--sec" [routerLink]="['/places', marker().slug]">View details</a>
+    <button type="button" class="mdc-btn mdc-btn--pri" (click)="toggleDirections()">
+      {{ directionsOpen() ? 'Hide route note' : 'Get directions' }}
+    </button>
+  </div>
+
+  @if (directionsOpen()) {
+    <p class="mdc-route-note" role="status" aria-live="polite">
+      Live GPS routing is disabled on this illustrative schematic map. Confirm real routes and
+      street addresses independently before travel.
+    </p>
+  }
+
+  <p class="mdc-foot">{{ marker().disclaimer }}</p>
+</article>
