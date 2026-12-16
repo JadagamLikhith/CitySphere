@@ -1,0 +1,143 @@
+<section class="ce-prefs cs-card" aria-label="Cost estimation preferences">
+  <div class="ce-prefs__grid">
+    <div class="ce-prefs__field">
+      <label class="ce-prefs__label" for="ce-city-select">City</label>
+      <div class="ce-prefs__select-wrap">
+        <select
+          id="ce-city-select"
+          class="ce-prefs__select"
+          [value]="selectedCity()"
+          (change)="onCitySelect($event)"
+        >
+          @for (city of cityOptions; track city.value) {
+            <option
+              [value]="city.value"
+              [selected]="selectedCity() === city.value"
+              [attr.selected]="selectedCity() === city.value ? '' : null"
+            >
+              {{ city.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="ce-prefs__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <div class="ce-prefs__field">
+      <label class="ce-prefs__label" for="ce-profile-select">Planning for</label>
+      <div class="ce-prefs__select-wrap">
+        <select
+          id="ce-profile-select"
+          class="ce-prefs__select"
+          [value]="selectedProfile()"
+          (change)="onProfileSelect($event)"
+        >
+          @for (profile of profileOptions; track profile.value) {
+            <option
+              [value]="profile.value"
+              [selected]="selectedProfile() === profile.value"
+              [attr.selected]="selectedProfile() === profile.value ? '' : null"
+            >
+              {{ profile.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="ce-prefs__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <div class="ce-prefs__field">
+      <label class="ce-prefs__label" for="ce-lifestyle-select">Lifestyle</label>
+      <div class="ce-prefs__select-wrap">
+        <select
+          id="ce-lifestyle-select"
+          class="ce-prefs__select"
+          [value]="selectedLifestyle()"
+          (change)="onLifestyleSelect($event)"
+        >
+          @for (lifestyle of lifestyleOptions; track lifestyle.value) {
+            <option
+              [value]="lifestyle.value"
+              [selected]="selectedLifestyle() === lifestyle.value"
+              [attr.selected]="selectedLifestyle() === lifestyle.value ? '' : null"
+            >
+              {{ lifestyle.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="ce-prefs__chevron"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <div class="ce-prefs__field ce-prefs__field--budget">
+      <label class="ce-prefs__label" for="ce-monthly-budget">Your monthly budget</label>
+      <div
+        class="ce-prefs__budget-box"
+        [class.ce-prefs__budget-box--error]="budgetError() !== null"
+      >
+        <span class="ce-prefs__currency" aria-hidden="true">₹</span>
+        <input
+          id="ce-monthly-budget"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          class="ce-prefs__budget-input"
+          [value]="budgetInputText()"
+          [attr.aria-invalid]="budgetError() !== null ? 'true' : null"
+          [attr.aria-describedby]="budgetError() !== null ? 'ce-monthly-budget-error' : null"
+          (input)="onBudgetInput($event)"
+          (blur)="budgetInputBlur.emit()"
+        />
+        <span class="ce-prefs__unit">/ month</span>
+      </div>
+      @if (budgetError(); as errorMsg) {
+        <p id="ce-monthly-budget-error" class="ce-prefs__error" role="alert">{{ errorMsg }}</p>
+      }
+    </div>
+  </div>
+</section>

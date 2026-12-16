@@ -1,0 +1,37 @@
+.ce-guidance__grid {
+  display: grid;
+  gap: var(--cs-space-6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ce-guidance__card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.ce-guidance__title {
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ce-guidance__copy {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+@media (max-width: 1023px) {
+  .ce-guidance__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .ce-guidance__grid {
+    gap: var(--cs-space-4);
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

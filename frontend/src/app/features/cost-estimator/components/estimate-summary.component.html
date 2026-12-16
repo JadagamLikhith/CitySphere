@@ -1,0 +1,102 @@
+<app-card tone="default" padding="lg">
+  <aside class="ce-summary" aria-labelledby="ce-summary-heading">
+    <h2 id="ce-summary-heading" class="ce-summary__heading">Your monthly estimate</h2>
+
+    <p class="ce-summary__total">
+      <strong class="ce-summary__amount">{{ formatInr(summary().totalMonthlyInr) }}</strong>
+      <span class="ce-summary__unit">/ month</span>
+    </p>
+
+    <div
+      class="ce-summary__status"
+      [class.ce-summary__status--over]="summary().status === 'over-budget'"
+      [class.ce-summary__status--neutral]="summary().status === 'no-budget-set'"
+    >
+      <div class="ce-summary__status-row">
+        <span class="ce-summary__status-title">{{ summary().statusHeading }}</span>
+        <span class="ce-summary__status-delta">{{ summary().deltaLabel }}</span>
+      </div>
+
+      <div
+        class="ce-summary__track"
+        role="progressbar"
+        [attr.aria-valuenow]="summary().clampedUtilizationPercent"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-label]="'Budget utilization: ' + summary().utilizationSummary"
+      >
+        <div
+          class="ce-summary__fill"
+          [class.ce-summary__fill--over]="summary().status === 'over-budget'"
+          [style.width.%]="summary().clampedUtilizationPercent"
+        ></div>
+      </div>
+
+      <p class="ce-summary__util-text">{{ summary().utilizationSummary }}</p>
+      <p class="ce-summary__advice">{{ summary().recommendation }}</p>
+    </div>
+
+    <h3 class="ce-summary__subheading">Where your money goes</h3>
+
+    <div class="ce-summary__chart-wrap">
+      <svg
+        class="ce-summary__donut"
+        width="220"
+        height="220"
+        viewBox="0 0 220 220"
+        role="img"
+        [attr.aria-label]="donutAriaLabel()"
+      >
+        <circle
+          cx="110"
+          cy="110"
+          [attr.r]="donutRadius"
+          fill="none"
+          stroke="#e2e8f0"
+          stroke-width="28"
+        />
+        @for (seg of summary().donutSegments; track seg.id) {
+          <circle
+            cx="110"
+            cy="110"
+            [attr.r]="donutRadius"
+            fill="none"
+            [attr.stroke]="seg.color"
+            stroke-width="28"
+            [attr.stroke-dasharray]="seg.dashArray"
+            [attr.stroke-dashoffset]="seg.dashOffset"
+            transform="rotate(-90 110 110)"
+          />
+        }
+      </svg>
+      <div class="ce-summary__donut-center" aria-hidden="true">
+        <span class="ce-summary__donut-count">{{ donutTitleCount() }}</span>
+        <span class="ce-summary__donut-sub">Monthly expenses</span>
+      </div>
+    </div>
+
+    <ul class="ce-summary__legend" aria-label="Monthly expense share by category">
+      @for (item of summary().items; track item.id) {
+        <li class="ce-summary__legend-row">
+          <span
+            class="ce-summary__swatch"
+            [style.background-color]="item.color"
+            aria-hidden="true"
+          ></span>
+          <span class="ce-summary__legend-label">{{ item.legendLabel }}</span>
+          <span class="ce-summary__legend-amount">{{ formatInr(item.amountInr) }}</span>
+          <span class="ce-summary__legend-share">{{ item.sharePercent }}%</span>
+        </li>
+      }
+    </ul>
+
+    <div class="ce-summary__yearly">
+      <span class="ce-summary__yearly-label">Estimated yearly spend</span>
+      <strong class="ce-summary__yearly-value">{{
+        formatInr(summary().estimatedYearlyInr)
+      }}</strong>
+    </div>
+
+    <p class="ce-summary__footnote">{{ footnote }}</p>
+  </aside>
+</app-card>

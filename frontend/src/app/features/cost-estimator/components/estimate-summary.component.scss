@@ -1,0 +1,239 @@
+.ce-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-6);
+}
+
+.ce-summary__heading {
+  color: var(--cs-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ce-summary__total {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}
+
+.ce-summary__amount {
+  color: var(--cs-navy);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ce-summary__unit {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+}
+
+.ce-summary__status {
+  background-color: var(--cs-pale);
+  border: 1px solid var(--cs-pale-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2_5, 10px);
+  padding: var(--cs-space-4);
+
+  &--over {
+    background-color: var(--cs-danger-soft);
+    border-color: var(--cs-danger-border-soft);
+
+    .ce-summary__status-row {
+      color: var(--cs-danger-text);
+    }
+  }
+
+  &--neutral {
+    background-color: var(--cs-soft);
+    border-color: var(--cs-line);
+
+    .ce-summary__status-row {
+      color: var(--cs-ink);
+    }
+  }
+}
+
+.ce-summary__status-row {
+  color: var(--cs-blue);
+  display: flex;
+  font-size: var(--cs-font-sm);
+  font-weight: 600;
+  gap: var(--cs-space-3);
+  justify-content: space-between;
+  line-height: 1.45;
+}
+
+.ce-summary__status-delta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ce-summary__track {
+  background-color: var(--cs-white);
+  border: 1px solid var(--cs-muted);
+  border-radius: var(--cs-radius-pill);
+  height: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ce-summary__fill {
+  background-color: var(--cs-blue);
+  border-radius: var(--cs-radius-pill);
+  height: 100%;
+  transition: width var(--cs-transition-fast);
+
+  &--over {
+    background-color: var(--cs-danger-text);
+  }
+}
+
+.ce-summary__util-text {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}
+
+.ce-summary__advice {
+  border-top: 1px solid rgba(16, 37, 65, 0.08);
+  color: var(--cs-ink);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+  padding-top: var(--cs-space-2);
+}
+
+.ce-summary__subheading {
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ce-summary__chart-wrap {
+  align-items: center;
+  display: flex;
+  height: 220px;
+  justify-content: center;
+  margin-inline: auto;
+  position: relative;
+  width: 220px;
+}
+
+.ce-summary__donut {
+  display: block;
+}
+
+.ce-summary__donut-center {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+}
+
+.ce-summary__donut-count {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ce-summary__donut-sub {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  line-height: 1.35;
+}
+
+.ce-summary__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ce-summary__legend-row {
+  align-items: center;
+  display: flex;
+  gap: var(--cs-space-2);
+}
+
+.ce-summary__swatch {
+  border-radius: 3px;
+  flex-shrink: 0;
+  height: 8px;
+  width: 8px;
+}
+
+.ce-summary__legend-label {
+  color: var(--cs-muted);
+  flex: 1 1 auto;
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+  min-width: 0;
+}
+
+.ce-summary__legend-amount {
+  color: var(--cs-ink);
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ce-summary__legend-share {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-2xs);
+  line-height: 1.45;
+  min-width: 28px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ce-summary__yearly {
+  align-items: center;
+  background-color: var(--cs-soft);
+  border-radius: var(--cs-radius-btn);
+  display: flex;
+  gap: var(--cs-space-4);
+  justify-content: space-between;
+  padding: var(--cs-space-4);
+}
+
+.ce-summary__yearly-label {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}
+
+.ce-summary__yearly-value {
+  color: var(--cs-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.ce-summary__footnote {
+  color: var(--cs-muted);
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+}
+
+@media (max-width: 639px) {
+  .ce-summary__amount {
+    font-size: 2.125rem;
+  }
+}

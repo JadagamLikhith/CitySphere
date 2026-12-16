@@ -1,0 +1,116 @@
+<article class="ce-row" [attr.aria-labelledby]="'ce-row-title-' + item().id">
+  <div class="ce-row__top">
+    <div class="ce-row__copy">
+      <h3 [id]="'ce-row-title-' + item().id" class="ce-row__title">{{ item().label }}</h3>
+      <p class="ce-row__desc">{{ item().description }}</p>
+    </div>
+
+    <div class="ce-row__stepper-wrap">
+      <div class="ce-row__amount-pill" [class.ce-row__amount-pill--error]="error() !== null">
+        <label class="cs-sr-only" [attr.for]="'ce-amount-' + item().id">
+          {{ item().label }} monthly amount in rupees
+        </label>
+        <span class="ce-row__rupee" aria-hidden="true">₹</span>
+        <input
+          [id]="'ce-amount-' + item().id"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          class="ce-row__amount-input"
+          [value]="inputValue()"
+          [attr.aria-invalid]="error() !== null ? 'true' : null"
+          [attr.aria-describedby]="error() !== null ? 'ce-error-' + item().id : null"
+          (input)="onAmountInput($event)"
+          (blur)="amountInputBlur.emit()"
+        />
+      </div>
+
+      <div class="ce-row__step-btns">
+        <button
+          type="button"
+          class="ce-row__step-btn"
+          [disabled]="item().amountInr <= item().minInr"
+          [attr.aria-label]="'Decrease ' + item().label + ' by ' + formatInr(item().stepInr)"
+          (click)="stepChange.emit(-item().stepInr)"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          class="ce-row__step-btn"
+          [disabled]="item().amountInr >= item().maxInr"
+          [attr.aria-label]="'Increase ' + item().label + ' by ' + formatInr(item().stepInr)"
+          (click)="stepChange.emit(item().stepInr)"
+        >
+          +
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (item().id === 'accommodation') {
+    <div class="ce-row__stay">
+      <label class="ce-row__stay-label" for="ce-accommodation-type">Accommodation type</label>
+      <div class="ce-row__stay-select-wrap">
+        <select
+          id="ce-accommodation-type"
+          class="ce-row__stay-select"
+          [value]="selectedAccommodationType()"
+          (change)="onAccommodationSelect($event)"
+        >
+          @for (opt of accommodationOptions; track opt.value) {
+            <option
+              [value]="opt.value"
+              [selected]="selectedAccommodationType() === opt.value"
+              [attr.selected]="selectedAccommodationType() === opt.value ? '' : null"
+            >
+              {{ opt.label }}
+            </option>
+          }
+        </select>
+        <svg
+          class="ce-row__stay-chevron"
+          width="14"
+          height="14"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 6l4 4 4-4"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+  }
+
+  <div class="ce-row__slider-line">
+    <label class="cs-sr-only" [attr.for]="'ce-slider-' + item().id">
+      {{ item().label }} slider
+    </label>
+    <input
+      [id]="'ce-slider-' + item().id"
+      type="range"
+      class="ce-row__slider"
+      [min]="item().minInr"
+      [max]="item().maxInr"
+      [step]="1"
+      [value]="item().amountInr"
+      [style.--ce-slider-pct]="sliderPercent() + '%'"
+      [attr.aria-valuetext]="formatInr(item().amountInr) + ' per month'"
+      (input)="onSliderInput($event)"
+      (keydown)="onSliderKeydown($event)"
+    />
+    <span class="ce-row__range">{{ item().rangeLabel }}</span>
+  </div>
+
+  @if (error(); as errorMsg) {
+    <p [id]="'ce-error-' + item().id" class="ce-row__error" role="alert">
+      {{ errorMsg }}
+    </p>
+  }
+</article>

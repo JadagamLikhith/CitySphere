@@ -1,0 +1,12 @@
+<section class="ce-guidance" aria-label="Cost planning guidance">
+  <div class="ce-guidance__grid">
+    @for (card of cards; track card.title) {
+      <app-card tone="default" padding="md">
+        <div class="ce-guidance__card-body">
+          <h2 class="ce-guidance__title">{{ card.title }}</h2>
+          <p class="ce-guidance__copy">{{ card.body }}</p>
+        </div>
+      </app-card>
+    }
+  </div>
+</section>

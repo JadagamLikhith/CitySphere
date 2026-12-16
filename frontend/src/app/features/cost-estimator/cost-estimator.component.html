@@ -1,0 +1,57 @@
+<div class="ce-page">
+  <section class="ce-intro" aria-labelledby="ce-page-title">
+    <div class="cs-container ce-intro__inner">
+      <div class="ce-intro__kicker-row">
+        <p class="cs-eyebrow">PLAN SMARTER / COST ESTIMATOR</p>
+        <span class="cs-pill">Illustrative estimates · Sample data</span>
+      </div>
+      <h1 id="ce-page-title" class="ce-intro__title">Your next chapter, within budget.</h1>
+      <p class="ce-intro__subtitle">
+        See what everyday life could cost. Build a monthly plan that works for you.
+      </p>
+    </div>
+  </section>
+
+  <section class="ce-workspace" aria-label="City cost planner workspace">
+    <div class="cs-container ce-workspace__inner">
+      <app-preferences-bar
+        [selectedCity]="selectedCity()"
+        [selectedProfile]="selectedProfile()"
+        [selectedLifestyle]="selectedLifestyle()"
+        [budgetInputText]="budgetInputText()"
+        [budgetError]="budgetError()"
+        (cityChange)="onCityChange($event)"
+        (profileChange)="onProfileChange($event)"
+        (lifestyleChange)="onLifestyleChange($event)"
+        (budgetInputChange)="onBudgetInputChange($event)"
+        (budgetInputBlur)="onBudgetInputBlur()"
+      />
+
+      <div class="ce-workspace__columns">
+        <app-expense-editor
+          [items]="summary().items"
+          [selectedCity]="selectedCity()"
+          [selectedAccommodationType]="selectedAccommodationType()"
+          [amountInputs]="amountInputs()"
+          [categoryErrors]="categoryErrors()"
+          [hasCustomOverrides]="hasCustomOverrides()"
+          [actionStatusMessage]="actionStatusMessage()"
+          [savedPlans]="savedPlans()"
+          (accommodationTypeChange)="onAccommodationTypeChange($event)"
+          (categoryInputChange)="onCategoryInputChange($event)"
+          (categoryInputBlur)="onCategoryInputBlur($event)"
+          (categorySliderChange)="onCategorySliderChange($event)"
+          (categoryStep)="onCategoryStep($event)"
+          (resetAll)="onResetAll()"
+          (savePlan)="onSavePlan()"
+          (applySavedPlan)="onApplySavedPlan($event)"
+          (removeSavedPlan)="onRemoveSavedPlan($event)"
+        />
+
+        <app-estimate-summary [summary]="summary()" />
+      </div>
+
+      <app-cost-guidance />
+    </div>
+  </section>
+</div>

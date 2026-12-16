@@ -1,0 +1,114 @@
+<app-card tone="default" padding="lg">
+  <section class="ce-editor" aria-labelledby="ce-editor-heading">
+    <div class="ce-editor__header">
+      <div class="ce-editor__heading-group">
+        <h2 id="ce-editor-heading" class="ce-editor__title">Make the numbers yours</h2>
+        <p class="ce-editor__subtitle">Adjust each category to match your everyday life.</p>
+      </div>
+      <button
+        type="button"
+        class="ce-editor__reset"
+        [attr.aria-label]="
+          hasCustomOverrides()
+            ? 'Reset custom category amounts and budget to city defaults'
+            : 'Reset estimate to defaults'
+        "
+        (click)="resetAll.emit()"
+      >
+        Reset
+      </button>
+    </div>
+
+    <div class="ce-editor__rows">
+      @for (item of items(); track item.id) {
+        <app-expense-row
+          [item]="item"
+          [selectedAccommodationType]="selectedAccommodationType()"
+          [amountInputOverride]="amountInputs()[item.id] ?? null"
+          [error]="categoryErrors()[item.id] ?? null"
+          (accommodationTypeChange)="accommodationTypeChange.emit($event)"
+          (amountInputChange)="categoryInputChange.emit({ id: item.id, rawValue: $event })"
+          (amountInputBlur)="categoryInputBlur.emit(item.id)"
+          (sliderChange)="categorySliderChange.emit({ id: item.id, value: $event })"
+          (stepChange)="categoryStep.emit({ id: item.id, delta: $event })"
+        />
+      }
+    </div>
+
+    <div class="ce-editor__actions">
+      <app-button variant="primary" size="md" type="button" (click)="savePlan.emit()">
+        Save my budget plan
+      </app-button>
+      <a
+        class="ce-editor__compare-link"
+        [routerLink]="['/compare']"
+        [queryParams]="{ cities: selectedCity() }"
+      >
+        Compare city costs
+      </a>
+    </div>
+
+    <p class="ce-editor__disclaimer">{{ disclaimer }}</p>
+
+    @if (actionStatusMessage()) {
+      <p class="ce-editor__status" role="status" aria-live="polite">
+        {{ actionStatusMessage() }}
+      </p>
+    }
+
+    @if (savedPlans().length > 0) {
+      <div class="ce-editor__saved" aria-label="Preview session saved budget plans">
+        <p class="ce-editor__saved-heading">
+          Saved in this preview session ({{ savedPlans().length }}) · Not persisted after reload
+        </p>
+        <ul class="ce-editor__saved-list">
+          @for (plan of savedPlans(); track plan.id) {
+            <li class="ce-editor__saved-item">
+              <div class="ce-editor__saved-meta">
+                <span class="ce-editor__saved-name">{{ plan.savedLabel }}</span>
+                <span class="ce-editor__saved-total">
+                  {{ formatInr(plan.totalMonthlyInr) }}/mo · Target
+                  {{ formatInr(plan.monthlyBudgetInr) }}
+                </span>
+              </div>
+              <div class="ce-editor__saved-btns">
+                <button
+                  type="button"
+                  class="ce-editor__saved-action"
+                  [attr.aria-label]="
+                    'Load plan ' +
+                    plan.sequenceNumber +
+                    ' for ' +
+                    plan.savedLabel +
+                    ' (' +
+                    formatInr(plan.totalMonthlyInr) +
+                    ' per month)'
+                  "
+                  (click)="applySavedPlan.emit(plan)"
+                >
+                  Load
+                </button>
+                <button
+                  type="button"
+                  class="ce-editor__saved-action ce-editor__saved-action--remove"
+                  [attr.aria-label]="
+                    'Remove plan ' +
+                    plan.sequenceNumber +
+                    ' for ' +
+                    plan.savedLabel +
+                    ' (' +
+                    formatInr(plan.totalMonthlyInr) +
+                    ' per month)'
+                  "
+                  (click)="removeSavedPlan.emit(plan.id)"
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </section>
+</app-card>
