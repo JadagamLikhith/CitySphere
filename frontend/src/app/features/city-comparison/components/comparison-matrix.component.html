@@ -1,0 +1,53 @@
+<section
+  class="cmp-matrix-sec"
+  [class.cmp-matrix-sec--soft]="surfaceTone() === 'soft'"
+  [attr.aria-labelledby]="headingId()"
+>
+  <div class="cs-container cmp-matrix">
+    <header class="cmp-matrix__header">
+      <h2 [id]="headingId()" class="cmp-matrix__title">{{ title() }}</h2>
+      <p class="cmp-matrix__subtitle">{{ subtitle() }}</p>
+    </header>
+
+    <div class="cmp-matrix__card">
+      <div class="cmp-matrix__scroll">
+        <table class="cmp-table">
+          <caption class="cs-sr-only">
+            {{
+              title()
+            }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="cmp-table__corner">{{ cornerLabel() }}</th>
+              @for (slot of slots(); track slot.city.slug) {
+                <th scope="col" class="cmp-table__city" [style.color]="slot.color">
+                  {{ slot.city.canonical.name }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.key; let isOdd = $odd) {
+              <tr class="cmp-table__row" [class.cmp-table__row--alt]="isOdd">
+                <th scope="row" class="cmp-table__row-label">{{ row.label }}</th>
+                @for (val of row.valuesByCity; track $index; let colIdx = $index) {
+                  <td
+                    class="cmp-table__cell"
+                    [attr.data-city]="slots()[colIdx]?.city.canonical.name ?? ''"
+                  >
+                    {{ val }}
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    @if (footnote(); as note) {
+      <p class="cmp-matrix__footnote">{{ note }}</p>
+    }
+  </div>
+</section>

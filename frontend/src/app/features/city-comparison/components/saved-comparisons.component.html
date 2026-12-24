@@ -1,0 +1,51 @@
+@if (savedComparisons().length > 0) {
+  <div class="cmp-saved" aria-label="Preview session saved comparisons">
+    <p class="cmp-saved__heading">
+      Saved in this preview session ({{ savedComparisons().length }}) · Not persisted after reload
+    </p>
+    <ul class="cmp-saved__list">
+      @for (item of savedComparisons(); track item.id) {
+        <li class="cmp-saved__item">
+          <div class="cmp-saved__meta">
+            <span class="cmp-saved__name">{{ item.savedLabel }}</span>
+            <span class="cmp-saved__sub">{{ item.citySlugs.length }} cities compared</span>
+          </div>
+          <div class="cmp-saved__btns">
+            <button
+              type="button"
+              class="cmp-saved__btn"
+              [attr.aria-label]="
+                'Load comparison ' +
+                item.sequenceNumber +
+                ' for ' +
+                item.savedLabel +
+                ' (' +
+                item.citySlugs.length +
+                ' cities)'
+              "
+              (click)="applySavedComparison.emit(item)"
+            >
+              Load
+            </button>
+            <button
+              type="button"
+              class="cmp-saved__btn cmp-saved__btn--remove"
+              [attr.aria-label]="
+                'Remove comparison ' +
+                item.sequenceNumber +
+                ' for ' +
+                item.savedLabel +
+                ' (' +
+                item.citySlugs.length +
+                ' cities)'
+              "
+              (click)="removeSavedComparison.emit(item.id)"
+            >
+              Remove
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+}

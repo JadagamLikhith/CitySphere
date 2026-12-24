@@ -1,0 +1,62 @@
+<div class="cmp-page">
+  <section class="cmp-hero" aria-labelledby="cmp-page-title">
+    <div class="cs-container cmp-hero__inner">
+      <div class="cmp-hero__top">
+        <p class="cs-eyebrow">PLAN SMARTER / CITY COMPARISON</p>
+        <app-button variant="secondary" size="md" type="button" (click)="onSaveComparison()">
+          Save comparison
+        </app-button>
+      </div>
+      <h1 id="cmp-page-title" class="cmp-hero__title">
+        Compare cities. Choose what fits your life.
+      </h1>
+      <p class="cmp-hero__subtitle">Make smarter decisions with a clearer view of everyday life.</p>
+    </div>
+  </section>
+
+  <app-city-selector-cards
+    [slots]="slots()"
+    [canReset]="canReset()"
+    [actionStatusMessage]="actionStatusMessage()"
+    [savedComparisons]="savedComparisons()"
+    (slotCityChange)="onSlotCityChange($event)"
+    (addCity)="onAddCity()"
+    (removeSlot)="onRemoveSlot($event)"
+    (resetComparison)="onResetComparison()"
+    (applySavedComparison)="onApplySavedComparison($event)"
+    (removeSavedComparison)="onRemoveSavedComparison($event)"
+  />
+
+  <app-cost-comparison-section
+    [costModel]="costModel()"
+    [primaryCitySlug]="slots()[0]?.city.slug ?? 'vijayawada'"
+  />
+
+  <app-comparison-matrix
+    headingId="cmp-services-heading"
+    title="Everyday essentials, in context."
+    subtitle="Illustrative service profiles, not availability ratings. Verify facilities and access locally."
+    cornerLabel="CITY LIFE & SERVICES"
+    [slots]="slots()"
+    [rows]="serviceRows()"
+    [footnote]="servicesFootnote"
+    surfaceTone="white"
+  />
+
+  <app-comparison-matrix
+    headingId="cmp-lifestyle-heading"
+    title="What does a good day look like for you?"
+    subtitle="Illustrative suitability guidance, not city ratings. Fit depends on your neighbourhood, campus, workplace and routine."
+    cornerLabel="YOUR LIFESTYLE"
+    [slots]="slots()"
+    [rows]="lifestyleRows()"
+    surfaceTone="soft"
+  />
+
+  <app-priorities-banner
+    [slots]="slots()"
+    [costModel]="costModel()"
+    [selectedPriority]="selectedPriority()"
+    (priorityChange)="onPriorityChange($event)"
+  />
+</div>

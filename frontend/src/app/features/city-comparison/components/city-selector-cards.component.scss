@@ -1,0 +1,249 @@
+.cmp-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-6);
+  padding-block: var(--cs-space-10);
+
+  &__header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  &__title {
+    color: var(--cs-ink);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  &__subtitle {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-md);
+    margin-top: 4px;
+  }
+
+  &__controls {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--cs-space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    &--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+.cmp-btn-outline {
+  align-items: center;
+  background: var(--cs-white);
+  border: 1px solid var(--cs-border-control);
+  border-radius: var(--cs-radius-btn);
+  color: var(--cs-ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  min-height: var(--cs-touch-target);
+  padding: 10px 18px;
+
+  &:hover:not(:disabled) {
+    background: var(--cs-soft);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.cmp-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+
+  &__bar,
+  &__actions {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+  }
+
+  &__label {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-2xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  &__select-wrap {
+    position: relative;
+  }
+
+  &__select {
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--cs-white);
+    border: 1px solid var(--cs-border-control);
+    border-radius: var(--cs-radius-xs);
+    color: var(--cs-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--cs-font-xs);
+    font-weight: 600;
+    min-height: var(--cs-touch-target);
+    padding: 6px 28px 6px 12px;
+
+    &::picker-icon {
+      display: none;
+    }
+  }
+
+  &__chevron {
+    color: var(--cs-blue);
+    pointer-events: none;
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &__remove {
+    background: var(--cs-white);
+    border: 1px solid var(--cs-border-control);
+    border-radius: var(--cs-radius-xs);
+    color: var(--cs-danger-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--cs-font-xs);
+    font-weight: 600;
+    min-height: var(--cs-touch-target);
+    padding: 0 10px;
+  }
+}
+
+.cmp-btn-outline:focus-visible,
+.cmp-slot__select:focus-visible,
+.cmp-slot__remove:focus-visible,
+.cmp-city-card__link:focus-visible {
+  box-shadow: var(--cs-focus-ring);
+  outline: 2px solid var(--cs-outline-focus);
+  outline-offset: 2px;
+}
+
+.cmp-city-card {
+  background: var(--cs-white);
+  border: 1px solid var(--cs-line);
+  border-radius: var(--cs-radius-lg);
+  overflow: hidden;
+
+  &__media {
+    height: 238px;
+    overflow: hidden;
+  }
+
+  &__img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+  }
+
+  &__name-wrap {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__link {
+    align-items: center;
+    border-radius: 4px;
+    color: var(--cs-ink);
+    display: flex;
+    justify-content: space-between;
+    min-height: var(--cs-touch-target);
+    text-decoration: none;
+  }
+
+  &__arrow {
+    color: var(--cs-blue);
+    transition: transform var(--cs-transition-fast);
+  }
+
+  &__district,
+  &__desc {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-sm);
+    line-height: 1.45;
+  }
+
+  &__district {
+    font-size: var(--cs-font-xs);
+    font-weight: 500;
+  }
+
+  &__tags {
+    color: var(--cs-blue);
+    font-size: var(--cs-font-2xs);
+    font-weight: 500;
+  }
+}
+
+.cmp-notice,
+.cmp-status {
+  align-items: flex-start;
+  background: var(--cs-pale);
+  border: 1px solid var(--cs-pale-border);
+  border-radius: 10px;
+  color: var(--cs-ink);
+  display: flex;
+  font-size: var(--cs-font-xs);
+  gap: 12px;
+  line-height: 1.45;
+  padding: 14px 18px;
+
+  &__icon {
+    color: var(--cs-blue);
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 1023px) {
+  .cmp-select__grid,
+  .cmp-select__grid--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .cmp-select {
+    padding-block: var(--cs-space-6);
+
+    &__grid,
+    &__grid--three {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .cmp-city-card__media {
+    height: 196px;
+  }
+}

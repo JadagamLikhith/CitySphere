@@ -1,0 +1,42 @@
+.cmp-page {
+  background: var(--cs-white);
+}
+
+.cmp-hero {
+  background: var(--cs-soft);
+  padding-block: var(--cs-space-10);
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cs-space-4);
+  }
+
+  &__top {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  &__title {
+    color: var(--cs-navy);
+    font-size: clamp(1.875rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    color: var(--cs-muted);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 639px) {
+  .cmp-hero {
+    padding-block: var(--cs-space-6);
+  }
+}

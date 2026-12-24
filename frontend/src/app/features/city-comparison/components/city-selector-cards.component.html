@@ -1,0 +1,141 @@
+<section class="cmp-section cmp-section--white" aria-labelledby="cmp-select-heading">
+  <div class="cs-container cmp-select">
+    <div class="cmp-select__header">
+      <div>
+        <h2 id="cmp-select-heading" class="cmp-select__title">Your cities, side by side</h2>
+        <p class="cmp-select__subtitle">Change either city or add another to broaden your view.</p>
+      </div>
+
+      <div class="cmp-select__controls">
+        @if (canReset()) {
+          <button type="button" class="cmp-btn-outline" (click)="resetComparison.emit()">
+            Reset
+          </button>
+        }
+        <button
+          type="button"
+          class="cmp-btn-outline"
+          [disabled]="slots().length >= maxCities"
+          [attr.aria-label]="
+            slots().length >= maxCities
+              ? 'All 4 pilot cities are currently compared'
+              : 'Add another city to comparison'
+          "
+          (click)="addCity.emit()"
+        >
+          + Add another city
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="cmp-select__grid"
+      [class.cmp-select__grid--three]="slots().length === 3"
+      [class.cmp-select__grid--four]="slots().length === 4"
+    >
+      @for (slot of slots(); track slot.index) {
+        <article
+          class="cmp-slot"
+          [attr.aria-label]="slot.slotLabel + ': ' + slot.city.canonical.name"
+        >
+          <div class="cmp-slot__bar">
+            <label class="cmp-slot__label" [attr.for]="'cmp-city-select-' + slot.index">
+              {{ slot.slotLabel }}
+            </label>
+
+            <div class="cmp-slot__actions">
+              <div class="cmp-slot__select-wrap">
+                <select
+                  [id]="'cmp-city-select-' + slot.index"
+                  class="cmp-slot__select"
+                  [value]="slot.city.slug"
+                  (change)="onCitySelect(slot.index, $event)"
+                >
+                  @for (city of allCities; track city.slug) {
+                    <option
+                      [value]="city.slug"
+                      [selected]="city.slug === slot.city.slug"
+                      [attr.selected]="city.slug === slot.city.slug ? '' : null"
+                      [disabled]="isCityTakenElsewhere(city.slug, slot.index)"
+                    >
+                      {{ city.name }}
+                    </option>
+                  }
+                </select>
+                <svg
+                  class="cmp-slot__chevron"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 6l4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              @if (slots().length > minCities) {
+                <button
+                  type="button"
+                  class="cmp-slot__remove"
+                  [attr.aria-label]="'Remove ' + slot.city.canonical.name + ' from comparison'"
+                  (click)="removeSlot.emit(slot.index)"
+                >
+                  Remove
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="cmp-city-card">
+            <div class="cmp-city-card__media">
+              <img
+                [src]="slot.city.images.thumb600"
+                [srcset]="slot.city.images.srcset"
+                sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1023px) calc(50vw - 36px), 588px"
+                [alt]="slot.city.canonical.imageAlt"
+                width="600"
+                height="400"
+                loading="eager"
+                class="cmp-city-card__img"
+              />
+            </div>
+
+            <div class="cmp-city-card__body">
+              <h3 class="cmp-city-card__name-wrap">
+                <a class="cmp-city-card__link" [routerLink]="['/cities', slot.city.slug]">
+                  <span>{{ slot.city.canonical.name }}</span>
+                  <span class="cmp-city-card__arrow" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+              <p class="cmp-city-card__district">{{ slot.city.canonical.district }}</p>
+              <p class="cmp-city-card__desc">{{ slot.city.canonical.description }}</p>
+              <p class="cmp-city-card__tags">{{ slot.city.canonical.tagsLabel }}</p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="cmp-notice" role="note">
+      <span class="cmp-notice__icon" aria-hidden="true">ⓘ</span>
+      <p class="cmp-notice__text">{{ dataNotice }}</p>
+    </div>
+
+    @if (actionStatusMessage()) {
+      <p class="cmp-status" role="status" aria-live="polite">{{ actionStatusMessage() }}</p>
+    }
+
+    <app-saved-comparisons
+      [savedComparisons]="savedComparisons()"
+      (applySavedComparison)="applySavedComparison.emit($event)"
+      (removeSavedComparison)="removeSavedComparison.emit($event)"
+    />
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<section class="cmp-priorities-sec" aria-labelledby="cmp-priorities-heading">
+  <div class="cs-container">
+    <div class="cmp-priorities">
+      <p class="cmp-priorities__eyebrow">YOUR PRIORITIES. YOUR DECISION.</p>
+      <h2 id="cmp-priorities-heading" class="cmp-priorities__title">
+        Find the city that matches your priorities.
+      </h2>
+      <p class="cmp-priorities__copy">
+        Start with your budget, then weigh your commute, education, care and the places you’ll use
+        most. There’s no universal winner.
+      </p>
+
+      <div class="cmp-priorities__chips" role="group" aria-label="Select a planning priority">
+        @for (opt of priorityOptions; track opt.key) {
+          <button
+            type="button"
+            class="cmp-priorities__chip"
+            [class.cmp-priorities__chip--active]="selectedPriority() === opt.key"
+            [attr.aria-pressed]="selectedPriority() === opt.key"
+            (click)="priorityChange.emit(opt.key)"
+          >
+            {{ opt.label }}
+          </button>
+        }
+      </div>
+
+      <p class="cmp-priorities__note" role="status" aria-live="polite">{{ highlightText() }}</p>
+
+      <div class="cmp-priorities__actions">
+        <a
+          class="cmp-priorities__cta-primary"
+          [routerLink]="['/cost-estimator']"
+          [queryParams]="{ city: slots()[0]?.city.slug ?? 'vijayawada' }"
+        >
+          Compare living costs
+        </a>
+        @for (slot of slots(); track slot.city.slug) {
+          <a class="cmp-priorities__cta-secondary" [routerLink]="['/cities', slot.city.slug]">
+            Explore {{ slot.city.canonical.name }}
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

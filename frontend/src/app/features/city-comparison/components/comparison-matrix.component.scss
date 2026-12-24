@@ -1,0 +1,141 @@
+.cmp-matrix-sec {
+  background: var(--cs-white);
+  padding-block: var(--cs-space-10);
+
+  &--soft {
+    background: var(--cs-soft);
+  }
+}
+
+.cmp-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-6);
+
+  &__title {
+    color: var(--cs-ink);
+    font-size: clamp(1.375rem, 2.5vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  &__subtitle {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-md);
+    margin-top: 6px;
+  }
+
+  &__card {
+    background: var(--cs-white);
+    border: 1px solid var(--cs-line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  &__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &__footnote {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-xs);
+    line-height: 1.45;
+  }
+}
+
+.cmp-table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+
+  thead {
+    background: var(--cs-soft);
+  }
+
+  th,
+  td {
+    padding: 18px 24px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  &__corner {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-2xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    width: 230px;
+  }
+
+  &__city {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__row--alt {
+    background: #fafbfd;
+  }
+
+  &__row-label {
+    color: var(--cs-ink);
+    font-size: var(--cs-font-sm);
+    font-weight: 600;
+    line-height: 1.45;
+    vertical-align: middle;
+  }
+
+  &__cell {
+    color: var(--cs-muted);
+    font-size: var(--cs-font-sm);
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 899px) {
+  .cmp-table__corner {
+    width: 168px;
+  }
+}
+
+@media (max-width: 639px) {
+  .cmp-matrix-sec {
+    padding-block: var(--cs-space-6);
+  }
+
+  .cmp-table,
+  .cmp-table tbody,
+  .cmp-table tr,
+  .cmp-table th,
+  .cmp-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cmp-table thead {
+    display: none;
+  }
+
+  .cmp-table__row {
+    border-bottom: 1px solid var(--cs-line);
+    padding: 14px 16px;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .cmp-table__row-label {
+    padding: 0 0 10px;
+  }
+
+  .cmp-table__cell {
+    padding: 6px 0;
+
+    &::before {
+      color: var(--cs-ink);
+      content: attr(data-city) ': ';
+      font-weight: 600;
+    }
+  }
+}
