@@ -1,0 +1,45 @@
+{
+  "name": "citysphere-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CitySphere Node.js + Express 5 + PostgreSQL (Drizzle ORM) API backend",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.0",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.13.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.12.0",
+    "@types/pg": "^8.11.11",
+    "@types/supertest": "^6.0.2",
+    "drizzle-kit": "^0.31.0",
+    "prettier": "^3.8.1",
+    "supertest": "^7.1.0",
+    "tsx": "^4.19.3",
+    "typescript": "~5.9.3",
+    "vitest": "^3.1.1"
+  }
+}
