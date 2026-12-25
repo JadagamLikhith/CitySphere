@@ -100,17 +100,73 @@ export function validateConfirmPassword(password: string, confirm: string): stri
   return null;
 }
 
+const INTERNAL_ORIGIN = 'https://citysphere.invalid';
+const CONTROL_CHAR_PATTERN = /[\u0000-\u001f\u007f]/;
+const MAX_DECODE_PASSES = 3;
+
+function hasUnsafePathSegments(rawPath: string): boolean {
+  let candidate = rawPath;
+  for (let pass = 0; pass < MAX_DECODE_PASSES; pass++) {
+    if (CONTROL_CHAR_PATTERN.test(candidate) || candidate.includes('\\')) {
+      return true;
+    }
+    const pathOnly = candidate.split(/[?#]/, 1)[0] ?? '';
+    const segments = pathOnly.split('/');
+    for (const seg of segments) {
+      if (seg === '.' || seg === '..' || seg.includes(':')) {
+        return true;
+      }
+    }
+    if (!candidate.includes('%')) {
+      return false;
+    }
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(candidate);
+    } catch {
+      return true;
+    }
+    if (decoded === candidate) {
+      return false;
+    }
+    candidate = decoded;
+  }
+  return true;
+}
+
 export function resolveSafeAuthReturnUrl(rawReturnUrl: unknown, role: UserRole): string {
   const defaultTarget = role === 'admin' ? '/admin' : '/dashboard';
   if (typeof rawReturnUrl !== 'string') {
     return defaultTarget;
   }
+
   const trimmed = rawReturnUrl.trim();
-  if (role === 'user' && (trimmed === '/dashboard' || trimmed.startsWith('/dashboard/'))) {
-    return trimmed;
+  if (!trimmed || !trimmed.startsWith('/') || trimmed.startsWith('//')) {
+    return defaultTarget;
   }
-  if (role === 'admin' && (trimmed === '/admin' || trimmed.startsWith('/admin/'))) {
-    return trimmed;
+
+  if (hasUnsafePathSegments(trimmed)) {
+    return defaultTarget;
   }
-  return defaultTarget;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed, INTERNAL_ORIGIN);
+  } catch {
+    return defaultTarget;
+  }
+
+  if (parsed.origin !== INTERNAL_ORIGIN || hasUnsafePathSegments(parsed.pathname)) {
+    return defaultTarget;
+  }
+
+  const allowedPrefix = role === 'admin' ? '/admin' : '/dashboard';
+  const matchesRolePrefix =
+    parsed.pathname === allowedPrefix || parsed.pathname.startsWith(`${allowedPrefix}/`);
+
+  if (!matchesRolePrefix) {
+    return defaultTarget;
+  }
+
+  return `${parsed.pathname}${parsed.search}${parsed.hash}`;
 }

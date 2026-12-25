@@ -8,6 +8,7 @@
 }
 
 .cs-select__control {
+  -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
   padding-inline-end: var(--cs-space-6);

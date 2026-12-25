@@ -53,8 +53,38 @@ describe('Phase 4.10 Authentication (/auth/*)', () => {
     expect(resolveSafeAuthReturnUrl('/dashboard/saved-places', 'user')).toBe(
       '/dashboard/saved-places',
     );
+    expect(resolveSafeAuthReturnUrl('/dashboard/saved-places?category=hospitals', 'user')).toBe(
+      '/dashboard/saved-places?category=hospitals',
+    );
+    expect(resolveSafeAuthReturnUrl('/dashboard/profile#security', 'user')).toBe(
+      '/dashboard/profile#security',
+    );
+    expect(resolveSafeAuthReturnUrl('/admin/verification?status=pending', 'admin')).toBe(
+      '/admin/verification?status=pending',
+    );
     expect(resolveSafeAuthReturnUrl('https://evil.example/steal', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('javascript:alert(1)', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('data:text/html,<script>alert(1)</script>', 'admin')).toBe(
+      '/admin',
+    );
     expect(resolveSafeAuthReturnUrl('//evil.example', 'admin')).toBe('/admin');
+    expect(resolveSafeAuthReturnUrl('/\\evil.example', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard\\@evil.example', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/../admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/../dashboard/overview', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/admin/../../auth/login', 'admin')).toBe('/admin');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%2e%2e/admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%2E%2E/admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%252e%252e/admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%25252e%25252e/admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/..%2fadmin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/..%5cadmin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%00admin', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/%2f%2fevil.example', 'admin')).toBe('/admin');
+    expect(resolveSafeAuthReturnUrl('/dashboard/%E0%A4%A', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/dashboard-phish', 'user')).toBe('/dashboard');
+    expect(resolveSafeAuthReturnUrl('/admin-fake', 'admin')).toBe('/admin');
+    expect(resolveSafeAuthReturnUrl('/dashboard/ok\r\nX-Injected: 1', 'user')).toBe('/dashboard');
     expect(resolveSafeAuthReturnUrl('/admin/cities', 'user')).toBe('/dashboard');
     expect(resolveSafeAuthReturnUrl('/admin/verification', 'admin')).toBe('/admin/verification');
   });

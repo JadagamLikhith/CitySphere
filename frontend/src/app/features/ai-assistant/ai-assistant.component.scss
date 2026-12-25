@@ -88,6 +88,7 @@
 }
 
 .asst-city-picker__select {
+  -webkit-appearance: none;
   appearance: none;
   min-height: var(--cs-touch-target);
   padding: 10px 36px 10px 38px;
