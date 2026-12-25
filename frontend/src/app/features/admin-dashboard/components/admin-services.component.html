@@ -1,0 +1,193 @@
+<section class="adm-sv" aria-labelledby="adm-sv-title">
+  <header class="adm-sv__head">
+    <div>
+      <p class="adm-sv__eyebrow">03 / DIRECTORY</p>
+      <h1 id="adm-sv-title" class="adm-sv__title">Service listing management</h1>
+      <p class="adm-sv__sub">
+        Search, filter, and review sample service records linked to Services Directory.
+      </p>
+    </div>
+    <app-button variant="primary" size="md" type="button" (click)="onAddListingNotice()">
+      Add listing
+    </app-button>
+  </header>
+
+  <article class="adm-sv__card">
+    <div class="adm-sv__chips" role="group" aria-label="Filter service listings by category">
+      @for (cat of categories; track cat.slug) {
+        <button
+          type="button"
+          class="adm-sv__chip"
+          [class.adm-sv__chip--active]="selectedCategory() === cat.slug"
+          [attr.aria-pressed]="selectedCategory() === cat.slug"
+          (click)="selectedCategory.set(cat.slug)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <div class="adm-sv__toolbar">
+      <div class="adm-sv__search-wrap">
+        <label class="sr-only" for="adm-sv-search">Search listings</label>
+        <input
+          id="adm-sv-search"
+          type="search"
+          class="adm-sv__input"
+          placeholder="Search listing ID, name, or city..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+
+      <div class="adm-sv__select-wrap">
+        <label class="sr-only" for="adm-sv-status">Filter by status</label>
+        <select
+          id="adm-sv-status"
+          class="adm-sv__select"
+          [value]="statusFilter()"
+          (change)="onStatusFilterChange($event)"
+        >
+          <option
+            value="all"
+            [selected]="statusFilter() === 'all'"
+            [attr.selected]="statusFilter() === 'all' ? '' : null"
+          >
+            All statuses
+          </option>
+          <option
+            value="verified"
+            [selected]="statusFilter() === 'verified'"
+            [attr.selected]="statusFilter() === 'verified' ? '' : null"
+          >
+            Verified (sample)
+          </option>
+          <option
+            value="pending"
+            [selected]="statusFilter() === 'pending'"
+            [attr.selected]="statusFilter() === 'pending' ? '' : null"
+          >
+            Pending
+          </option>
+          <option
+            value="draft"
+            [selected]="statusFilter() === 'draft'"
+            [attr.selected]="statusFilter() === 'draft' ? '' : null"
+          >
+            Draft
+          </option>
+        </select>
+        <svg
+          class="adm-sv__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    @if (filteredServices().length === 0) {
+      <app-empty-state
+        headingLevel="h2"
+        title="No sample listings match"
+        description="Adjust the category, status, or search filter."
+      />
+    } @else {
+      <div class="adm-sv__scroll">
+        <table class="adm-sv__table">
+          <caption class="sr-only">
+            Sample service directory listings
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Listing / ID</th>
+              <th scope="col">Category</th>
+              <th scope="col">City</th>
+              <th scope="col">Status</th>
+              <th scope="col">Last verified</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filteredServices(); track item.id) {
+              <tr>
+                <td>
+                  <strong>{{ item.name }}</strong>
+                  <div class="adm-sv__meta">{{ item.id }}</div>
+                </td>
+                <td>{{ item.categoryLabel }}</td>
+                <td>{{ item.cityName }}</td>
+                <td>
+                  <app-badge
+                    [variant]="
+                      item.status === 'verified'
+                        ? 'success'
+                        : item.status === 'pending'
+                          ? 'warning'
+                          : 'neutral'
+                    "
+                    size="sm"
+                  >
+                    {{ item.status }}
+                  </app-badge>
+                </td>
+                <td>{{ item.lastVerified }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="adm-sv__row-btn"
+                    [attr.aria-label]="'Inspect ' + item.id + ' ' + item.name"
+                    (click)="selectedId.set(item.id)"
+                  >
+                    Inspect
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <p class="adm-sv__meta">
+      Showing {{ filteredServices().length }} of {{ adminSession.services().length }} illustrative
+      sample listings.
+    </p>
+
+    @if (selectedService(); as sel) {
+      <div class="adm-sv__detail">
+        <div>
+          <p class="adm-sv__eyebrow">SELECTED · {{ sel.id }}</p>
+          <h2 class="adm-sv__detail-title">{{ sel.name }}</h2>
+          <p class="adm-sv__meta">
+            {{ sel.categoryLabel }} · {{ sel.localityName }}, {{ sel.cityName }} — {{ sel.summary }}
+          </p>
+        </div>
+        <div class="adm-sv__detail-actions">
+          <a class="adm-sv__link" [routerLink]="['/places', sel.slug]">Open place preview →</a>
+          @if (sel.status !== 'verified') {
+            <app-button
+              variant="outline"
+              size="md"
+              type="button"
+              (click)="onMarkStatus(sel, 'verified')"
+              >Mark verified</app-button
+            >
+          } @else {
+            <app-button
+              variant="outline"
+              size="md"
+              type="button"
+              (click)="onMarkStatus(sel, 'pending')"
+              >Move to pending</app-button
+            >
+          }
+        </div>
+      </div>
+    }
+  </article>
+</section>

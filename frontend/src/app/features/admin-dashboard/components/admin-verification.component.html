@@ -1,0 +1,232 @@
+<section class="adm-vf" aria-labelledby="adm-vf-title">
+  <header class="adm-vf__head">
+    <div>
+      <p class="adm-vf__eyebrow">04 / TRUST &amp; SAFETY</p>
+      <h1 id="adm-vf-title" class="adm-vf__title">Verification management</h1>
+      <p class="adm-vf__sub">Review fictional sample evidence before marking listings verified.</p>
+    </div>
+    <app-button variant="outline" size="md" type="button" (click)="onPolicyNotice()">
+      Verification policy
+    </app-button>
+  </header>
+
+  <article class="adm-vf__card">
+    <div class="adm-vf__toolbar">
+      <div class="adm-vf__search-wrap">
+        <label class="sr-only" for="adm-vf-search">Search verification queue</label>
+        <input
+          id="adm-vf-search"
+          type="search"
+          class="adm-vf__input"
+          placeholder="Search verification ID, listing, or city..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+
+      <div class="adm-vf__select-wrap">
+        <label class="sr-only" for="adm-vf-status">Filter by queue status</label>
+        <select
+          id="adm-vf-status"
+          class="adm-vf__select"
+          [value]="statusFilter()"
+          (change)="onStatusFilterChange($event)"
+        >
+          <option
+            value="all"
+            [selected]="statusFilter() === 'all'"
+            [attr.selected]="statusFilter() === 'all' ? '' : null"
+          >
+            All statuses ({{ adminSession.verificationQueue().length }})
+          </option>
+          <option
+            value="pending"
+            [selected]="statusFilter() === 'pending'"
+            [attr.selected]="statusFilter() === 'pending' ? '' : null"
+          >
+            Pending
+          </option>
+          <option
+            value="in-review"
+            [selected]="statusFilter() === 'in-review'"
+            [attr.selected]="statusFilter() === 'in-review' ? '' : null"
+          >
+            In review
+          </option>
+          <option
+            value="awaiting-info"
+            [selected]="statusFilter() === 'awaiting-info'"
+            [attr.selected]="statusFilter() === 'awaiting-info' ? '' : null"
+          >
+            Awaiting info
+          </option>
+          <option
+            value="approved"
+            [selected]="statusFilter() === 'approved'"
+            [attr.selected]="statusFilter() === 'approved' ? '' : null"
+          >
+            Approved
+          </option>
+          <option
+            value="rejected"
+            [selected]="statusFilter() === 'rejected'"
+            [attr.selected]="statusFilter() === 'rejected' ? '' : null"
+          >
+            Rejected
+          </option>
+        </select>
+        <svg
+          class="adm-vf__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    @if (filteredQueue().length === 0) {
+      <app-empty-state
+        headingLevel="h2"
+        title="No queue items match"
+        description="Adjust the search or status filter."
+      />
+    } @else {
+      <div class="adm-vf__scroll">
+        <table class="adm-vf__table">
+          <caption class="sr-only">
+            Fictional verification review queue
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Request / Listing</th>
+              <th scope="col">City</th>
+              <th scope="col">Submitted</th>
+              <th scope="col">Status</th>
+              <th scope="col">Assigned to</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of filteredQueue(); track item.id) {
+              <tr>
+                <td>
+                  <strong>{{ item.id }} · {{ item.placeName }}</strong>
+                </td>
+                <td>{{ item.cityName }}</td>
+                <td>{{ item.submittedAt }}</td>
+                <td>
+                  <app-badge [variant]="badgeVariant(item.queueStatus)" size="sm">
+                    {{ item.queueStatus }}
+                  </app-badge>
+                </td>
+                <td>{{ item.assignedTo }}</td>
+                <td>
+                  <button
+                    type="button"
+                    class="adm-vf__row-btn"
+                    [attr.aria-label]="'Review ' + item.id + ' ' + item.placeName"
+                    (click)="onSelectItem(item)"
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="adm-vf__meta">
+      Showing {{ filteredQueue().length }} of
+      {{ adminSession.verificationQueue().length }} fictional requests ({{
+        adminSession.pendingVerificationCount()
+      }}
+      pending).
+    </p>
+  </article>
+
+  @if (selectedItem(); as item) {
+    <article class="adm-vf__card" aria-labelledby="adm-vf-detail-title">
+      <div class="adm-vf__split">
+        <div class="adm-vf__col">
+          <h2 id="adm-vf-detail-title" class="adm-vf__card-title">
+            {{ item.id }} · {{ item.placeName }}
+          </h2>
+          <p class="adm-vf__meta">
+            {{ item.category }} · {{ item.listingCode }} · {{ item.localityName }},
+            {{ item.cityName }}
+          </p>
+          <p class="adm-vf__meta">
+            Submitted by {{ item.submittedBy }} · {{ item.submittedAt }} · Current status:
+            <strong>{{ item.queueStatus }}</strong>
+          </p>
+
+          <h3 class="adm-vf__subhead">Submitted documents · fictional samples</h3>
+          @for (doc of item.documents; track doc.label) {
+            <div class="adm-vf__doc">
+              <span>{{ doc.label }}</span>
+              <span class="adm-vf__meta">{{ doc.sizeLabel }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="adm-vf__col">
+          <h3 class="adm-vf__subhead">Review checklist</h3>
+          <app-checkbox
+            label="Business name matches submitted evidence"
+            [checked]="draftNameMatch()"
+            (checkedChange)="draftNameMatch.set($event)"
+          />
+          <app-checkbox
+            label="Address and contact details match documents"
+            [checked]="draftAddressMatch()"
+            (checkedChange)="draftAddressMatch.set($event)"
+          />
+          <label class="adm-vf__field">
+            <span class="adm-vf__label">Administrator note / rejection reason</span>
+            <input
+              type="text"
+              class="adm-vf__input"
+              placeholder="Add an audit note..."
+              [ngModel]="draftNote()"
+              (ngModelChange)="draftNote.set($event)"
+            />
+          </label>
+          <div class="adm-vf__actions">
+            <app-button variant="primary" size="md" type="button" (click)="onDecide('approved')"
+              >Approve</app-button
+            >
+            <app-button variant="danger" size="md" type="button" (click)="onDecide('rejected')"
+              >Reject</app-button
+            >
+            <app-button
+              variant="outline"
+              size="md"
+              type="button"
+              (click)="onDecide('awaiting-info')"
+              >Request info</app-button
+            >
+          </div>
+          <p class="adm-vf__meta">
+            Decisions require confirmation and record an in-memory audit note only.
+          </p>
+        </div>
+      </div>
+
+      <div class="adm-vf__history">
+        <h3 class="adm-vf__subhead">Admin verification history · {{ item.id }}</h3>
+        <ul class="adm-vf__hist-list">
+          @for (h of item.history; track $index) {
+            <li>
+              <strong>{{ h.timestamp }}</strong> — {{ h.note }}
+            </li>
+          }
+        </ul>
+      </div>
+    </article>
+  }
+</section>

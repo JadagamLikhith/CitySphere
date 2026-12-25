@@ -1,0 +1,271 @@
+<section class="adm-ct" aria-labelledby="adm-ct-title">
+  <header class="adm-ct__head">
+    <div>
+      <p class="adm-ct__eyebrow">02 / LOCATIONS</p>
+      <h1 id="adm-ct-title" class="adm-ct__title">City management</h1>
+      <p class="adm-ct__sub">Maintain canonical pilot city profiles, districts, and localities.</p>
+    </div>
+    <app-button variant="primary" size="md" type="button" (click)="onAddCityNotice()">
+      Add new city
+    </app-button>
+  </header>
+
+  <article class="adm-ct__card">
+    <div class="adm-ct__toolbar">
+      <div class="adm-ct__search-wrap">
+        <label class="adm-ct__label" for="adm-ct-search">Search</label>
+        <input
+          id="adm-ct-search"
+          type="search"
+          class="adm-ct__input"
+          placeholder="Search city, district, or locality..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+
+      <div class="adm-ct__select-wrap">
+        <label class="sr-only" for="adm-ct-district">Filter by district</label>
+        <select
+          id="adm-ct-district"
+          class="adm-ct__select"
+          [value]="districtFilter()"
+          (change)="onDistrictChange($event)"
+        >
+          <option
+            value="all"
+            [selected]="districtFilter() === 'all'"
+            [attr.selected]="districtFilter() === 'all' ? '' : null"
+          >
+            All districts
+          </option>
+          @for (city of adminSession.cities(); track city.slug) {
+            <option
+              [value]="city.districtKey"
+              [selected]="districtFilter() === city.districtKey"
+              [attr.selected]="districtFilter() === city.districtKey ? '' : null"
+            >
+              {{ city.district }}
+            </option>
+          }
+        </select>
+        <svg
+          class="adm-ct__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+
+      <div class="adm-ct__select-wrap">
+        <label class="sr-only" for="adm-ct-sort">Sort cities</label>
+        <select
+          id="adm-ct-sort"
+          class="adm-ct__select"
+          [value]="sortOrder()"
+          (change)="onSortChange($event)"
+        >
+          <option
+            value="name-asc"
+            [selected]="sortOrder() === 'name-asc'"
+            [attr.selected]="sortOrder() === 'name-asc' ? '' : null"
+          >
+            City name A–Z
+          </option>
+          <option
+            value="listings-desc"
+            [selected]="sortOrder() === 'listings-desc'"
+            [attr.selected]="sortOrder() === 'listings-desc' ? '' : null"
+          >
+            Most sample listings
+          </option>
+        </select>
+        <svg
+          class="adm-ct__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    @if (filteredCities().length === 0) {
+      <app-empty-state
+        headingLevel="h2"
+        title="No pilot cities match"
+        description="Try clearing the search or district filter."
+      />
+    } @else {
+      <div class="adm-ct__scroll">
+        <table class="adm-ct__table">
+          <caption class="sr-only">
+            Canonical pilot cities directory
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">City</th>
+              <th scope="col">District</th>
+              <th scope="col">Localities</th>
+              <th scope="col">Sample listings</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (city of filteredCities(); track city.slug) {
+              <tr>
+                <td>
+                  <strong>{{ city.name }}</strong>
+                </td>
+                <td>{{ city.district }}</td>
+                <td>{{ city.localityCount }}</td>
+                <td>{{ city.sampleListingCount }}</td>
+                <td>
+                  <app-badge
+                    [variant]="city.status === 'published' ? 'success' : 'warning'"
+                    size="sm"
+                  >
+                    {{ city.status === 'published' ? 'Published' : 'Draft' }}
+                  </app-badge>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="adm-ct__row-btn"
+                    [attr.aria-label]="'Edit ' + city.name"
+                    (click)="onSelectCity(city)"
+                  >
+                    Edit
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <p class="adm-ct__note">
+      Showing {{ filteredCities().length }} of {{ adminSession.cities().length }} canonical pilot
+      cities.
+    </p>
+  </article>
+
+  @if (selectedCity(); as city) {
+    <article class="adm-ct__card" aria-labelledby="adm-ct-edit-heading">
+      <div class="adm-ct__head">
+        <h2 id="adm-ct-edit-heading" class="adm-ct__card-title">Edit city · {{ city.name }}</h2>
+        <span class="adm-ct__badge">Selected city</span>
+      </div>
+
+      <div class="adm-ct__grid-3">
+        <label class="adm-ct__field">
+          <span class="adm-ct__label">City name</span>
+          <input
+            class="adm-ct__input"
+            type="text"
+            [ngModel]="draftName()"
+            (ngModelChange)="draftName.set($event)"
+          />
+        </label>
+        <label class="adm-ct__field">
+          <span class="adm-ct__label">District</span>
+          <input
+            class="adm-ct__input"
+            type="text"
+            [ngModel]="draftDistrict()"
+            (ngModelChange)="draftDistrict.set($event)"
+          />
+        </label>
+        <label class="adm-ct__field">
+          <span class="adm-ct__label">Tags</span>
+          <input
+            class="adm-ct__input"
+            type="text"
+            [ngModel]="draftTags()"
+            (ngModelChange)="draftTags.set($event)"
+          />
+        </label>
+      </div>
+
+      <div class="adm-ct__editor-row">
+        <div class="adm-ct__fields-col">
+          <p class="adm-ct__localities">
+            <strong>Localities ({{ city.localityCount }}):</strong> {{ city.localityNames }}
+          </p>
+          <label class="adm-ct__field">
+            <span class="adm-ct__label">City description</span>
+            <input
+              class="adm-ct__input"
+              type="text"
+              [ngModel]="draftDescription()"
+              (ngModelChange)="draftDescription.set($event)"
+            />
+          </label>
+          <div class="adm-ct__select-wrap adm-ct__select-wrap--sm">
+            <label class="adm-ct__label" for="adm-ct-status">Status</label>
+            <select
+              id="adm-ct-status"
+              class="adm-ct__select"
+              [value]="draftStatus()"
+              (change)="onStatusChange($event)"
+            >
+              <option
+                value="published"
+                [selected]="draftStatus() === 'published'"
+                [attr.selected]="draftStatus() === 'published' ? '' : null"
+              >
+                Published
+              </option>
+              <option
+                value="draft"
+                [selected]="draftStatus() === 'draft'"
+                [attr.selected]="draftStatus() === 'draft' ? '' : null"
+              >
+                Draft
+              </option>
+            </select>
+            <svg
+              class="adm-ct__chev adm-ct__chev--label"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </div>
+        </div>
+        <div class="adm-ct__photo">
+          <img
+            [src]="city.images.thumb600"
+            [alt]="city.name + ' cover preview'"
+            width="120"
+            height="90"
+          />
+          <p class="adm-ct__note">Optimized WebP cover preview · read-only in prototype</p>
+        </div>
+      </div>
+
+      <div class="adm-ct__actions">
+        <p class="adm-ct__note">{{ city.lastEdited }} · changes apply in memory only.</p>
+        <div class="adm-ct__btn-row">
+          <app-button variant="outline" size="md" type="button" (click)="onCancelEdit()"
+            >Cancel</app-button
+          >
+          <app-button variant="primary" size="md" type="button" (click)="onSaveCity()"
+            >Save city</app-button
+          >
+        </div>
+      </div>
+    </article>
+  }
+</section>

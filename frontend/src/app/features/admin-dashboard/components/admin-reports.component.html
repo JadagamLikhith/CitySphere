@@ -1,0 +1,218 @@
+<section class="adm-rp" aria-labelledby="adm-rp-title">
+  <header class="adm-rp__head">
+    <div>
+      <p class="adm-rp__eyebrow">06 / COMMUNITY FEEDBACK</p>
+      <h1 id="adm-rp-title" class="adm-rp__title">User reports</h1>
+      <p class="adm-rp__sub">Triage fictional accuracy reports and log session resolution notes.</p>
+    </div>
+    <app-button variant="outline" size="md" type="button" (click)="onRulesNotice()">
+      Report rules
+    </app-button>
+  </header>
+
+  <article class="adm-rp__card">
+    <div class="adm-rp__toolbar">
+      <div class="adm-rp__search-wrap">
+        <label class="sr-only" for="adm-rp-search">Search reports</label>
+        <input
+          id="adm-rp-search"
+          type="search"
+          class="adm-rp__input"
+          placeholder="Search report ID, listing, or issue type..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+      <div class="adm-rp__select-wrap">
+        <label class="sr-only" for="adm-rp-status">Filter by report status</label>
+        <select
+          id="adm-rp-status"
+          class="adm-rp__select"
+          [value]="statusFilter()"
+          (change)="onStatusFilterChange($event)"
+        >
+          <option
+            value="all"
+            [selected]="statusFilter() === 'all'"
+            [attr.selected]="statusFilter() === 'all' ? '' : null"
+          >
+            All statuses
+          </option>
+          <option
+            value="open"
+            [selected]="statusFilter() === 'open'"
+            [attr.selected]="statusFilter() === 'open' ? '' : null"
+          >
+            Open
+          </option>
+          <option
+            value="in-review"
+            [selected]="statusFilter() === 'in-review'"
+            [attr.selected]="statusFilter() === 'in-review' ? '' : null"
+          >
+            In review
+          </option>
+          <option
+            value="resolved"
+            [selected]="statusFilter() === 'resolved'"
+            [attr.selected]="statusFilter() === 'resolved' ? '' : null"
+          >
+            Resolved
+          </option>
+        </select>
+        <svg
+          class="adm-rp__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    @if (filteredReports().length === 0) {
+      <app-empty-state
+        headingLevel="h2"
+        title="No sample reports match"
+        description="Adjust the search or status filter."
+      />
+    } @else {
+      <div class="adm-rp__scroll">
+        <table class="adm-rp__table">
+          <caption class="sr-only">
+            Fictional user report inbox
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Report / Listing</th>
+              <th scope="col">Issue type</th>
+              <th scope="col">City</th>
+              <th scope="col">Received</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (report of filteredReports(); track report.id) {
+              <tr>
+                <td>
+                  <strong>{{ report.id }} · {{ report.listingName }}</strong>
+                </td>
+                <td>{{ report.issueType }}</td>
+                <td>{{ report.cityName }}</td>
+                <td>{{ report.receivedLabel }}</td>
+                <td>
+                  <app-badge
+                    [variant]="
+                      report.status === 'resolved'
+                        ? 'success'
+                        : report.status === 'in-review'
+                          ? 'warning'
+                          : 'danger'
+                    "
+                    size="sm"
+                  >
+                    {{ report.status }}
+                  </app-badge>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="adm-rp__row-btn"
+                    [attr.aria-label]="'Review ' + report.id + ' ' + report.issueType"
+                    (click)="onSelectReport(report)"
+                  >
+                    Review
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <p class="adm-rp__meta">
+      Showing {{ filteredReports().length }} of {{ adminSession.reports().length }} sample reports
+      ({{ adminSession.openReportCount() }} open).
+    </p>
+
+    @if (selectedReport(); as sel) {
+      <div class="adm-rp__split">
+        <div class="adm-rp__col">
+          <h2 class="adm-rp__detail-title">Review {{ sel.id }} · {{ sel.issueType }}</h2>
+          <p class="adm-rp__quote">“{{ sel.statement }}”</p>
+          <p class="adm-rp__meta">
+            Reporter: {{ sel.reporterId }} · Received {{ sel.receivedLabel }}
+          </p>
+          <a class="adm-rp__link" [routerLink]="['/places', sel.listingSlug]"
+            >Inspect place preview →</a
+          >
+        </div>
+
+        <div class="adm-rp__col">
+          <label class="adm-rp__field">
+            <span class="adm-rp__label">Resolution note</span>
+            <input
+              type="text"
+              class="adm-rp__input"
+              placeholder="Document review action..."
+              [ngModel]="draftNote()"
+              (ngModelChange)="draftNote.set($event)"
+            />
+          </label>
+          <div class="adm-rp__actions">
+            <div class="adm-rp__select-wrap">
+              <label class="sr-only" for="adm-rp-next-status">New report status</label>
+              <select
+                id="adm-rp-next-status"
+                class="adm-rp__select"
+                [value]="draftStatus()"
+                (change)="onDraftStatusChange($event)"
+              >
+                <option
+                  value="open"
+                  [selected]="draftStatus() === 'open'"
+                  [attr.selected]="draftStatus() === 'open' ? '' : null"
+                >
+                  Open
+                </option>
+                <option
+                  value="in-review"
+                  [selected]="draftStatus() === 'in-review'"
+                  [attr.selected]="draftStatus() === 'in-review' ? '' : null"
+                >
+                  In review
+                </option>
+                <option
+                  value="resolved"
+                  [selected]="draftStatus() === 'resolved'"
+                  [attr.selected]="draftStatus() === 'resolved' ? '' : null"
+                >
+                  Resolved
+                </option>
+              </select>
+              <svg
+                class="adm-rp__chev"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+            <app-button variant="primary" size="md" type="button" (click)="onSaveUpdate()"
+              >Save update</app-button
+            >
+          </div>
+          <p class="adm-rp__meta">Action preview only · Changes apply to this session.</p>
+        </div>
+      </div>
+    }
+  </article>
+</section>

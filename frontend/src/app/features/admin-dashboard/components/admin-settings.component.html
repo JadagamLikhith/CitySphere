@@ -1,0 +1,206 @@
+<section class="adm-st" aria-labelledby="adm-st-title">
+  <header class="adm-st__head">
+    <div>
+      <p class="adm-st__eyebrow">09 / ADMINISTRATION</p>
+      <h1 id="adm-st-title" class="adm-st__title">Admin settings</h1>
+      <p class="adm-st__sub">
+        Manage preview profile, role matrix, platform toggles, and session audit log.
+      </p>
+    </div>
+    <app-button variant="primary" size="md" type="button" (click)="onSaveSettings()">
+      Save settings
+    </app-button>
+  </header>
+
+  <article class="adm-st__card" aria-labelledby="adm-st-profile-h">
+    <h2 id="adm-st-profile-h" class="adm-st__card-title">Admin profile</h2>
+    <div class="adm-st__grid-3">
+      <label class="adm-st__field">
+        <span class="adm-st__label">Full name</span>
+        <input
+          class="adm-st__input"
+          type="text"
+          [ngModel]="draftName()"
+          (ngModelChange)="draftName.set($event)"
+        />
+      </label>
+      <label class="adm-st__field">
+        <span class="adm-st__label">Email address (demo)</span>
+        <input
+          class="adm-st__input"
+          type="email"
+          [value]="authSession.user()?.email ?? 'admin-demo@citysphere.example'"
+          readonly
+        />
+      </label>
+      <label class="adm-st__field">
+        <span class="adm-st__label">Role</span>
+        <input class="adm-st__input" type="text" value="Demo administrator" readonly />
+      </label>
+    </div>
+    <div class="adm-st__row">
+      <p class="adm-st__meta">
+        Demo account · No passwords or tokens are stored in this prototype.
+      </p>
+      <app-button variant="outline" size="md" type="button" (click)="onPasswordNotice()">
+        Change password
+      </app-button>
+    </div>
+    @if (passwordNotice(); as msg) {
+      <p class="adm-st__notice" role="status">{{ msg }}</p>
+    }
+  </article>
+
+  <article class="adm-st__card" aria-labelledby="adm-st-roles-h">
+    <div class="adm-st__row">
+      <h2 id="adm-st-roles-h" class="adm-st__card-title">Role &amp; permission management</h2>
+      <app-button variant="outline" size="md" type="button" (click)="onInviteNotice()">
+        Invite administrator
+      </app-button>
+    </div>
+    @if (inviteNotice(); as msg) {
+      <p class="adm-st__notice" role="status">{{ msg }}</p>
+    }
+    <div class="adm-st__scroll">
+      <table class="adm-st__table">
+        <caption class="sr-only">
+          Demo role permission matrix
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Role / scope</th>
+            <th scope="col">Cities &amp; listings</th>
+            <th scope="col">Verify listings</th>
+            <th scope="col">Users &amp; reports</th>
+            <th scope="col">Platform &amp; roles</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (role of adminSession.roleMatrix(); track role.id) {
+            <tr>
+              <td>
+                <strong>{{ role.label }}</strong>
+                <div class="adm-st__meta">{{ role.adminCountLabel }}</div>
+              </td>
+              <td>
+                <app-checkbox
+                  [label]="role.label + ' can manage cities and listings'"
+                  [checked]="role.citiesAndListings"
+                  (checkedChange)="onToggleRole(role.id, 'citiesAndListings')"
+                />
+              </td>
+              <td>
+                <app-checkbox
+                  [label]="role.label + ' can verify listings'"
+                  [checked]="role.verifyListings"
+                  (checkedChange)="onToggleRole(role.id, 'verifyListings')"
+                />
+              </td>
+              <td>
+                <app-checkbox
+                  [label]="role.label + ' can manage users and reports'"
+                  [checked]="role.usersAndReports"
+                  (checkedChange)="onToggleRole(role.id, 'usersAndReports')"
+                />
+              </td>
+              <td>
+                <app-checkbox
+                  [label]="role.label + ' can manage platform and roles'"
+                  [checked]="role.platformAndRoles"
+                  (checkedChange)="onToggleRole(role.id, 'platformAndRoles')"
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="adm-st__meta">
+      Permissions shown are demo role defaults only. Real authorization must be enforced on the
+      backend.
+    </p>
+  </article>
+
+  <article class="adm-st__card" aria-labelledby="adm-st-plat-h">
+    <h2 id="adm-st-plat-h" class="adm-st__card-title">Platform settings</h2>
+    <div class="adm-st__grid-3">
+      <label class="adm-st__field">
+        <span class="adm-st__label">Default region</span>
+        <input
+          class="adm-st__input"
+          type="text"
+          [ngModel]="draftRegion()"
+          (ngModelChange)="draftRegion.set($event)"
+        />
+      </label>
+      <label class="adm-st__field">
+        <span class="adm-st__label">Verification review interval</span>
+        <input
+          class="adm-st__input"
+          type="text"
+          [ngModel]="draftInterval()"
+          (ngModelChange)="draftInterval.set($event)"
+        />
+      </label>
+      <label class="adm-st__field">
+        <span class="adm-st__label">Public support email</span>
+        <input
+          class="adm-st__input"
+          type="email"
+          [ngModel]="draftSupportEmail()"
+          (ngModelChange)="draftSupportEmail.set($event)"
+        />
+      </label>
+    </div>
+    <div class="adm-st__grid-2">
+      <app-checkbox
+        label="Require verification evidence before approval"
+        [checked]="draftRequireEvidence()"
+        (checkedChange)="draftRequireEvidence.set($event)"
+      />
+      <app-checkbox
+        label="Display illustrative labels on unverified cost estimates"
+        [checked]="draftLabelIllustrative()"
+        (checkedChange)="draftLabelIllustrative.set($event)"
+      />
+      <app-checkbox
+        label="Send administrators a daily pending-review digest"
+        [checked]="draftDailyDigest()"
+        (checkedChange)="draftDailyDigest.set($event)"
+      />
+      <app-checkbox
+        label="Maintenance mode · preview toggle only"
+        [checked]="draftMaintenance()"
+        (checkedChange)="draftMaintenance.set($event)"
+      />
+    </div>
+  </article>
+
+  <article class="adm-st__card" aria-labelledby="adm-st-audit-h">
+    <div class="adm-st__row">
+      <h2 id="adm-st-audit-h" class="adm-st__card-title">Audit log</h2>
+      <app-button variant="outline" size="md" type="button" (click)="onExportAudit()"
+        >Export log</app-button
+      >
+    </div>
+    <ul class="adm-st__audit">
+      @for (entry of adminSession.auditLog(); track entry.id) {
+        <li class="adm-st__audit-row">
+          <div>
+            <p class="adm-st__audit-title">{{ entry.action }}</p>
+            <p class="adm-st__meta">{{ entry.actor }} · {{ entry.area }} · {{ entry.detail }}</p>
+          </div>
+          <a class="adm-st__link" [routerLink]="entry.route">{{ entry.timestamp }} →</a>
+        </li>
+      }
+    </ul>
+  </article>
+
+  <div class="adm-st__footer">
+    <p class="adm-st__meta">
+      CitySphere Admin · Demo workspace · UI prototype only. No backend, uploads, exports, or
+      persistent changes.
+    </p>
+    <app-button variant="outline" size="md" type="button" (click)="onLogout()">Logout</app-button>
+  </div>
+</section>

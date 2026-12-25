@@ -1,0 +1,31 @@
+@if (request(); as req) {
+  <div class="adm-dialog-backdrop" (click)="onBackdropClick()">
+    <div
+      #dialogPanel
+      class="adm-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="adm-confirm-title"
+      aria-describedby="adm-confirm-desc"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      <h2 id="adm-confirm-title" class="adm-dialog__title">{{ req.title }}</h2>
+      <p id="adm-confirm-desc" class="adm-dialog__desc">{{ req.description }}</p>
+      <p class="adm-dialog__note">UI prototype only · Action applies to this preview session.</p>
+      <div class="adm-dialog__actions">
+        <app-button variant="outline" size="md" type="button" (click)="cancelled.emit()">
+          Cancel
+        </app-button>
+        <app-button
+          [variant]="req.confirmVariant"
+          size="md"
+          type="button"
+          (click)="confirmed.emit()"
+        >
+          {{ req.confirmLabel }}
+        </app-button>
+      </div>
+    </div>
+  </div>
+}

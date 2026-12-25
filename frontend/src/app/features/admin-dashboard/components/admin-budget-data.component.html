@@ -1,0 +1,164 @@
+<section class="adm-bg" aria-labelledby="adm-bg-title">
+  <header class="adm-bg__head">
+    <div>
+      <p class="adm-bg__eyebrow">07 / COST ESTIMATES</p>
+      <h1 id="adm-bg-title" class="adm-bg__title">Budget data management</h1>
+      <p class="adm-bg__sub">
+        Monthly per-person INR baselines aligned with Phase 4.7 Cost Estimator. Not verified market
+        prices.
+      </p>
+    </div>
+    <app-button variant="outline" size="md" type="button" (click)="onResetBaselines()">
+      Reset baselines
+    </app-button>
+  </header>
+
+  <article class="adm-bg__card">
+    <div class="adm-bg__scroll">
+      <table class="adm-bg__table">
+        <caption class="sr-only">
+          Canonical pilot city illustrative budget assumptions
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">City</th>
+            <th scope="col">Accommodation</th>
+            <th scope="col">Food</th>
+            <th scope="col">Transport</th>
+            <th scope="col">Education</th>
+            <th scope="col">Lifestyle</th>
+            <th scope="col">Total / mo</th>
+            <th scope="col">Updated</th>
+            <th scope="col">Type</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of adminSession.budgets(); track row.citySlug) {
+            <tr>
+              <td>
+                <strong>{{ row.cityName }}</strong>
+              </td>
+              <td>{{ formatInr(row.amounts.accommodation) }}</td>
+              <td>{{ formatInr(row.amounts['food-groceries']) }}</td>
+              <td>{{ formatInr(row.amounts.transport) }}</td>
+              <td>{{ formatInr(row.amounts.education) }}</td>
+              <td>{{ formatInr(row.amounts['lifestyle-leisure']) }}</td>
+              <td>
+                <strong>{{ row.totalFormatted }}</strong>
+              </td>
+              <td>{{ row.updatedLabel }}</td>
+              <td>
+                <app-badge
+                  [variant]="row.estimateType === 'sample-reviewed' ? 'success' : 'warning'"
+                  size="sm"
+                >
+                  {{ row.estimateType === 'sample-reviewed' ? 'Sample reviewed' : 'Illustrative' }}
+                </app-badge>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="adm-bg__row-btn"
+                  [attr.aria-label]="'Edit budget assumptions for ' + row.cityName"
+                  (click)="onSelectRow(row)"
+                >
+                  Edit
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="adm-bg__meta">
+      “Sample reviewed” is a prototype workflow status only, not a claim of real-world price
+      validation.
+    </p>
+  </article>
+
+  @if (selectedRow(); as row) {
+    <article class="adm-bg__card" aria-labelledby="adm-bg-edit-title">
+      <h2 id="adm-bg-edit-title" class="adm-bg__card-title">
+        Edit assumptions · {{ row.cityName }}
+      </h2>
+
+      <div class="adm-bg__grid-5">
+        @for (field of expenseFields; track field.id) {
+          <label class="adm-bg__field">
+            <span class="adm-bg__label">{{ field.label }} (₹)</span>
+            <input
+              type="number"
+              min="0"
+              step="100"
+              class="adm-bg__input"
+              [ngModel]="draftAmounts()[field.id]"
+              (ngModelChange)="onAmountInput(field.id, $event)"
+            />
+          </label>
+        }
+      </div>
+
+      <div class="adm-bg__method-row">
+        <label class="adm-bg__field adm-bg__field--grow">
+          <span class="adm-bg__label">Source / methodology note</span>
+          <input
+            type="text"
+            class="adm-bg__input"
+            [ngModel]="draftMethodology()"
+            (ngModelChange)="draftMethodology.set($event)"
+          />
+        </label>
+
+        <div class="adm-bg__select-wrap">
+          <label class="adm-bg__label" for="adm-bg-type">Workflow type</label>
+          <select
+            id="adm-bg-type"
+            class="adm-bg__select"
+            [value]="draftType()"
+            (change)="onTypeChange($event)"
+          >
+            <option
+              value="illustrative"
+              [selected]="draftType() === 'illustrative'"
+              [attr.selected]="draftType() === 'illustrative' ? '' : null"
+            >
+              Illustrative
+            </option>
+            <option
+              value="sample-reviewed"
+              [selected]="draftType() === 'sample-reviewed'"
+              [attr.selected]="draftType() === 'sample-reviewed' ? '' : null"
+            >
+              Sample reviewed
+            </option>
+          </select>
+          <svg
+            class="adm-bg__chev"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="adm-bg__actions">
+        <p class="adm-bg__total">
+          Monthly total: <strong>{{ formatInr(draftTotal()) }}</strong> · {{ row.updatedLabel }}
+        </p>
+        <div class="adm-bg__btn-row">
+          <app-button variant="outline" size="md" type="button" (click)="onCancelEdit()"
+            >Cancel</app-button
+          >
+          <app-button variant="primary" size="md" type="button" (click)="onSaveEstimates()"
+            >Save estimates</app-button
+          >
+        </div>
+      </div>
+    </article>
+  }
+</section>

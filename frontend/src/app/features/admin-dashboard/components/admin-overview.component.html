@@ -1,0 +1,88 @@
+<section class="adm-ov" aria-labelledby="adm-ov-title">
+  <header class="adm-ov__head">
+    <div>
+      <p class="adm-ov__eyebrow">01 / ADMIN OVERVIEW</p>
+      <h1 id="adm-ov-title" class="adm-ov__title">Admin dashboard</h1>
+      <p class="adm-ov__sub">Manage trustworthy city information across Andhra Pradesh.</p>
+    </div>
+    <app-button variant="outline" size="md" type="button" (click)="onExportSnapshot()">
+      Export snapshot
+    </app-button>
+  </header>
+
+  <div class="adm-ov__metrics" aria-label="Platform summary metrics">
+    @for (metric of metrics(); track metric.label) {
+      <article class="adm-ov__stat">
+        <p class="adm-ov__stat-label">{{ metric.label }}</p>
+        <p class="adm-ov__stat-val">{{ metric.value }}</p>
+        <p class="adm-ov__stat-hint">{{ metric.hint }}</p>
+      </article>
+    }
+  </div>
+
+  <div class="adm-ov__charts">
+    <article class="adm-ov__card" aria-labelledby="adm-reg-heading">
+      <h2 id="adm-reg-heading" class="adm-ov__card-title">User registrations</h2>
+      <p class="adm-ov__card-sub">Monthly trend · Aug 2025 – Jan 2026 · illustrative sample</p>
+      <div
+        class="adm-ov__cols"
+        role="img"
+        aria-label="Sample monthly registrations from 620 in August to 1,390 in January"
+      >
+        @for (col of registrationTrend; track col.label) {
+          <div class="adm-ov__col">
+            <span class="adm-ov__col-val">{{ col.valueLabel }}</span>
+            <span class="adm-ov__col-bar" [style.height.%]="col.percent" aria-hidden="true"></span>
+            <span class="adm-ov__col-lbl">{{ col.label }}</span>
+          </div>
+        }
+      </div>
+      <ul class="sr-only">
+        @for (col of registrationTrend; track col.label) {
+          <li>{{ col.label }}: {{ col.valueLabel }} sample registrations</li>
+        }
+      </ul>
+    </article>
+
+    <article class="adm-ov__card" aria-labelledby="adm-dist-heading">
+      <h2 id="adm-dist-heading" class="adm-ov__card-title">City-wise listing distribution</h2>
+      <p class="adm-ov__card-sub">
+        {{ adminSession.services().length }} sample listings across
+        {{ adminSession.cities().length }} pilot cities
+      </p>
+      <ul class="adm-ov__bars">
+        @for (row of cityDistribution(); track row.label) {
+          <li class="adm-ov__bar-row">
+            <div class="adm-ov__bar-meta">
+              <span>{{ row.label }}</span>
+              <span>{{ row.valueLabel }}</span>
+            </div>
+            <div class="adm-ov__track" aria-hidden="true">
+              <div class="adm-ov__fill" [style.width.%]="row.percent"></div>
+            </div>
+          </li>
+        }
+      </ul>
+    </article>
+  </div>
+
+  <article class="adm-ov__card" aria-labelledby="adm-act-heading">
+    <div class="adm-ov__card-head">
+      <h2 id="adm-act-heading" class="adm-ov__card-title">Recent platform activity</h2>
+      <a class="adm-ov__link" routerLink="/admin/settings">View audit log →</a>
+    </div>
+    <ul class="adm-ov__activity">
+      @for (entry of recentActivity(); track entry.id) {
+        <li class="adm-ov__act-row">
+          <div>
+            <p class="adm-ov__act-title">{{ entry.action }}</p>
+            <p class="adm-ov__act-meta">
+              {{ entry.area }} · {{ entry.actor }} · {{ entry.detail }}
+            </p>
+          </div>
+          <a class="adm-ov__link" [routerLink]="entry.route">{{ entry.timestamp }} →</a>
+        </li>
+      }
+    </ul>
+  </article>
+</section>

@@ -1,0 +1,57 @@
+.adm-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.adm-demo-banner {
+  align-items: center;
+  background: var(--cs-pale);
+  border: 1px solid #d5e2fc;
+  border-radius: var(--cs-radius-md);
+  color: var(--cs-ink);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--cs-font-xs);
+  gap: 10px;
+  line-height: 1.45;
+  padding: 12px 16px;
+}
+
+.adm-demo-banner__tag {
+  color: var(--cs-blue);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.adm-status-banner {
+  align-items: center;
+  background: #edf8f2;
+  border: 1px solid #b6e3c9;
+  border-radius: var(--cs-radius-md);
+  color: var(--cs-ink);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--cs-font-xs);
+  gap: 12px;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+
+.adm-status-banner__close {
+  background: none;
+  border: 1px solid var(--cs-border-control);
+  border-radius: var(--cs-radius-btn);
+  color: var(--cs-ink);
+  cursor: pointer;
+  font-size: var(--cs-font-xs);
+  font-weight: 600;
+  min-height: var(--cs-touch-target);
+  padding: 6px 12px;
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}

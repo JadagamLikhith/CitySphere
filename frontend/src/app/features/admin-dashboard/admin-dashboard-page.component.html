@@ -1,0 +1,56 @@
+<div class="adm-page">
+  <div class="adm-demo-banner" role="note">
+    <span class="adm-demo-banner__tag">DEMO DATA</span>
+    <span>{{ demoBannerText }}</span>
+  </div>
+
+  @if (adminSession.statusBanner(); as msg) {
+    <div class="adm-status-banner" role="status" aria-live="polite">
+      <span>{{ msg }}</span>
+      <button
+        type="button"
+        class="adm-status-banner__close"
+        aria-label="Dismiss status message"
+        (click)="adminSession.clearBanner()"
+      >
+        Dismiss
+      </button>
+    </div>
+  }
+
+  @switch (sectionKey()) {
+    @case ('cities') {
+      <app-admin-cities />
+    }
+    @case ('services') {
+      <app-admin-services />
+    }
+    @case ('verification') {
+      <app-admin-verification />
+    }
+    @case ('users') {
+      <app-admin-users />
+    }
+    @case ('reports') {
+      <app-admin-reports />
+    }
+    @case ('budget-data') {
+      <app-admin-budget-data />
+    }
+    @case ('analytics') {
+      <app-admin-analytics />
+    }
+    @case ('settings') {
+      <app-admin-settings />
+    }
+    @default {
+      <app-admin-overview />
+    }
+  }
+
+  <app-admin-confirm-dialog
+    [request]="adminSession.confirmRequest()"
+    (cancelled)="adminSession.closeConfirm()"
+    (confirmed)="onConfirmDialog()"
+  />
+</div>

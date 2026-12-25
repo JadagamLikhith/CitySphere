@@ -1,0 +1,162 @@
+<section class="adm-us" aria-labelledby="adm-us-title">
+  <header class="adm-us__head">
+    <div>
+      <p class="adm-us__eyebrow">05 / ACCOUNTS</p>
+      <h1 id="adm-us-title" class="adm-us__title">User management</h1>
+      <p class="adm-us__sub">Inspect fictional sample accounts and preview moderation states.</p>
+    </div>
+    <app-button variant="outline" size="md" type="button" (click)="onExportNotice()">
+      Export CSV
+    </app-button>
+  </header>
+
+  <article class="adm-us__card">
+    <div class="adm-us__toolbar">
+      <div class="adm-us__search-wrap">
+        <label class="sr-only" for="adm-us-search">Search sample users</label>
+        <input
+          id="adm-us-search"
+          type="search"
+          class="adm-us__input"
+          placeholder="Search user ID, name, or city..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+      <div class="adm-us__select-wrap">
+        <label class="sr-only" for="adm-us-status">Filter by account status</label>
+        <select
+          id="adm-us-status"
+          class="adm-us__select"
+          [value]="statusFilter()"
+          (change)="onStatusFilterChange($event)"
+        >
+          <option
+            value="all"
+            [selected]="statusFilter() === 'all'"
+            [attr.selected]="statusFilter() === 'all' ? '' : null"
+          >
+            All statuses
+          </option>
+          <option
+            value="active"
+            [selected]="statusFilter() === 'active'"
+            [attr.selected]="statusFilter() === 'active' ? '' : null"
+          >
+            Active
+          </option>
+          <option
+            value="flagged"
+            [selected]="statusFilter() === 'flagged'"
+            [attr.selected]="statusFilter() === 'flagged' ? '' : null"
+          >
+            Flagged
+          </option>
+          <option
+            value="suspended"
+            [selected]="statusFilter() === 'suspended'"
+            [attr.selected]="statusFilter() === 'suspended' ? '' : null"
+          >
+            Suspended
+          </option>
+        </select>
+        <svg
+          class="adm-us__chev"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    @if (filteredUsers().length === 0) {
+      <app-empty-state
+        headingLevel="h2"
+        title="No sample accounts match"
+        description="Try clearing the search or status filter."
+      />
+    } @else {
+      <div class="adm-us__scroll">
+        <table class="adm-us__table">
+          <caption class="sr-only">
+            Fictional registered user accounts
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">User / ID</th>
+              <th scope="col">Email (invalid placeholder)</th>
+              <th scope="col">City</th>
+              <th scope="col">Joined</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of filteredUsers(); track user.id) {
+              <tr>
+                <td>
+                  <strong>{{ user.fullName }}</strong>
+                  <div class="adm-us__meta">{{ user.id }}</div>
+                </td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.cityName }}</td>
+                <td>{{ user.joinedLabel }}</td>
+                <td>
+                  <app-badge
+                    [variant]="
+                      user.status === 'active'
+                        ? 'success'
+                        : user.status === 'flagged'
+                          ? 'warning'
+                          : 'danger'
+                    "
+                    size="sm"
+                  >
+                    {{ user.status }}
+                  </app-badge>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="adm-us__row-btn"
+                    [attr.aria-label]="'Inspect ' + user.id + ' ' + user.fullName"
+                    (click)="selectedId.set(user.id)"
+                  >
+                    Inspect
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <p class="adm-us__meta">
+      Showing {{ filteredUsers().length }} of {{ adminSession.users().length }} fictional sample
+      accounts.
+    </p>
+
+    @if (selectedUser(); as sel) {
+      <div class="adm-us__detail">
+        <div>
+          <p class="adm-us__eyebrow">SELECTED · {{ sel.id }}</p>
+          <h2 class="adm-us__detail-title">{{ sel.fullName }}</h2>
+          <p class="adm-us__meta">{{ sel.note }}</p>
+        </div>
+        <app-button
+          [variant]="sel.status === 'suspended' ? 'primary' : 'danger'"
+          size="md"
+          type="button"
+          (click)="onToggleSuspend(sel)"
+        >
+          {{ sel.status === 'suspended' ? 'Restore account' : 'Suspend account' }}
+        </app-button>
+      </div>
+    }
+  </article>
+</section>

@@ -9,64 +9,64 @@ export const ADMIN_DASHBOARD_ROUTES: Routes = [
   {
     path: 'overview',
     title: 'Admin Overview — CitySphere',
-    data: { sectionCode: '01', sectionTitle: 'Admin overview' },
+    data: { sectionKey: 'overview' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'cities',
     title: 'City Management — CitySphere',
-    data: { sectionCode: '02', sectionTitle: 'City management' },
+    data: { sectionKey: 'cities' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'services',
     title: 'Service Listings — CitySphere',
-    data: { sectionCode: '03', sectionTitle: 'Service listings' },
+    data: { sectionKey: 'services' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'verification',
     title: 'Verification — CitySphere',
-    data: { sectionCode: '04', sectionTitle: 'Verification management' },
+    data: { sectionKey: 'verification' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'users',
     title: 'User Management — CitySphere',
-    data: { sectionCode: '05', sectionTitle: 'User management' },
+    data: { sectionKey: 'users' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'reports',
     title: 'User Reports — CitySphere',
-    data: { sectionCode: '06', sectionTitle: 'User reports' },
+    data: { sectionKey: 'reports' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'budget-data',
     title: 'Budget Data — CitySphere',
-    data: { sectionCode: '07', sectionTitle: 'Budget data management' },
+    data: { sectionKey: 'budget-data' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'analytics',
     title: 'Analytics — CitySphere',
-    data: { sectionCode: '08', sectionTitle: 'Analytics' },
+    data: { sectionKey: 'analytics' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
   {
     path: 'settings',
     title: 'Admin Settings — CitySphere',
-    data: { sectionCode: '09', sectionTitle: 'Admin settings' },
+    data: { sectionKey: 'settings' },
     loadComponent: () =>
-      import('./admin-dashboard-section.component').then((m) => m.AdminDashboardSectionComponent),
+      import('./admin-dashboard-page.component').then((m) => m.AdminDashboardPageComponent),
   },
 ];
