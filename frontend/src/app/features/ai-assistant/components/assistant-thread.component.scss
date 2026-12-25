@@ -1,0 +1,233 @@
+.asst-thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-6);
+}
+
+.asst-thread__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-4);
+}
+
+.asst-thread__divider-label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cs-muted);
+  white-space: nowrap;
+}
+
+.asst-thread__divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--cs-line);
+}
+
+.asst-thread__empty {
+  padding: var(--cs-space-6);
+  background: var(--cs-soft);
+  border: 1px dashed var(--cs-border-control);
+  border-radius: var(--cs-radius-card);
+}
+
+.asst-thread__empty-title {
+  margin: 0 0 var(--cs-space-1_5);
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.asst-thread__empty-desc {
+  margin: 0;
+  font-size: var(--cs-font-sm);
+  line-height: 1.45;
+  color: var(--cs-muted);
+}
+
+.asst-thread__user-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--cs-space-2);
+}
+
+.asst-thread__user-tag {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cs-muted);
+}
+
+.asst-thread__user-bubble {
+  max-width: 600px;
+  width: fit-content;
+  background: var(--cs-pale);
+  border-radius: var(--cs-radius-md);
+  padding: var(--cs-space-4) var(--cs-space-5);
+}
+
+.asst-thread__user-text {
+  margin: 0;
+  font-size: var(--cs-font-md);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--cs-ink);
+  overflow-wrap: anywhere;
+}
+
+.asst-thread__reply {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+}
+
+.asst-thread__identity {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cs-space-2);
+}
+
+.asst-thread__identity-icon {
+  color: var(--cs-blue);
+  flex-shrink: 0;
+}
+
+.asst-thread__identity-name {
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  color: var(--cs-ink);
+}
+
+.asst-thread__reply-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.asst-thread__headline {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cs-ink);
+}
+
+.asst-thread__intro {
+  margin: 0;
+  font-size: var(--cs-font-md);
+  line-height: 1.5;
+  color: var(--cs-muted);
+}
+
+.asst-thread__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+}
+
+.asst-thread__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cs-space-3);
+  padding: var(--cs-space-4);
+  background: var(--cs-soft);
+  border-radius: 10px;
+}
+
+.asst-thread__alert-icon {
+  color: var(--cs-muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.asst-thread__alert-text {
+  margin: 0;
+  font-size: var(--cs-font-xs);
+  line-height: 1.45;
+  color: var(--cs-muted);
+}
+
+.asst-thread__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-3);
+}
+
+.asst-thread__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cs-touch-target);
+  padding: 11px 20px;
+  border-radius: var(--cs-radius-btn);
+  font-size: var(--cs-font-md);
+  font-weight: 600;
+  text-decoration: none;
+
+  &--secondary {
+    background: var(--cs-white);
+    border: 1px solid var(--cs-border-control);
+    color: var(--cs-ink);
+
+    &:hover {
+      background: var(--cs-soft);
+    }
+  }
+
+  &--primary {
+    background: var(--cs-blue);
+    border: 1px solid var(--cs-blue);
+    color: var(--cs-white);
+
+    &:hover {
+      background: var(--cs-blue-hover);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}
+
+.asst-thread__followups {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--cs-space-3);
+}
+
+.asst-thread__followup-label {
+  font-size: var(--cs-font-2xs);
+  font-weight: 500;
+  color: var(--cs-muted);
+}
+
+.asst-thread__followup-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cs-space-2);
+}
+
+.asst-thread__followup-chip {
+  min-height: var(--cs-touch-target);
+  padding: 8px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--cs-border-control);
+  background: var(--cs-white);
+  color: var(--cs-blue);
+  font-family: var(--cs-font-sans);
+  font-size: var(--cs-font-xs);
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--cs-pale);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-outline-focus);
+    outline-offset: 2px;
+  }
+}

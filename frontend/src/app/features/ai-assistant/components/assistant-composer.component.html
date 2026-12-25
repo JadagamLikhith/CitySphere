@@ -1,0 +1,53 @@
+<div class="asst-composer-wrap">
+  @if (showRefinements()) {
+    <div class="asst-composer__refinements" role="region" aria-label="Quick prompt refinements">
+      <span class="asst-composer__ref-label">Refine focus:</span>
+      <div class="asst-composer__ref-chips">
+        @for (chip of refineChips; track chip.id) {
+          <button
+            type="button"
+            class="asst-composer__ref-chip"
+            (click)="applyRefinement.emit(chip.promptSuffix)"
+          >
+            + {{ chip.label }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <form class="asst-composer" (submit)="onSubmit($event)">
+    <label class="sr-only" for="asst-composer-input">
+      Ask a follow-up or describe what you need in {{ cityName() }}
+    </label>
+    <textarea
+      #composerTextarea
+      id="asst-composer-input"
+      class="asst-composer__input"
+      rows="2"
+      placeholder="Ask a follow-up or add your preferences…"
+      [value]="draft()"
+      (input)="onInput($event)"
+      (keydown)="onKeyDown($event)"
+    ></textarea>
+
+    <div class="asst-composer__footer">
+      <div class="asst-composer__location">
+        <img src="/assets/icons/location-pin.svg" alt="" width="14" height="14" />
+        <span>{{ cityName() }} · {{ localityName() }}</span>
+      </div>
+
+      <app-button
+        variant="primary"
+        size="md"
+        type="submit"
+        [disabled]="!canSend()"
+        ariaLabel="Send message to CitySphere Assistant"
+      >
+        Send ↑
+      </app-button>
+    </div>
+  </form>
+
+  <p class="asst-composer__disclaimer">{{ disclaimerText }}</p>
+</div>

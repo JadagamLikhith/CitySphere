@@ -1,0 +1,113 @@
+<div class="asst-workspace">
+  @if (mobileSidebarOpen()) {
+    <div class="asst-backdrop" aria-hidden="true" (click)="onCloseMobileDrawer()"></div>
+  }
+
+  <app-assistant-sidebar
+    [todayThreads]="todayThreads()"
+    [previousThreads]="previousThreads()"
+    [activeThreadId]="activeThread().id"
+    [privacySettings]="privacySettings()"
+    [mobileOpen]="mobileSidebarOpen()"
+    (selectThread)="onSelectThread($event)"
+    (newChat)="onNewChat()"
+    (closeMobile)="onCloseMobileDrawer()"
+    (togglePrivacySetting)="onTogglePrivacySetting($event)"
+    (resetSession)="onResetSession()"
+  />
+
+  <div class="asst-main">
+    <header class="asst-header">
+      <div class="asst-header__title-group">
+        <div class="asst-header__mobile-bar">
+          <button
+            #drawerToggleBtn
+            id="asst-drawer-toggle"
+            type="button"
+            class="asst-header__drawer-btn"
+            aria-controls="asst-sidebar-panel"
+            [attr.aria-expanded]="mobileSidebarOpen()"
+            (click)="onOpenMobileDrawer()"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M2.5 4h11M2.5 8h11M2.5 12h7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Chats ({{ threads().length }})</span>
+          </button>
+        </div>
+
+        <h1 class="asst-header__title">AI City Assistant</h1>
+        <p class="asst-header__subtitle">Local context. Thoughtful recommendations.</p>
+      </div>
+
+      <div class="asst-city-picker">
+        <label class="sr-only" for="asst-city-select">Select active city context</label>
+        <img
+          class="asst-city-picker__pin"
+          src="/assets/icons/location-pin.svg"
+          alt=""
+          width="16"
+          height="16"
+        />
+        <select
+          id="asst-city-select"
+          class="asst-city-picker__select"
+          [value]="selectedCitySlug()"
+          (change)="onCityChange($event)"
+        >
+          @for (city of allCities; track city.slug) {
+            <option
+              [value]="city.slug"
+              [selected]="city.slug === selectedCitySlug()"
+              [attr.selected]="city.slug === selectedCitySlug() ? '' : null"
+            >
+              {{ city.name }}
+            </option>
+          }
+        </select>
+        <span class="asst-city-picker__chevron" aria-hidden="true">⌄</span>
+      </div>
+    </header>
+
+    <div class="sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</div>
+
+    <p class="asst-preview-note">{{ previewNotice }}</p>
+
+    <app-assistant-welcome
+      [prompts]="suggestedPrompts()"
+      (selectPrompt)="onSuggestedOrFollowUpPrompt($event)"
+    />
+
+    <div class="asst-split">
+      <div class="asst-split__thread">
+        <app-assistant-thread
+          [thread]="activeThread()"
+          (selectFollowUp)="onSuggestedOrFollowUpPrompt($event)"
+        />
+
+        <app-assistant-composer
+          [draft]="composerDraft()"
+          [cityName]="selectedCityName()"
+          [localityName]="activeThread().localityName"
+          [showRefinements]="showRefinements()"
+          (draftChange)="onDraftChange($event)"
+          (sendPrompt)="onSendComposer()"
+          (applyRefinement)="onApplyRefinement($event)"
+        />
+      </div>
+
+      <div class="asst-split__rail">
+        <app-assistant-context-rail
+          [thread]="activeThread()"
+          [privacySettings]="privacySettings()"
+          (refineSearch)="onRefineSearch()"
+        />
+      </div>
+    </div>
+  </div>
+</div>

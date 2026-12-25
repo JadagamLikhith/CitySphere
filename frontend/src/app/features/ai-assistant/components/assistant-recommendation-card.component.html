@@ -1,0 +1,26 @@
+<div class="asst-rec-card">
+  <div class="asst-rec-card__tile">
+    <img [src]="card().iconPath" alt="" width="24" height="24" />
+  </div>
+  <div class="asst-rec-card__body">
+    <p class="asst-rec-card__eyebrow">{{ card().eyebrow }}</p>
+    <h4 class="asst-rec-card__title">{{ card().title }}</h4>
+    <p class="asst-rec-card__meta">{{ card().subtitle }}</p>
+    <p class="asst-rec-card__meta">{{ card().details }}</p>
+    <div class="asst-rec-card__actions">
+      <a
+        class="asst-rec-card__link asst-rec-card__link--primary"
+        [routerLink]="['/places', card().placeSlug]"
+      >
+        View details →
+      </a>
+      <a
+        class="asst-rec-card__link asst-rec-card__link--muted"
+        [routerLink]="['/map']"
+        [queryParams]="card().mapQueryParams"
+      >
+        View on map ↗
+      </a>
+    </div>
+  </div>
+</div>

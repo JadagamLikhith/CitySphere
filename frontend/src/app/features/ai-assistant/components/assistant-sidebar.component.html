@@ -1,0 +1,184 @@
+<aside
+  id="asst-sidebar-panel"
+  class="asst-sidebar"
+  [class.asst-sidebar--open]="mobileOpen()"
+  aria-label="Conversation history and assistant settings"
+>
+  <div class="asst-sidebar__top">
+    <div class="asst-sidebar__brand-row">
+      <div class="asst-sidebar__eyebrow-wrap">
+        <svg
+          class="asst-sidebar__sparkle"
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8L10 2z"
+            fill="currentColor"
+          />
+        </svg>
+        <span class="asst-sidebar__eyebrow">CITY ASSISTANT</span>
+      </div>
+
+      @if (mobileOpen()) {
+        <button
+          #closeBtn
+          id="asst-sidebar-close-btn"
+          type="button"
+          class="asst-sidebar__close"
+          aria-label="Close conversation sidebar"
+          (click)="closeMobile.emit()"
+        >
+          ✕
+        </button>
+      }
+    </div>
+
+    <app-button
+      variant="primary"
+      size="md"
+      [fullWidth]="true"
+      ariaLabel="Start a new city assistant chat"
+      (click)="newChat.emit()"
+    >
+      + New chat
+    </app-button>
+
+    @if (todayThreads().length > 0) {
+      <div class="asst-sidebar__group">
+        <p class="asst-sidebar__group-label">TODAY</p>
+        <ul class="asst-sidebar__list">
+          @for (thread of todayThreads(); track thread.id) {
+            <li>
+              <button
+                type="button"
+                class="asst-sidebar__item"
+                [class.asst-sidebar__item--active]="thread.id === activeThreadId()"
+                [attr.aria-current]="thread.id === activeThreadId() ? 'true' : null"
+                [attr.aria-label]="
+                  'Open conversation ' + thread.sequenceNumber + ': ' + thread.title
+                "
+                (click)="selectThread.emit(thread.id)"
+              >
+                <svg
+                  class="asst-sidebar__chat-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 3.5h11v7.5H6l-3.5 2.5V3.5z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="asst-sidebar__item-text">{{ thread.title }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (previousThreads().length > 0) {
+      <div class="asst-sidebar__group">
+        <p class="asst-sidebar__group-label">PREVIOUS 7 DAYS</p>
+        <ul class="asst-sidebar__list">
+          @for (thread of previousThreads(); track thread.id) {
+            <li>
+              <button
+                type="button"
+                class="asst-sidebar__item"
+                [class.asst-sidebar__item--active]="thread.id === activeThreadId()"
+                [attr.aria-current]="thread.id === activeThreadId() ? 'true' : null"
+                [attr.aria-label]="
+                  'Open conversation ' + thread.sequenceNumber + ': ' + thread.title
+                "
+                (click)="selectThread.emit(thread.id)"
+              >
+                <svg
+                  class="asst-sidebar__chat-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 3.5h11v7.5H6l-3.5 2.5V3.5z"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span class="asst-sidebar__item-text">{{ thread.title }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <div class="asst-sidebar__bottom">
+    <div class="asst-sidebar__tip-card">
+      <p class="asst-sidebar__tip-title">A little context helps.</p>
+      <p class="asst-sidebar__tip-desc">
+        Share a city, area or budget for more useful suggestions.
+      </p>
+    </div>
+
+    @if (privacyExpanded()) {
+      <div class="asst-sidebar__settings" role="region" aria-label="Privacy and preview settings">
+        <label class="asst-sidebar__toggle">
+          <input
+            type="checkbox"
+            [checked]="privacySettings().showNearbyContext"
+            (change)="togglePrivacySetting.emit('showNearbyContext')"
+          />
+          <span>Show nearby area card</span>
+        </label>
+        <label class="asst-sidebar__toggle">
+          <input
+            type="checkbox"
+            [checked]="privacySettings().showBudgetContext"
+            (change)="togglePrivacySetting.emit('showBudgetContext')"
+          />
+          <span>Show budget summary card</span>
+        </label>
+        <button type="button" class="asst-sidebar__reset-btn" (click)="resetSession.emit()">
+          Reset preview session
+        </button>
+      </div>
+    }
+
+    <button
+      type="button"
+      class="asst-sidebar__privacy-btn"
+      [attr.aria-expanded]="privacyExpanded()"
+      (click)="onTogglePrivacyPanel()"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path
+          d="M8 1.5l5 2v4c0 3.2-2.1 5.6-5 6.8-2.9-1.2-5-3.6-5-6.8v-4l5-2z"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M5.8 8l1.5 1.5L10.4 6.4"
+          stroke="currentColor"
+          stroke-width="1.35"
+          stroke-linecap="round"
+        />
+      </svg>
+      <span>Privacy &amp; chat settings</span>
+    </button>
+  </div>
+</aside>

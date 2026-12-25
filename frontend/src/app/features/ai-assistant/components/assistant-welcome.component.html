@@ -1,0 +1,19 @@
+<section class="asst-welcome" aria-labelledby="asst-welcome-title">
+  <div class="asst-welcome__header">
+    <h2 id="asst-welcome-title" class="asst-welcome__title">
+      Hello. Let’s make the city feel familiar.
+    </h2>
+    <p class="asst-welcome__subtitle">
+      Discover essentials, compare city life and plan around what matters to you.
+    </p>
+  </div>
+
+  <div class="asst-welcome__grid" role="group" aria-label="Suggested assistant prompts">
+    @for (item of prompts(); track item.id) {
+      <button type="button" class="asst-welcome__prompt" (click)="selectPrompt.emit(item.text)">
+        <span class="asst-welcome__prompt-text">{{ item.text }}</span>
+        <span class="asst-welcome__prompt-arrow" aria-hidden="true">↗</span>
+      </button>
+    }
+  </div>
+</section>

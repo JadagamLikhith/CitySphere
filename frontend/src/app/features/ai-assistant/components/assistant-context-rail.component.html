@@ -1,0 +1,99 @@
+<aside class="asst-rail" aria-label="Local places and budget context">
+  @if (privacySettings().showNearbyContext) {
+    <section class="asst-rail__card" aria-labelledby="asst-nearby-heading">
+      <div class="asst-rail__card-head">
+        <h2 id="asst-nearby-heading" class="asst-rail__card-title">
+          Around {{ thread().localityName }}
+        </h2>
+        <p class="asst-rail__card-sub">Useful places near your selected area.</p>
+      </div>
+
+      <ul class="asst-rail__nearby-list">
+        @for (item of thread().nearbyItems; track item.id) {
+          <li>
+            <a class="asst-rail__nearby-item" [routerLink]="['/places', item.placeSlug]">
+              <span class="asst-rail__icon-tile">
+                <img [src]="item.iconPath" alt="" width="24" height="24" />
+              </span>
+              <span class="asst-rail__nearby-text">
+                <span class="asst-rail__nearby-name">{{ item.title }}</span>
+                <span class="asst-rail__nearby-meta">{{ item.meta }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <a
+        class="asst-rail__map-btn"
+        [routerLink]="['/map']"
+        [queryParams]="{ city: thread().citySlug, locality: thread().localitySlug }"
+      >
+        View nearby on map
+      </a>
+
+      <p class="asst-rail__footnote">{{ nearbyDisclaimer(thread().localityName) }}</p>
+    </section>
+  }
+
+  @if (privacySettings().showBudgetContext) {
+    <section class="asst-rail__budget" aria-labelledby="asst-budget-heading">
+      <p id="asst-budget-heading" class="asst-rail__budget-eyebrow">
+        {{ thread().budgetContext.eyebrow }}
+      </p>
+
+      <div class="asst-rail__budget-figure">
+        <span class="asst-rail__budget-cap">{{ thread().budgetContext.totalCapLabel }}</span>
+        <span class="asst-rail__budget-unit">{{ thread().budgetContext.capUnitLabel }}</span>
+      </div>
+
+      <div
+        class="asst-rail__budget-bar"
+        role="img"
+        [attr.aria-label]="
+          thread().budgetContext.primaryLabel +
+          ' ' +
+          thread().budgetContext.primaryPercent +
+          ' percent, ' +
+          thread().budgetContext.secondaryLabel +
+          ' ' +
+          thread().budgetContext.secondaryPercent +
+          ' percent'
+        "
+      >
+        <span
+          class="asst-rail__budget-seg asst-rail__budget-seg--primary"
+          [style.width.%]="thread().budgetContext.primaryPercent"
+        ></span>
+        <span
+          class="asst-rail__budget-seg asst-rail__budget-seg--secondary"
+          [style.width.%]="thread().budgetContext.secondaryPercent"
+        ></span>
+      </div>
+
+      <div class="asst-rail__budget-cols">
+        <div>
+          <p class="asst-rail__budget-label">{{ thread().budgetContext.primaryLabel }}</p>
+          <p class="asst-rail__budget-val">{{ thread().budgetContext.primaryValue }}</p>
+        </div>
+        <div>
+          <p class="asst-rail__budget-label">{{ thread().budgetContext.secondaryLabel }}</p>
+          <p class="asst-rail__budget-val">{{ thread().budgetContext.secondaryValue }}</p>
+        </div>
+      </div>
+
+      <p class="asst-rail__budget-tip">{{ thread().budgetContext.tip }}</p>
+      <p class="asst-rail__budget-disclaimer">{{ thread().budgetContext.disclaimer }}</p>
+    </section>
+  }
+
+  <section class="asst-rail__personal" aria-labelledby="asst-personal-heading">
+    <h2 id="asst-personal-heading" class="asst-rail__personal-title">Make this more personal</h2>
+    <p class="asst-rail__personal-desc">
+      Add a speciality, preferred language or travel radius to narrow your options.
+    </p>
+    <button type="button" class="asst-rail__refine-btn" (click)="refineSearch.emit()">
+      Refine my search →
+    </button>
+  </section>
+</aside>
