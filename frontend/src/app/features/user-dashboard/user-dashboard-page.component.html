@@ -1,0 +1,30 @@
+<div class="ud-page">
+  <p class="ud-page__demo-note">
+    Demo workspace · Changes stay in-memory for this preview session only.
+  </p>
+
+  @switch (sectionKey()) {
+    @case ('profile') {
+      <app-dashboard-profile-card headingLevel="h1" />
+    }
+    @case ('saved-places') {
+      <app-dashboard-saved-places
+        headingLevel="h1"
+        [selectedCategory]="selectedCategory()"
+        (categoryChange)="onCategoryChange($event)"
+      />
+    }
+    @case ('saved-cities') {
+      <app-dashboard-saved-cities headingLevel="h1" />
+    }
+    @case ('budget-plans') {
+      <app-dashboard-budget-plans headingLevel="h1" />
+    }
+    @case ('activity') {
+      <app-dashboard-activity-list headingLevel="h1" />
+    }
+    @case ('settings') {
+      <app-dashboard-settings-panel headingLevel="h1" />
+    }
+  }
+</div>

@@ -1,0 +1,68 @@
+<section class="ud-saved" aria-labelledby="ud-saved-heading">
+  <div class="ud-saved__head">
+    @if (headingLevel() === 'h1') {
+      <h1 id="ud-saved-heading" class="ud-saved__title ud-saved__title--page">Saved places</h1>
+    } @else {
+      <h2 id="ud-saved-heading" class="ud-saved__title">Saved places</h2>
+    }
+    <p class="ud-saved__subtitle">Your shortlist, ready whenever you need it.</p>
+  </div>
+
+  <div class="ud-saved__filters" role="group" aria-label="Filter saved places by category">
+    @for (pill of filterPills(); track pill.key) {
+      <button
+        type="button"
+        class="ud-saved__pill"
+        [class.ud-saved__pill--active]="selectedCategory() === pill.key"
+        [attr.aria-pressed]="selectedCategory() === pill.key"
+        (click)="categoryChange.emit(pill.key)"
+      >
+        {{ pill.label }} · {{ pill.count }}
+      </button>
+    }
+  </div>
+
+  @if (filteredPlaces().length === 0) {
+    <div class="ud-saved__empty">
+      <app-empty-state
+        headingLevel="h3"
+        title="No saved places in this filter"
+        description="Explore city services to save places or restore the illustrative sample shortlist."
+      />
+      <div class="ud-saved__empty-actions">
+        <app-button variant="outline" size="md" type="button" (click)="onRestoreSamples()">
+          Restore sample places
+        </app-button>
+        <a class="ud-saved__btn-link" routerLink="/services">Browse services</a>
+      </div>
+    </div>
+  } @else {
+    <ul class="ud-saved__list">
+      @for (place of filteredPlaces(); track place.id) {
+        <li class="ud-saved__row">
+          <div class="ud-saved__identity">
+            <span class="ud-saved__icon-tile">
+              <img [src]="place.iconPath" alt="" width="20" height="20" />
+            </span>
+            <div class="ud-saved__meta">
+              <p class="ud-saved__name">{{ place.title }}</p>
+              <p class="ud-saved__sub">{{ place.subtitle }}</p>
+            </div>
+          </div>
+
+          <div class="ud-saved__actions">
+            <a class="ud-saved__btn-link" [routerLink]="['/places', place.slug]">View details</a>
+            <button
+              type="button"
+              class="ud-saved__remove-btn"
+              [attr.aria-label]="'Remove ' + place.title + ' from favorites'"
+              (click)="onRemovePlace(place.slug)"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

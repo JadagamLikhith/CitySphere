@@ -1,0 +1,115 @@
+<section class="ud-cities" aria-labelledby="ud-cities-heading">
+  <div class="ud-cities__head">
+    @if (headingLevel() === 'h1') {
+      <h1 id="ud-cities-heading" class="ud-cities__title ud-cities__title--page">Saved cities</h1>
+    } @else {
+      <h2 id="ud-cities-heading" class="ud-cities__title">Saved cities</h2>
+    }
+    <p class="ud-cities__subtitle">Your saved pilot cities, with your preferences close at hand.</p>
+  </div>
+
+  <div class="ud-cities__layout">
+    <div class="ud-cities__grid">
+      @for (city of dashboardSession.savedCityCards(); track city.slug) {
+        <article class="ud-city-card">
+          <div class="ud-city-card__media">
+            <img
+              [src]="city.images.thumb600"
+              [srcset]="city.images.srcset"
+              sizes="(max-width: 639px) 100vw, 280px"
+              [alt]="city.name + ' view'"
+              width="280"
+              height="164"
+              loading="lazy"
+            />
+          </div>
+          <div class="ud-city-card__body">
+            <div class="ud-city-card__title-row">
+              <h3 class="ud-city-card__name">{{ city.name }}</h3>
+              @if (city.isPreferred) {
+                <span class="ud-city-card__badge">Preferred</span>
+              }
+            </div>
+            <p class="ud-city-card__district">{{ city.district }}</p>
+            <p class="ud-city-card__desc">{{ city.description }}</p>
+            <div class="ud-city-card__links">
+              <a class="ud-city-card__link" [routerLink]="['/cities', city.slug]">
+                View city details →
+              </a>
+              @if (dashboardSession.savedCityCards().length > 1) {
+                <button
+                  type="button"
+                  class="ud-city-card__remove"
+                  [attr.aria-label]="'Remove ' + city.name + ' from saved cities'"
+                  (click)="onToggleSavedCity(city.slug)"
+                >
+                  Remove
+                </button>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="ud-prefs-card">
+      <h3 class="ud-prefs-card__title">City preferences</h3>
+
+      <div class="ud-prefs-card__field">
+        <label class="ud-prefs-card__label" for="ud-pref-city-select">Preferred city</label>
+        <div class="ud-prefs-card__select-wrap">
+          <select
+            id="ud-pref-city-select"
+            class="ud-prefs-card__select"
+            [value]="dashboardSession.preferredCitySlug()"
+            (change)="onPreferredCityChange($event)"
+          >
+            @for (opt of cityOptions; track opt.slug) {
+              <option
+                [value]="opt.slug"
+                [selected]="opt.slug === dashboardSession.preferredCitySlug()"
+                [attr.selected]="opt.slug === dashboardSession.preferredCitySlug() ? '' : null"
+              >
+                {{ opt.name }}
+              </option>
+            }
+          </select>
+          <svg
+            class="ud-prefs-card__chevron"
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="ud-prefs-card__field">
+        <p class="ud-prefs-card__label">Your interests</p>
+        <div class="ud-prefs-card__chips" role="group" aria-label="Dashboard interest tags">
+          @for (interest of interestOptions; track interest.key) {
+            <button
+              type="button"
+              class="ud-prefs-card__chip"
+              [class.ud-prefs-card__chip--active]="
+                dashboardSession.selectedInterests().includes(interest.key)
+              "
+              [attr.aria-pressed]="dashboardSession.selectedInterests().includes(interest.key)"
+              (click)="onToggleInterest(interest.key)"
+            >
+              {{ interest.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <p class="ud-prefs-card__hint">Recommendations use the city and interests you choose.</p>
+      <a class="ud-prefs-card__link" routerLink="/explore">Manage recommendations →</a>
+    </div>
+  </div>
+</section>

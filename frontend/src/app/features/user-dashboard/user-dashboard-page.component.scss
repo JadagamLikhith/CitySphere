@@ -1,0 +1,19 @@
+.ud-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-5);
+}
+
+.ud-page__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--cs-navy);
+}
+
+.ud-page__demo-note {
+  margin: 0;
+  font-size: var(--cs-font-2xs);
+  color: var(--cs-muted);
+}

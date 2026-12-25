@@ -42,6 +42,26 @@ export class AuthSessionService {
     });
   }
 
+  updateDemoUserDetails(partial: {
+    readonly fullName?: string;
+    readonly preferredCityName?: string;
+    readonly preferredState?: string;
+  }): void {
+    this.currentUserSignal.update((current) => {
+      if (!current) {
+        return null;
+      }
+      return {
+        ...current,
+        ...(partial.fullName !== undefined ? { fullName: partial.fullName } : {}),
+        ...(partial.preferredCityName !== undefined
+          ? { preferredCityName: partial.preferredCityName }
+          : {}),
+        ...(partial.preferredState !== undefined ? { preferredState: partial.preferredState } : {}),
+      };
+    });
+  }
+
   clearSession(): void {
     this.currentUserSignal.set(null);
   }

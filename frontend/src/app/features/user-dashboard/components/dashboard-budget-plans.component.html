@@ -1,0 +1,92 @@
+<section class="ud-budgets" aria-labelledby="ud-budgets-heading">
+  <div class="ud-budgets__head">
+    <div>
+      @if (headingLevel() === 'h1') {
+        <h1 id="ud-budgets-heading" class="ud-budgets__title ud-budgets__title--page">
+          My budget plans
+        </h1>
+      } @else {
+        <h2 id="ud-budgets-heading" class="ud-budgets__title">My budget plans</h2>
+      }
+      <p class="ud-budgets__subtitle">Your saved monthly estimates, side by side.</p>
+    </div>
+
+    <a class="ud-budgets__new-btn" routerLink="/cost-estimator">+ New budget plan</a>
+  </div>
+
+  @if (dashboardSession.budgetPlans().length === 0) {
+    <div class="ud-budgets__empty">
+      <app-empty-state
+        headingLevel="h3"
+        title="No budget plans saved"
+        description="Build a plan in the Cost Estimator or restore the illustrative sample plans."
+      />
+      <div class="ud-budgets__empty-actions">
+        <app-button variant="outline" size="md" type="button" (click)="onRestoreSamples()">
+          Restore sample plans
+        </app-button>
+        <a class="ud-budgets__new-btn" routerLink="/cost-estimator">Open cost estimator</a>
+      </div>
+    </div>
+  } @else {
+    <div class="ud-budgets__grid">
+      @for (plan of dashboardSession.budgetPlans(); track plan.id) {
+        <article class="ud-plan-card">
+          <div class="ud-plan-card__head">
+            <div>
+              <p class="ud-plan-card__city">{{ plan.cityName.toUpperCase() }}</p>
+              <h3 class="ud-plan-card__name">{{ plan.name }}</h3>
+            </div>
+            <div class="ud-plan-card__actions">
+              <a
+                class="ud-plan-card__edit"
+                routerLink="/cost-estimator"
+                [queryParams]="plan.estimateLinkParams"
+                [attr.aria-label]="'Edit ' + plan.name + ' budget plan for ' + plan.cityName"
+              >
+                Edit
+              </a>
+              <button
+                type="button"
+                class="ud-plan-card__delete"
+                [attr.aria-label]="'Delete ' + plan.name + ' budget plan for ' + plan.cityName"
+                (click)="onDelete(plan.id)"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+
+          <div class="ud-plan-card__totals">
+            <div>
+              <p class="ud-plan-card__metric-label">Monthly budget</p>
+              <p class="ud-plan-card__metric-val">{{ formatAmount(plan.monthlyBudgetInr) }}</p>
+            </div>
+            <div>
+              <p class="ud-plan-card__metric-label">Estimated expenses</p>
+              <p class="ud-plan-card__metric-val ud-plan-card__metric-val--accent">
+                {{ formatAmount(plan.monthlyTotalInr) }}
+              </p>
+            </div>
+          </div>
+
+          <div class="ud-plan-card__buffer" [class.ud-plan-card__buffer--over]="plan.isOverBudget">
+            <span>{{ plan.isOverBudget ? 'Over monthly target' : 'Planned buffer' }}</span>
+            <strong>{{ plan.bufferLabel }}</strong>
+          </div>
+
+          <dl class="ud-plan-card__breakdown">
+            @for (row of plan.breakdownRows; track row.id) {
+              <div class="ud-plan-card__row">
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.formattedAmount }}</dd>
+              </div>
+            }
+          </dl>
+
+          <p class="ud-plan-card__note">{{ plan.updatedAt }}</p>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -9,50 +9,49 @@ export const USER_DASHBOARD_ROUTES: Routes = [
   {
     path: 'overview',
     title: 'Dashboard — CitySphere',
-    data: { sectionTitle: 'Dashboard overview' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-overview.component').then((m) => m.UserDashboardOverviewComponent),
   },
   {
     path: 'profile',
     title: 'Profile Information — CitySphere',
-    data: { sectionTitle: 'Profile information' },
+    data: { sectionKey: 'profile' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
   {
     path: 'saved-places',
     title: 'Saved Places — CitySphere',
-    data: { sectionTitle: 'Saved places' },
+    data: { sectionKey: 'saved-places' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
   {
     path: 'saved-cities',
     title: 'Saved Cities — CitySphere',
-    data: { sectionTitle: 'Saved cities' },
+    data: { sectionKey: 'saved-cities' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
   {
     path: 'budget-plans',
     title: 'My Budget Plans — CitySphere',
-    data: { sectionTitle: 'My budget plans' },
+    data: { sectionKey: 'budget-plans' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
   {
     path: 'activity',
     title: 'Recent Activity — CitySphere',
-    data: { sectionTitle: 'Recent activity' },
+    data: { sectionKey: 'activity' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
   {
     path: 'settings',
     title: 'Account Settings — CitySphere',
-    data: { sectionTitle: 'Account settings' },
+    data: { sectionKey: 'settings' },
     loadComponent: () =>
-      import('./user-dashboard-section.component').then((m) => m.UserDashboardSectionComponent),
+      import('./user-dashboard-page.component').then((m) => m.UserDashboardPageComponent),
   },
 ];

@@ -1,0 +1,45 @@
+<section class="ud-activity" aria-labelledby="ud-activity-heading">
+  <div class="ud-activity__head">
+    @if (headingLevel() === 'h1') {
+      <h1 id="ud-activity-heading" class="ud-activity__title ud-activity__title--page">
+        Recent activity
+      </h1>
+    } @else {
+      <h2 id="ud-activity-heading" class="ud-activity__title">Recent activity</h2>
+    }
+    <p class="ud-activity__subtitle">
+      Your place views, city searches and comparisons in one timeline.
+    </p>
+  </div>
+
+  <ul class="ud-activity__list">
+    @for (item of dashboardSession.activityTimeline(); track item.id) {
+      <li>
+        <a
+          class="ud-activity__row"
+          [routerLink]="item.route"
+          [queryParams]="item.queryParams ?? null"
+        >
+          <span class="ud-activity__icon-tile" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5" />
+              <path
+                d="M10 6v4l2.8 1.6"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="ud-activity__body">
+            <span class="ud-activity__action">{{ item.action }}</span>
+            <span class="ud-activity__meta">{{ item.targetLabel }}</span>
+          </span>
+          <span class="ud-activity__time">{{ item.occurredAt }}</span>
+          <span class="ud-activity__arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

@@ -1,0 +1,131 @@
+<section class="ud-settings" aria-labelledby="ud-settings-heading">
+  <div class="ud-settings__head">
+    <div>
+      @if (headingLevel() === 'h1') {
+        <h1 id="ud-settings-heading" class="ud-settings__title ud-settings__title--page">
+          Account settings
+        </h1>
+      } @else {
+        <h2 id="ud-settings-heading" class="ud-settings__title">Account settings</h2>
+      }
+      <p class="ud-settings__subtitle">
+        Choose what you hear from us and how your account is used.
+      </p>
+    </div>
+
+    <app-button variant="primary" size="md" type="button" (click)="onSavePreferences()">
+      Save preferences
+    </app-button>
+  </div>
+
+  @if (saveFeedback()) {
+    <div class="ud-settings__notice" role="status">{{ saveFeedback() }}</div>
+  }
+
+  <div class="ud-settings__grid">
+    <div class="ud-settings__card">
+      <h3 class="ud-settings__card-title">Notification preferences</h3>
+      <p class="ud-settings__card-sub">Choose the updates that are useful to you.</p>
+
+      <div class="ud-settings__checks">
+        <app-checkbox
+          inputId="ud-pref-city-recs"
+          label="City recommendations"
+          hint="Places and ideas for your preferred city."
+          [checked]="draft().cityRecommendations"
+          (checkedChange)="setField('cityRecommendations', $event)"
+        />
+        <app-checkbox
+          inputId="ud-pref-budget-rem"
+          label="Budget reminders"
+          hint="A nudge to review your monthly plan."
+          [checked]="draft().budgetReminders"
+          (checkedChange)="setField('budgetReminders', $event)"
+        />
+        <app-checkbox
+          inputId="ud-pref-product-upd"
+          label="Product updates"
+          hint="Occasional news from CitySphere."
+          [checked]="draft().productUpdates"
+          (checkedChange)="setField('productUpdates', $event)"
+        />
+      </div>
+    </div>
+
+    <div class="ud-settings__card">
+      <h3 class="ud-settings__card-title">Privacy settings</h3>
+      <p class="ud-settings__card-sub">You’re in control of your city experience.</p>
+
+      <div class="ud-settings__checks">
+        <app-checkbox
+          inputId="ud-pref-personalized"
+          label="Personalized recommendations"
+          hint="Use your city and saved interests."
+          [checked]="draft().personalizedRecommendations"
+          (checkedChange)="setField('personalizedRecommendations', $event)"
+        />
+        <app-checkbox
+          inputId="ud-pref-public"
+          label="Public profile"
+          hint="Allow other users to see your profile."
+          [checked]="draft().publicProfile"
+          (checkedChange)="setField('publicProfile', $event)"
+        />
+        <app-checkbox
+          inputId="ud-pref-activity"
+          label="Save recent activity"
+          hint="Keep searches and views in your history."
+          [checked]="draft().saveRecentActivity"
+          (checkedChange)="setField('saveRecentActivity', $event)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="ud-settings__security">
+    <div class="ud-settings__security-copy">
+      <h3 class="ud-settings__card-title">Account security</h3>
+      <p class="ud-settings__card-sub">Manage your password and account access.</p>
+      <p class="ud-settings__security-meta">
+        Two-step verification: Not configured in this sample account.
+      </p>
+    </div>
+
+    <div class="ud-settings__security-actions">
+      <app-button
+        variant="outline"
+        size="md"
+        type="button"
+        (click)="toggleSecurityNotice('password')"
+      >
+        Change password
+      </app-button>
+      <app-button
+        variant="outline"
+        size="md"
+        type="button"
+        (click)="toggleSecurityNotice('sessions')"
+      >
+        Review sign-in activity
+      </app-button>
+    </div>
+  </div>
+
+  @if (securityNotice() === 'password') {
+    <div class="ud-settings__notice" role="status">
+      Password changes are disabled in this UI prototype. Real credential updates will connect to
+      the Node.js backend later.
+    </div>
+  } @else if (securityNotice() === 'sessions') {
+    <div class="ud-settings__notice" role="status">
+      Active session preview: Demo in-memory session only. No cookies or refresh tokens are active.
+    </div>
+  }
+
+  <div class="ud-settings__session-row">
+    <p class="ud-settings__session-text">
+      Signed in as {{ authSession.user()?.email ?? 'ananya@citysphere.example' }} · Demo account
+    </p>
+    <app-button variant="outline" size="md" type="button" (click)="onLogout()">Logout</app-button>
+  </div>
+</section>

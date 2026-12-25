@@ -1,0 +1,96 @@
+<section class="ud-profile" aria-labelledby="ud-profile-heading">
+  <div class="ud-profile__head">
+    @if (headingLevel() === 'h1') {
+      <h1 id="ud-profile-heading" class="ud-profile__title">Profile information</h1>
+    } @else {
+      <h2 id="ud-profile-heading" class="ud-profile__title">Profile information</h2>
+    }
+    <div class="ud-profile__head-actions">
+      <button
+        type="button"
+        class="ud-profile__text-btn"
+        [attr.aria-expanded]="showPasswordNotice()"
+        (click)="togglePasswordNotice()"
+      >
+        Change password
+      </button>
+      @if (!editing()) {
+        <app-button variant="outline" size="md" type="button" (click)="startEdit()">
+          Edit profile
+        </app-button>
+      }
+    </div>
+  </div>
+
+  @if (showPasswordNotice()) {
+    <div class="ud-profile__notice" role="status">
+      Password changes are disabled in this UI prototype. No passwords or tokens are stored in the
+      demo workspace.
+    </div>
+  }
+
+  @if (feedbackMessage()) {
+    <div class="ud-profile__notice" role="status">{{ feedbackMessage() }}</div>
+  }
+
+  @if (editing()) {
+    <form class="ud-profile__form" novalidate (submit)="saveProfile($event)">
+      <div class="ud-profile__form-grid">
+        <app-input
+          inputId="ud-profile-name"
+          label="Full name"
+          [required]="true"
+          [value]="draftName()"
+          [error]="nameError()"
+          (valueChange)="draftName.set($event)"
+        />
+        <app-input
+          inputId="ud-profile-mobile"
+          label="Masked sample mobile"
+          hint="Use a masked label only in prototype mode."
+          [value]="draftMobile()"
+          (valueChange)="draftMobile.set($event)"
+        />
+      </div>
+      <div class="ud-profile__form-actions">
+        <app-button variant="primary" size="md" type="submit">Save profile preview</app-button>
+        <app-button variant="outline" size="md" type="button" (click)="cancelEdit()">
+          Cancel
+        </app-button>
+      </div>
+    </form>
+  } @else {
+    <div class="ud-profile__body">
+      <app-avatar
+        [name]="authSession.user()?.fullName ?? 'Ananya Rao'"
+        size="lg"
+        [alt]="(authSession.user()?.fullName ?? 'Ananya Rao') + ' initials avatar'"
+      />
+
+      <dl class="ud-profile__grid">
+        <div>
+          <dt class="ud-profile__label">Full name</dt>
+          <dd class="ud-profile__value">{{ authSession.user()?.fullName ?? 'Ananya Rao' }}</dd>
+        </div>
+        <div>
+          <dt class="ud-profile__label">Email address</dt>
+          <dd class="ud-profile__value">
+            {{ authSession.user()?.email ?? 'ananya@citysphere.example' }}
+          </dd>
+        </div>
+        <div>
+          <dt class="ud-profile__label">Mobile number</dt>
+          <dd class="ud-profile__value">{{ dashboardSession.maskedMobile() }}</dd>
+        </div>
+        <div>
+          <dt class="ud-profile__label">Preferred city</dt>
+          <dd class="ud-profile__value">
+            {{ dashboardSession.preferredCity().name }}, Andhra Pradesh
+          </dd>
+        </div>
+      </dl>
+    </div>
+  }
+
+  <p class="ud-profile__note">Sample account details · Mobile number masked for privacy.</p>
+</section>

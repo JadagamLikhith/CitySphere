@@ -1,0 +1,145 @@
+<div class="ud-overview">
+  <header class="ud-overview__welcome">
+    <div class="ud-overview__welcome-row">
+      <div>
+        <h1 class="ud-overview__title">Welcome back, {{ firstName() }}.</h1>
+        <p class="ud-overview__subtitle">Your city life, thoughtfully organized.</p>
+      </div>
+
+      <div class="ud-overview__city-picker">
+        <label class="sr-only" for="ud-overview-city-select">Select preferred city</label>
+        <select
+          id="ud-overview-city-select"
+          class="ud-overview__city-select"
+          [value]="dashboardSession.preferredCitySlug()"
+          (change)="onPreferredCityChange($event)"
+        >
+          @for (city of cityOptions; track city.slug) {
+            <option
+              [value]="city.slug"
+              [selected]="city.slug === dashboardSession.preferredCitySlug()"
+              [attr.selected]="city.slug === dashboardSession.preferredCitySlug() ? '' : null"
+            >
+              {{ city.name }}
+            </option>
+          }
+        </select>
+        <svg
+          class="ud-overview__city-chevron"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+
+    <p class="ud-overview__demo-note">
+      Demo dashboard · Profile, favorites, activity and budgets below are illustrative sample
+      content.
+    </p>
+  </header>
+
+  <section class="ud-overview__stats" aria-label="Account summary statistics">
+    @for (stat of dashboardSession.stats(); track stat.label) {
+      <div class="ud-stat-card">
+        <p class="ud-stat-card__label">{{ stat.label }}</p>
+        <p class="ud-stat-card__value">{{ stat.value }}</p>
+        <p class="ud-stat-card__hint">{{ stat.hint }}</p>
+      </div>
+    }
+  </section>
+
+  <app-dashboard-profile-card />
+
+  <section class="ud-overview__band" aria-labelledby="ud-recent-viewed-heading">
+    <div class="ud-overview__band-head">
+      <div>
+        <h2 id="ud-recent-viewed-heading" class="ud-overview__band-title">Recently viewed</h2>
+        <p class="ud-overview__band-sub">Pick up where you left off.</p>
+      </div>
+      <a class="ud-overview__band-link" routerLink="/dashboard/activity">View activity →</a>
+    </div>
+
+    <div class="ud-overview__two-col">
+      @for (item of recentlyViewed; track item.id) {
+        <article class="ud-mini-card">
+          <div class="ud-mini-card__top">
+            <span class="ud-mini-card__icon">
+              <img [src]="item.iconPath" alt="" width="24" height="24" />
+            </span>
+            <div class="ud-mini-card__copy">
+              <h3 class="ud-mini-card__title">{{ item.title }}</h3>
+              <p class="ud-mini-card__sub">{{ item.subtitle }}</p>
+            </div>
+          </div>
+          <div class="ud-mini-card__foot">
+            <span class="ud-mini-card__time">{{ item.viewedLabel }}</span>
+            <a class="ud-mini-card__link" [routerLink]="['/places', item.slug]">View details →</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="ud-overview__band" aria-labelledby="ud-rec-heading">
+    <div class="ud-overview__band-head">
+      <div>
+        <h2 id="ud-rec-heading" class="ud-overview__band-title">
+          Recommended in {{ dashboardSession.preferredCity().name }}
+        </h2>
+        <p class="ud-overview__band-sub">Suggestions based on your preferred city.</p>
+      </div>
+      <a
+        class="ud-overview__band-link"
+        [routerLink]="['/cities', dashboardSession.preferredCitySlug()]"
+      >
+        Explore city →
+      </a>
+    </div>
+
+    <div class="ud-overview__three-col">
+      @for (rec of recommendedPlaces(); track rec.id) {
+        <article class="ud-mini-card">
+          <div class="ud-mini-card__top">
+            <span class="ud-mini-card__icon">
+              <img [src]="rec.iconPath" alt="" width="24" height="24" />
+            </span>
+            <div class="ud-mini-card__copy">
+              <h3 class="ud-mini-card__title">{{ rec.title }}</h3>
+              <p class="ud-mini-card__sub">{{ rec.subtitle }}</p>
+            </div>
+          </div>
+          <a class="ud-mini-card__link" [routerLink]="['/places', rec.slug]">View details →</a>
+        </article>
+      }
+    </div>
+
+    <p class="ud-overview__footnote">
+      Recommendations are illustrative; confirm current services and availability with providers.
+    </p>
+  </section>
+
+  <app-dashboard-saved-places
+    [selectedCategory]="selectedCategory()"
+    (categoryChange)="onCategoryChange($event)"
+  />
+
+  <app-dashboard-saved-cities />
+
+  <app-dashboard-budget-plans />
+
+  <app-dashboard-activity-list />
+
+  <app-dashboard-settings-panel />
+
+  <p class="ud-overview__footer-note">
+    UI prototype only. All account details and activity are sample content; no profile changes or
+    preferences are persisted to a server.
+  </p>
+</div>
