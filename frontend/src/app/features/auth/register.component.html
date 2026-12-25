@@ -1,0 +1,113 @@
+<section class="auth-reg" aria-labelledby="register-heading">
+  <div class="auth-reg__intro">
+    <h1 id="register-heading" class="auth-reg__title">Create your CitySphere account</h1>
+    <p class="auth-reg__subtitle">Save your favourites and plan city life your way.</p>
+  </div>
+
+  <div class="sr-only" aria-live="polite" aria-atomic="true">{{ statusAnnouncement() }}</div>
+
+  @if (previewSubmitted()) {
+    <div class="auth-reg__preview" role="status">
+      <p class="auth-reg__preview-title">Prototype preview validated for {{ previewName() }}</p>
+      <p class="auth-reg__preview-body">
+        UI prototype only. No account has been created and no credentials were stored.
+      </p>
+      <div class="auth-reg__preview-actions">
+        <app-button variant="primary" size="md" type="button" (click)="enterUserPreview()">
+          Preview User Dashboard
+        </app-button>
+        <app-button variant="outline" size="md" type="button" (click)="onEditDetails()">
+          Back to form
+        </app-button>
+      </div>
+    </div>
+  } @else {
+    <form class="auth-reg__form" novalidate (submit)="onSubmit($event)">
+      <div class="auth-reg__fields">
+        <app-input
+          inputId="register-name"
+          label="Full name"
+          type="text"
+          placeholder="Your full name"
+          autocomplete="name"
+          [required]="true"
+          [value]="fullName()"
+          [error]="nameError()"
+          (valueChange)="fullName.set($event)"
+          (focusout)="nameTouched.set(true)"
+        />
+
+        <app-input
+          inputId="register-email"
+          label="Email address"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          [required]="true"
+          [value]="email()"
+          [error]="emailError()"
+          (valueChange)="email.set($event)"
+          (focusout)="emailTouched.set(true)"
+        />
+
+        <app-input
+          inputId="register-mobile"
+          label="Mobile number (optional)"
+          type="tel"
+          placeholder="+91  Enter mobile number"
+          autocomplete="tel"
+          [value]="mobile()"
+          [error]="mobileError()"
+          (valueChange)="mobile.set($event)"
+          (focusout)="mobileTouched.set(true)"
+        />
+
+        <app-input
+          inputId="register-password"
+          label="Password"
+          type="password"
+          placeholder="Create a password"
+          autocomplete="new-password"
+          hint="Use at least 8 characters, including a number."
+          [required]="true"
+          [showPasswordToggle]="true"
+          [value]="password()"
+          [error]="passwordError()"
+          (valueChange)="password.set($event)"
+          (focusout)="passwordTouched.set(true)"
+        />
+
+        <app-input
+          inputId="register-confirm-password"
+          label="Confirm password"
+          type="password"
+          placeholder="Re-enter your password"
+          autocomplete="new-password"
+          [required]="true"
+          [showPasswordToggle]="true"
+          [value]="confirmPassword()"
+          [error]="confirmError()"
+          (valueChange)="confirmPassword.set($event)"
+          (focusout)="confirmTouched.set(true)"
+        />
+      </div>
+
+      <app-checkbox
+        inputId="register-terms"
+        label="I agree to the Terms of Service and Privacy Policy."
+        [checked]="acceptedTerms()"
+        [error]="termsError()"
+        (checkedChange)="acceptedTerms.set($event)"
+      />
+
+      <app-button variant="primary" size="lg" type="submit" [fullWidth]="true">
+        Create account
+      </app-button>
+    </form>
+  }
+
+  <p class="auth-reg__switch">
+    <span>Already have an account?</span>
+    <a class="auth-reg__link" routerLink="/auth/login">Log in</a>
+  </p>
+</section>

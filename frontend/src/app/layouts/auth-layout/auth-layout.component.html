@@ -3,15 +3,22 @@
 
   <aside class="auth-layout__showcase" aria-label="CitySphere highlight">
     <div class="auth-layout__visual">
+      <img
+        class="auth-layout__photo"
+        [src]="showcase().images.full1080"
+        [srcset]="showcase().images.srcset"
+        sizes="(max-width: 899px) 1px, 592px"
+        alt=""
+        decoding="async"
+      />
+      <div class="auth-layout__scrim" aria-hidden="true"></div>
       <div class="auth-layout__story">
-        <p class="auth-layout__story-eyebrow">VIJAYAWADA / ANDHRA PRADESH</p>
+        <p class="auth-layout__story-eyebrow">{{ showcase().eyebrow }}</p>
         <h2 class="auth-layout__story-title">
-          Your city.<br />
-          Your next chapter.
+          {{ showcase().titleLine1 }}<br />
+          {{ showcase().titleLine2 }}
         </h2>
-        <p class="auth-layout__story-body">
-          Find everyday essentials, save places you love and feel at home in a new city.
-        </p>
+        <p class="auth-layout__story-body">{{ showcase().body }}</p>
       </div>
     </div>
   </aside>

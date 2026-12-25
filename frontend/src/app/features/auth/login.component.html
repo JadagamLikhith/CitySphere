@@ -1,0 +1,72 @@
+<section class="auth-form" aria-labelledby="login-heading">
+  <div class="auth-form__intro">
+    <h1 id="login-heading" class="auth-form__title">Welcome back to CitySphere</h1>
+    <p class="auth-form__subtitle">
+      Pick up where you left off. Your saved places and city plans are waiting.
+    </p>
+  </div>
+
+  <div class="sr-only" aria-live="polite" aria-atomic="true">{{ statusAnnouncement() }}</div>
+
+  <form class="auth-form__form" novalidate (submit)="onSubmit($event)">
+    <div class="auth-form__fields">
+      <app-input
+        inputId="login-email"
+        label="Email address"
+        type="email"
+        placeholder="ananya@example.com"
+        autocomplete="email"
+        [required]="true"
+        [value]="email()"
+        [error]="emailError()"
+        (valueChange)="onEmailChange($event)"
+        (focusout)="emailTouched.set(true)"
+      />
+
+      <app-input
+        inputId="login-password"
+        label="Password"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        [required]="true"
+        [showPasswordToggle]="true"
+        [value]="password()"
+        [error]="passwordError()"
+        (valueChange)="onPasswordChange($event)"
+        (focusout)="passwordTouched.set(true)"
+      />
+    </div>
+
+    <div class="auth-form__prefs">
+      <app-checkbox
+        inputId="login-remember"
+        label="Remember me"
+        [checked]="rememberMe()"
+        (checkedChange)="rememberMe.set($event)"
+      />
+      <a class="auth-form__text-link" routerLink="/auth/forgot-password">Forgot password?</a>
+    </div>
+
+    <app-button variant="primary" size="lg" type="submit" [fullWidth]="true">Login</app-button>
+  </form>
+
+  <p class="auth-form__switch">
+    <span>New to CitySphere?</span>
+    <a class="auth-form__text-link" routerLink="/auth/register">Create account</a>
+  </p>
+
+  <div class="auth-demo-box" role="region" aria-label="Prototype workspace quick previews">
+    <p class="auth-demo-box__label">
+      Prototype preview shortcuts · No real authentication or stored passwords
+    </p>
+    <div class="auth-demo-box__actions">
+      <app-button variant="secondary" size="sm" type="button" (click)="enterUserDemo()">
+        Preview User Dashboard
+      </app-button>
+      <app-button variant="outline" size="sm" type="button" (click)="enterAdminDemo()">
+        Preview Admin Dashboard
+      </app-button>
+    </div>
+  </div>
+</section>

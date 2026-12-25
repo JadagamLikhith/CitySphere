@@ -1,4 +1,9 @@
 import { Routes } from '@angular/router';
+import {
+  AUTH_SHOWCASE_FORGOT,
+  AUTH_SHOWCASE_LOGIN,
+  AUTH_SHOWCASE_REGISTER,
+} from './auth-forms.data';
 
 export const AUTH_ROUTES: Routes = [
   {
@@ -9,36 +14,20 @@ export const AUTH_ROUTES: Routes = [
   {
     path: 'login',
     title: 'Login — CitySphere',
+    data: { authShowcase: AUTH_SHOWCASE_LOGIN },
     loadComponent: () => import('./login.component').then((m) => m.LoginComponent),
   },
   {
     path: 'register',
     title: 'Create Account — CitySphere',
-    data: {
-      screenLabel: 'Screen 10 · Registration (Prototype)',
-      title: 'Create your CitySphere account',
-      description: 'Route shell ready for Phase 5 form implementation.',
-      backLink: '/auth/login',
-      backLabel: 'Back to login',
-    },
-    loadComponent: () =>
-      import('../../shared/components/route-placeholder/route-placeholder.component').then(
-        (m) => m.RoutePlaceholderComponent,
-      ),
+    data: { authShowcase: AUTH_SHOWCASE_REGISTER },
+    loadComponent: () => import('./register.component').then((m) => m.RegisterComponent),
   },
   {
     path: 'forgot-password',
     title: 'Forgot Password — CitySphere',
-    data: {
-      screenLabel: 'Screen 10 · Password Recovery (Prototype)',
-      title: 'Reset your password',
-      description: 'Route shell ready for Phase 5 form implementation.',
-      backLink: '/auth/login',
-      backLabel: 'Back to login',
-    },
+    data: { authShowcase: AUTH_SHOWCASE_FORGOT },
     loadComponent: () =>
-      import('../../shared/components/route-placeholder/route-placeholder.component').then(
-        (m) => m.RoutePlaceholderComponent,
-      ),
+      import('./forgot-password.component').then((m) => m.ForgotPasswordComponent),
   },
 ];
